@@ -3,7 +3,8 @@ import { RuleResult } from './static-fiscal-rules';
 import { ReceiverPageCoverage } from './fiscal-field-evidence';
 import { RECEIVER_OMISSION_RULE } from './receiver-omissions';
 import type { ReceiverRequirements } from './receiver-requirements';
-import { confirmedPrintFailures, decideBrowserPrint, isContentValidationFinding, PrintReport } from './print-validation-policy';
+import { decideBrowserPrint, isContentValidationFinding } from './print-validation-policy';
+import { FiscalProjectionReport, FiscalResultProjection, projectFiscalResults } from './fiscal-result-projection';
 
 export interface FeedbackFinding {
   finding: RuleResult;
@@ -29,6 +30,7 @@ export interface ValidationFeedback {
   matrixVersion?: string;
   blockingCount: number;
   groups: FeedbackGroup[];
+  projection?: FiscalResultProjection;
   receiverCoverage?: ReceiverPageCoverage[];
   receiverMode?: string;
 }
@@ -56,7 +58,7 @@ export function printFailureLabel(finding: RuleResult): string {
 
 /** Presentation only. Each consumer supplies the freshness of its own artifact, never another iframe's report. */
 export function buildValidationFeedback(context: ValidationContext,
-  report: PrintReport & { obligationMatrix?: { version: string }; receiverCoverage?: ReceiverPageCoverage[];
+  report: FiscalProjectionReport & { receiverCoverage?: ReceiverPageCoverage[];
     receiverObligations?: ReceiverRequirements },
   artifactSnapshot: string, currentSnapshot: string): ValidationFeedback {
   const decision = decideBrowserPrint(context, report, artifactSnapshot, currentSnapshot);
@@ -67,11 +69,14 @@ export function buildValidationFeedback(context: ValidationContext,
     { key: 'amounts', title: 'Importes, moneda y signos', findings: [], confirmed: 0, pending: 0, verified: 0 },
     { key: 'references', title: 'Referencias', findings: [], confirmed: 0, pending: 0, verified: 0 }
   ];
-  if (decision.state !== 'refresh') {
-    const confirmed = new Set(confirmedPrintFailures(report)), blocking = new Set(decision.failures);
-    for (const finding of report.results.filter(finding => finding.output === 'browser' && isContentValidationFinding(finding))) {
-      const group = groups.find(group => group.key === (finding.ruleId.startsWith('REC-') ? 'receiver' : finding.ruleId.startsWith('AMT-') ? 'amounts' : 'references'))!;
-      const isConfirmed = confirmed.has(finding), isBlocking = blocking.has(finding);
+  const projection = decision.state === 'refresh' ? undefined : projectFiscalResults(report);
+  if (projection) {
+    const blocking = new Set(decision.failures);
+    for (const { finding, group: groupKey, confirmed: isConfirmed } of projection.findings) {
+      if (!isContentValidationFinding(finding)) continue;
+      const group = groups.find(group => group.key === groupKey);
+      if (!group) continue;
+      const isBlocking = blocking.has(finding);
       const confirmation = finding.ruleId === RECEIVER_OMISSION_RULE ? 'Omisión confirmada' : 'Confirmado';
       const label = isConfirmed ? `${confirmation} · ${isBlocking ? 'bloquea impresión del navegador' : 'no activa bloqueo fiscal'}` :
         finding.status === 'pass' ? finding.category === 'technical' ? 'Dato del origen verificado' : 'Verificado en este escenario' :
@@ -84,7 +89,7 @@ export function buildValidationFeedback(context: ValidationContext,
       else if (finding.status === 'pass') group.verified++;
     }
   }
-  return { state: decision.state, typeLabel, matrixVersion: report.obligationMatrix?.version,
+  return { state: decision.state, typeLabel, matrixVersion: report.obligationMatrix?.version, projection,
     receiverCoverage: decision.state === 'refresh' ? undefined : report.receiverCoverage,
     receiverMode: decision.state !== 'refresh' && report.receiverObligations ? receiverModes[report.receiverObligations.branch] : undefined,
     blockingCount: decision.failures.length, groups: decision.state === 'refresh' ? [] : groups.filter(group => group.findings.length),
