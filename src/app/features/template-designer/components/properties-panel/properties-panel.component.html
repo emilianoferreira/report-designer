@@ -186,7 +186,7 @@
   } @else if (selectedElement) {
     <!-- Element header -->
     <div class="panel-header">
-      <span class="element-type-badge">{{ elementTypeLabel }}</span>
+      <span class="element-type-badge" tabindex="-1" data-report-inspector-focus>{{ elementTypeLabel }} · {{ name }}</span>
       <div class="panel-actions">
         <button class="action-btn" (click)="duplicateElement()" title="Duplicar">⧉</button>
         <button class="action-btn" (click)="toggleLock()" [title]="locked ? 'Desbloquear' : 'Bloquear'">
@@ -195,6 +195,8 @@
         <button class="action-btn danger" (click)="deleteElement()" title="Eliminar">✕</button>
       </div>
     </div>
+
+    <button class="fiscal-controls-btn" type="button" (click)="reviewFiscal.emit()">Ver controles DGI del elemento</button>
 
     <!-- Tabs -->
     <div class="tabs">

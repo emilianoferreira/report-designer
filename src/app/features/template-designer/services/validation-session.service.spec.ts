@@ -64,6 +64,37 @@ describe('Designer validation session', () => {
     expect(session.data()).toBe(data);
     session.ngOnDestroy(); tick(500);
   }));
+  it('withdraws unusable preview evidence and retries the same scenario', async () => {
+    const renderer = TestBed.inject(HtmlRendererService);
+    const original = renderer.renderWithEvidence.bind(renderer);
+    let imageBroken = true;
+    spyOn(renderer, 'renderWithEvidence').and.callFake((template, data, printSurface) => {
+      const artifact = original(template, data, printSurface);
+      return imageBroken
+        ? { ...artifact, html: artifact.html.replace('</body>', '<img src="data:image/png;base64,broken"></body>') }
+        : artifact;
+    });
+    const session = TestBed.inject(ValidationSessionService);
+    const complete = async () => {
+      for (let count = 0; count < 40 && session.pending$.value; count++) await new Promise(resolve => setTimeout(resolve, 50));
+    };
+    session.select('fiscal-single');
+    await complete();
+    expect(session.failed$.value).toBeTrue();
+    expect(session.report$.value).toBeUndefined();
+    expect(session.pagination$.value).toBeUndefined();
+    expect(session.surface$.value).toBe('');
+
+    imageBroken = false;
+    session.retry();
+    expect(session.pending$.value).toBeTrue();
+    expect(session.failed$.value).toBeFalse();
+    await complete();
+    expect(session.scenario$.value).toBe('fiscal-single');
+    expect(session.failed$.value).toBeFalse();
+    expect(session.feedback$.value?.projection).toBeDefined();
+    session.ngOnDestroy();
+  });
   it('publishes content feedback and highlights confirmed fields, then clears both immediately on scenario changes', async () => {
     const template = createDefaultTemplate(), element = createElement('dataField');
     if (element.type !== 'dataField') throw new Error('Unexpected element');

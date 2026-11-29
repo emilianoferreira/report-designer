@@ -11,7 +11,6 @@ import { buildValidationContext } from '../utils/fiscal-context';
 import { RenderedFiscalReport } from '../utils/rendered-fiscal-rules';
 import { prepareBrowserPrint } from '../utils/prepare-browser-print';
 import { buildValidationFeedback, ValidationFeedback } from '../utils/validation-feedback';
-import { confirmedPrintFailures } from '../utils/print-validation-policy';
 
 export type ScenarioMode = 'single' | 'multi' | 'fifteen' | 'fiscal-single' | 'fiscal-multi' | 'json';
 export const REPORT_SCENARIOS: ReadonlyArray<{ mode: ScenarioMode; label: string }> = [
@@ -32,7 +31,9 @@ export class ValidationSessionService implements OnDestroy {
   readonly pagination$ = new BehaviorSubject<{ pages: number; pending?: string; resourcesReady: boolean } | undefined>(undefined);
   readonly surface$ = new BehaviorSubject<string>('');
   readonly pending$ = new BehaviorSubject(true);
+  readonly failed$ = new BehaviorSubject(false);
   private imported?: InvoiceData;
+  private readonly highlights = new Map<string, 'error' | 'warning'>();
   get hasImportedScenario(): boolean { return this.imported !== undefined; }
   private generation = 0;
   private interacting = false;
@@ -42,12 +43,12 @@ export class ValidationSessionService implements OnDestroy {
   constructor(private state: TemplateStateService, private renderer: HtmlRendererService, @Inject(DOCUMENT) private document: Document) {
     this.subscription = combineLatest([state.template$, this.scenario$]).subscribe(([template]) => {
       const version = ++this.generation;
-      this.report$.next(undefined); this.feedback$.next(undefined); this.pending$.next(true);
+      this.invalidateResults();
       if (this.timer) clearTimeout(this.timer);
       this.frame?.remove(); this.frame = undefined;
       if (this.interacting) return;
       this.timer = setTimeout(() => void this.prepare(template, version).catch(() => {
-        if (version === this.generation) this.pending$.next(false);
+        if (version === this.generation) this.fail();
       }), 300);
     });
   }
@@ -58,12 +59,33 @@ export class ValidationSessionService implements OnDestroy {
     if (mode === 'fifteen') return SAMPLE_INVOICE_FIFTEEN;
     return mode === 'multi' ? SAMPLE_INVOICE_MULTILINE : SAMPLE_INVOICE_DATA;
   }
+  retry(): void { this.scenario$.next(this.scenario$.value); }
+
+  private invalidateResults(): void {
+    this.requestedPage = undefined;
+    this.highlights.clear();
+    this.pending$.next(true);
+    this.failed$.next(false);
+    this.report$.next(undefined);
+    this.feedback$.next(undefined);
+    this.pagination$.next(undefined);
+  }
+
+  private fail(): void {
+    this.highlights.clear();
+    this.report$.next(undefined);
+    this.feedback$.next(undefined);
+    this.surface$.next('');
+    this.failed$.next(true);
+    this.pending$.next(false);
+  }
+
   select(mode: ScenarioMode): void { if (mode !== 'json' || this.imported) this.scenario$.next(mode); }
   beginInteraction(): void {
     this.interacting = true; this.generation++;
     if (this.timer) clearTimeout(this.timer);
     this.frame?.remove(); this.frame = undefined;
-    this.report$.next(undefined); this.feedback$.next(undefined); this.pending$.next(true);
+    this.invalidateResults();
   }
   endInteraction(): void {
     if (!this.interacting) return;
@@ -81,10 +103,9 @@ export class ValidationSessionService implements OnDestroy {
     this.imported = value; this.scenario$.next('json');
   }
   affected(id: string): 'error' | 'warning' | undefined {
-    const findings = this.report$.value?.results.filter(r => r.elements.some(e => e.id === id));
-    if (this.report$.value && confirmedPrintFailures(this.report$.value).some(r => r.elements.some(e => e.id === id))) return 'error';
-    return findings?.some(r => r.status === 'pending' && r.severity === 'warning') ? 'warning' : undefined;
+    return this.highlights.get(id);
   }
+
   private async prepare(template: ReportTemplate, version: number): Promise<void> {
     const data = this.data(template);
     const artifact = this.renderer.renderWithEvidence(template, data, true);
@@ -94,21 +115,33 @@ export class ValidationSessionService implements OnDestroy {
     this.document.body.append(frame); this.frame = frame;
     try {
       const doc = frame.contentDocument;
-      if (!doc) return;
+      if (!doc) throw new Error('No se pudo abrir el documento de validación.');
       doc.open(); doc.write(artifact.html); doc.close();
       const context = buildValidationContext(template.compliance, data);
       const prepared = await prepareBrowserPrint(doc, template, context, artifact.evidence,
         () => version === this.generation && frame.isConnected && artifact.inputSnapshot ===
           JSON.stringify({ template: this.state.getCurrentTemplate(), data: this.data() }));
-      if (prepared && version === this.generation) {
+      if (version === this.generation) {
+        if (!prepared?.resourcesReady) {
+          this.fail();
+          return;
+        }
         this.pagination$.next({ pages: prepared.pages, pending: prepared.paginationPending, resourcesReady: prepared.resourcesReady });
         this.surface$.next('<!DOCTYPE html>\n' + doc.documentElement.outerHTML);
+        const feedback = buildValidationFeedback(context, prepared.report, artifact.inputSnapshot,
+          JSON.stringify({ template: this.state.getCurrentTemplate(), data: this.data() }));
+        for (const row of feedback.projection?.findings ?? []) {
+          const { finding, confirmed } = row;
+          if (!confirmed && (finding.status !== 'pending' || finding.severity !== 'warning')) continue;
+          for (const { id } of finding.elements) {
+            if (confirmed || !this.highlights.has(id)) this.highlights.set(id, confirmed ? 'error' : 'warning');
+          }
+        }
         this.report$.next(prepared.report);
-        this.feedback$.next(buildValidationFeedback(context, prepared.report, artifact.inputSnapshot,
-          JSON.stringify({ template: this.state.getCurrentTemplate(), data: this.data() })));
+        this.feedback$.next(feedback);
       }
     } catch {
-      if (version === this.generation) { this.report$.next(undefined); this.feedback$.next(undefined); }
+      if (version === this.generation) this.fail();
     } finally {
       frame.remove();
       if (this.frame === frame) this.frame = undefined;

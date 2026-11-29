@@ -1,7 +1,6 @@
 import { DesignerObservation, DesignerSurface, inspectDesignerSurface } from '../../utils/inspect-designer-surface';
 import { HtmlRendererService } from '../../services/html-renderer.service';
-import { prepareBrowserPrint } from '../../utils/prepare-browser-print';
-import { buildValidationContext } from '../../utils/fiscal-context';
+import { preparePrintLayout } from '../../utils/prepare-browser-print';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { measureRenderSurface } from '../../utils/measure-render-surface';
 import { inject } from '@angular/core';
@@ -950,8 +949,7 @@ export class DesignCanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     try {
       const doc = frame.contentDocument!;
       doc.open(); doc.write(artifact.html); doc.close();
-      const prepared = await prepareBrowserPrint(doc, draft, buildValidationContext(draft.compliance, data),
-        artifact.evidence, () => version === this.draftVersion && this.dragState === state);
+      const prepared = await preparePrintLayout(doc, draft, artifact.evidence, () => version === this.draftVersion && this.dragState === state);
       const visible = this.renderFrame?.nativeElement.contentDocument;
       if (!prepared || !visible || version !== this.draftVersion) return;
       visible.open(); visible.write('<!DOCTYPE html>\n' + doc.documentElement.outerHTML); visible.close();

@@ -1,0 +1,88 @@
+<section class="control" aria-labelledby="dgi-control-title">
+  <h2 #heading id="dgi-control-title" tabindex="-1">Control normativo DGI</h2>
+  <label for="dgi-scenario">Escenario</label>
+  <select id="dgi-scenario" aria-label="Escenario de validación" [ngModel]="scenario()" (ngModelChange)="select($event)">
+    @for (option of scenarios; track option.mode) {
+      <option [value]="option.mode" [disabled]="option.mode === 'json' && !session.hasImportedScenario">{{ option.label }}</option>
+    }
+  </select>
+  <label for="dgi-data">Cargar InvoiceData JSON</label>
+  <input id="dgi-data" type="file" accept=".json,application/json" (change)="importFile($event)" />
+  @if (error) { <p role="alert">{{ error }}</p> }
+
+  <div class="evaluation" role="status">
+    @if (pending()) { Evaluando el escenario… }
+    @else if (failed()) { No se pudo evaluar. Revisá los datos, las fuentes y las imágenes. }
+    @else if (feedback()) {
+      <strong>{{ counts().violations ? 'Incumplimientos detectados' : counts().pending ? 'Revisión pendiente' : 'Sin incumplimientos detectados en los controles evaluados' }}</strong>
+      <span>Actualizado · {{ feedback()?.typeLabel }}</span>
+    }
+  </div>
+
+  @if (failed()) {
+    <button type="button" (click)="session.retry()">Reintentar evaluación</button>
+  }
+  @if (!pending() && feedback(); as result) {
+    <ul class="counts" aria-label="Resumen de controles">
+      <li><strong>{{ counts().verified }}</strong> Correctos</li>
+      <li><strong>{{ counts().violations }}</strong> Incumplimientos</li>
+      <li><strong>{{ counts().warnings }}</strong> Advertencias y riesgos</li>
+      <li><strong>{{ counts().pending }}</strong> Pendientes</li>
+    </ul>
+    <p class="scope">Solo este escenario y la salida del navegador. {{ result.message }}</p>
+    <label for="dgi-filter">Mostrar</label>
+    <select id="dgi-filter" [ngModel]="filter()" (ngModelChange)="filter.set($event)">
+      <option value="issues">Por atender</option>
+      <option value="all">Todos</option>
+      <option value="violations">Incumplimientos</option>
+      <option value="warnings">Advertencias y observaciones</option>
+      <option value="pending">Pendientes</option>
+      <option value="verified">Correctos</option>
+    </select>
+    <label class="selection">
+      <input type="checkbox" [ngModel]="selectedOnly()" (ngModelChange)="selectedOnly.set($event)" /> Solo elementos seleccionados
+    </label>
+    @if (result.receiverCoverage?.length) {
+      <app-validation-feedback [feedback]="result" [coverageOnly]="true" />
+    }
+
+    @for (group of groups(); track group.key) {
+      <details [attr.data-validation-family]="group.key" [open]="group.actionable || selectedOnly()">
+        <summary>{{ group.label }} <span>{{ group.rows.length }}</span></summary>
+        @if (group.key === 'receiver' && result.receiverMode) { <p>Modalidad evaluada · {{ result.receiverMode }}</p> }
+        @for (row of group.rows; track row) {
+          <article [attr.data-finding-id]="row.finding.findingId" [attr.data-status]="panelStatus(row)">
+            <span class="status">{{ statusLabels[panelStatus(row)] }}</span>
+            <h3>{{ row.finding.title }}</h3>
+            <p class="scope">
+              {{ row.scope === 'structure' ? 'Estructura' : 'Salida del navegador' }}
+              @if (row.finding.page) { · Página {{ row.finding.page }} }
+              @if (findingTarget(row.finding); as target) { · {{ target }} }
+            </p>
+            <p>{{ row.finding.message }}</p>
+            <p>{{ row.finding.action }}</p>
+            @if (row.confirmed && row.finding.omission; as omission) {
+              <p>Obligatorio · {{ omission.requirement.reason }}</p>
+              <p>Cobertura completa del HTML · {{ omission.coverage.reason }}</p>
+            }
+            @if (row.reference; as reference) {
+              <a [href]="reference.url" target="_blank" rel="noopener noreferrer">{{ reference.locator }}</a>
+            }
+            @if (row.finding.elements.length || row.finding.page) {
+              <div class="actions">
+                @for (element of row.finding.elements; track $index) {
+                  <button type="button" (click)="locate(row, element)">Seleccionar {{ element.id }}</button>
+                }
+                @if (row.finding.page) {
+                  <button type="button" (click)="preview(row)">Ver página en Vista Previa</button>
+                }
+              </div>
+            }
+          </article>
+        }
+      </details>
+    } @empty {
+      <p>Sin resultados para este filtro.</p>
+    }
+  }
+</section>

@@ -98,6 +98,8 @@ export class PreviewComponent implements OnInit, OnDestroy {
   get pageCount(): number { return this.preparedPages.length; }
   get outputReady(): boolean { return this.previewReady && !this.paginationPending; }
 
+  @ViewChild('pageStatus') private pageStatus?: ElementRef<HTMLElement>;
+
   showPage(index: number): void {
     const page = this.preparedPages[index - 1];
     if (!page) return;
@@ -255,6 +257,8 @@ export class PreviewComponent implements OnInit, OnDestroy {
     if (this.viewMode === 'render' && this.validation?.requestedPage) {
       this.showPage(this.validation.requestedPage);
       this.validation.requestedPage = undefined;
+      this.cdr.detectChanges();
+      this.pageStatus?.nativeElement.focus({ preventScroll: true });
     }
     this.cdr.markForCheck();
     return doc;

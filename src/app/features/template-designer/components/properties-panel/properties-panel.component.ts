@@ -5,6 +5,8 @@
  */
 import {
   Component,
+  EventEmitter,
+  Output,
   OnInit,
   OnDestroy,
   ChangeDetectionStrategy,
@@ -48,6 +50,7 @@ type TabKey = 'general' | 'style' | 'data';
 })
 export class PropertiesPanelComponent implements OnInit, OnDestroy {
   selectedElement: TemplateElement | null = null;
+  @Output() readonly reviewFiscal = new EventEmitter<void>();
   selectedElements: TemplateElement[] = [];
   multiSelectMode = false;
   mixedFields = new Set<string>();

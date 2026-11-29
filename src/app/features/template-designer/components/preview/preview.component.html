@@ -60,7 +60,7 @@
   </div>
   @if (viewMode === 'render' && pageCount > 0) {
     <nav class="renderer-context" aria-label="Páginas del comprobante">
-      <span role="status">Página {{ currentPage }} de {{ pageCount }}</span>
+      <span role="status" tabindex="-1" #pageStatus>Página {{ currentPage }} de {{ pageCount }}</span>
       @if (pageCount > 1) {
         <button class="toolbar-btn" (click)="showPage(currentPage - 1)" [disabled]="currentPage === 1">Página anterior</button>
         <button class="toolbar-btn" (click)="showPage(currentPage + 1)" [disabled]="currentPage === pageCount">Página siguiente</button>

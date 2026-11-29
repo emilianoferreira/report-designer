@@ -1,72 +1,143 @@
-import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Output, inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, EventEmitter, Output, computed, inject, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ValidationSessionService, ScenarioMode, REPORT_SCENARIOS } from '../../services/validation-session.service';
 import { SelectionService } from '../../services/selection.service';
 import { RuleResult } from '../../utils/static-fiscal-rules';
-import { isContentValidationFinding } from '../../utils/print-validation-policy';
+import { FiscalRuleGroup } from '../../utils/fiscal-rule-catalogue';
+import { ProjectedFiscalFinding } from '../../utils/fiscal-result-projection';
+import { findingTarget } from '../../utils/validation-feedback';
 import { ValidationFeedbackComponent } from '../validation-feedback/validation-feedback.component';
 
+const sections: ReadonlyArray<{ key: FiscalRuleGroup; label: string }> = [
+  { key: 'issuer', label: 'Emisor' },
+  { key: 'identification', label: 'Identificación' },
+  { key: 'receiver', label: 'Receptor' },
+  { key: 'detail', label: 'Detalle' },
+  { key: 'amounts', label: 'Totales y tributos' },
+  { key: 'references', label: 'Referencias' },
+  { key: 'fiscal-information', label: 'Información fiscal' },
+  { key: 'adenda', label: 'Adenda' },
+  { key: 'layout', label: 'Distribución' }
+];
+
+type Filter = 'issues' | 'all' | 'violations' | 'warnings' | 'pending' | 'verified';
+type Status = ProjectedFiscalFinding['status'] | 'warning';
+
+function panelStatus(row: ProjectedFiscalFinding): Status {
+  return row.status === 'pending' && row.finding.severity === 'warning' ? 'warning' : row.status;
+}
+
+function matchesFilter(status: Status, filter: Filter): boolean {
+  switch (filter) {
+    case 'all': return true;
+    case 'issues': return status === 'normative-failure' || status === 'technical-risk' || status === 'warning';
+    case 'violations': return status === 'normative-failure';
+    case 'warnings': return status === 'technical-risk' || status === 'warning';
+    case 'pending': return status === 'pending' || status === 'warning';
+    case 'verified': return status === 'verified';
+  }
+}
+
 @Component({
-  selector: 'app-design-validation', standalone: true, imports: [AsyncPipe, FormsModule, ValidationFeedbackComponent], changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <details open><summary>Validaciones del diseño</summary>
-      <label>Escenario <select aria-label="Escenario de validación" [ngModel]="session.scenario$ | async" (ngModelChange)="select($event)">
-        @for (scenario of scenarios; track scenario.mode) {
-          <option [value]="scenario.mode" [disabled]="scenario.mode === 'json' && !session.hasImportedScenario">{{ scenario.label }}</option>
-        }
-      </select></label>
-      <label>Cargar InvoiceData JSON <input type="file" accept=".json,application/json" (change)="importFile($event)" /></label>
-      <p>Los datos se usan en memoria y también en Vista Previa. No se guardan en el molde.</p>
-      @if (error) { <p role="alert">{{ error }}</p> }
-      @if (session.pending$ | async) { <p role="status">Actualizando; los resultados anteriores ya no están vigentes.</p> }
-      @else { @if (session.report$ | async; as report) {
-        @if (session.feedback$ | async; as feedback) {
-          <app-validation-feedback [feedback]="feedback" (locate)="locate($event)" (preview)="preview($event)" />
-        }
-        @for (finding of report.results; track finding.findingId) {
-          @if (!isContentFinding(finding) && (finding.status === 'fail' || (finding.status === 'pending' && finding.severity === 'warning'))) {
-            <article [class.error]="finding.status === 'fail'">
-              <strong>{{ finding.title }} · {{ finding.status === 'fail' ? 'Confirmado' : 'Advertencia pendiente' }}</strong>
-              <p>{{ finding.category === 'technical' ? 'Técnico' : 'DGI' }} · {{ finding.message }}</p><p>{{ finding.action }}</p>
-              @if (finding.source) { <a [href]="finding.source" target="_blank" rel="noopener noreferrer">{{ finding.reference }}</a> }
-              @for (element of finding.elements; track element.id) { <button (click)="locate(element)">Seleccionar {{ element.id }}</button> }
-              <button (click)="preview(finding)">Ver página en Vista Previa</button>
-            </article>
-          }
-        }
-        <details><summary>Todos los controles y pendientes</summary>
-          @for (finding of report.results; track finding.findingId) { @if (!isContentFinding(finding)) { <p>{{ finding.id }} · {{ finding.status }} · {{ finding.message }}</p> } }
-        </details>
-      } @else { <p role="status">No se pudo preparar el análisis; revisá el escenario y sus recursos.</p> } }
-    </details>`,
-  styles: `:host{display:block;padding:10px;font-size:12px}p{line-height:1.4}label{display:block;margin:8px 0}select,input{max-width:100%}article{border-left:3px solid #bb8700;padding:8px;margin:8px 0;background:#fff7df}article.error{border-color:#b52e36;background:#fff0f0}button{margin:4px;overflow-wrap:anywhere;max-width:100%}`
+  selector: 'app-design-validation', standalone: true, imports: [FormsModule, ValidationFeedbackComponent],
+  templateUrl: './design-validation.component.html', styleUrl: './design-validation.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DesignValidationComponent {
-  readonly isContentFinding = isContentValidationFinding;
   @Output() readonly showPreview = new EventEmitter<void>();
+  @Output() readonly locateElement = new EventEmitter<RuleResult['elements'][number]>();
   readonly session = inject(ValidationSessionService);
   readonly scenarios = REPORT_SCENARIOS;
-  private selection = inject(SelectionService);
-  private cdr = inject(ChangeDetectorRef);
-  private document = inject(DOCUMENT);
+  private readonly selection = inject(SelectionService);
+  private readonly cdr = inject(ChangeDetectorRef);
+  private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  readonly feedback = toSignal(this.session.feedback$);
+  readonly pending = toSignal(this.session.pending$, { initialValue: true });
+  readonly failed = toSignal(this.session.failed$, { initialValue: false });
+  readonly scenario = toSignal(this.session.scenario$, { initialValue: 'single' });
+  readonly selectedIds = toSignal(this.selection.selectedIds$);
+  readonly activeSection = toSignal(this.selection.activeSection$);
+  readonly selectedOnly = signal(false);
+  readonly filter = signal<Filter>('issues');
+  readonly statusLabels: Record<Status, string> = {
+    verified: 'Correcto', 'normative-failure': 'Incumplimiento', 'technical-risk': 'Riesgo técnico',
+    warning: 'Advertencia pendiente', pending: 'Pendiente de verificar', 'not-applicable': 'No aplica'
+  };
+  readonly findingTarget = findingTarget;
+  readonly currentRows = computed(() => this.feedback()?.projection?.findings ?? []);
+  readonly counts = computed(() => {
+    const counts = { verified: 0, violations: 0, warnings: 0, pending: 0 };
+    for (const row of this.currentRows()) {
+      const status = panelStatus(row);
+      if (status === 'verified') counts.verified++;
+      if (status === 'normative-failure') counts.violations++;
+      if (status === 'technical-risk' || status === 'warning') counts.warnings++;
+      if (status === 'pending' || status === 'warning') counts.pending++;
+    }
+    return counts;
+  });
+  readonly groups = computed(() => {
+    const filter = this.filter();
+    const selected = this.selectedOnly() ? this.selectedIds() : undefined;
+    const section = this.activeSection();
+    const results = this.currentRows().filter(row =>
+      matchesFilter(panelStatus(row), filter) &&
+      (!this.selectedOnly() || row.finding.elements.some(element => element.section === section && selected?.has(element.id))));
+    return sections.map(group => {
+      const rows = results.filter(row => row.group === group.key);
+      return {
+        ...group,
+        rows: [...rows.filter(row => matchesFilter(panelStatus(row), 'issues')), ...rows.filter(row => !matchesFilter(panelStatus(row), 'issues'))],
+        actionable: rows.some(row => matchesFilter(panelStatus(row), 'issues'))
+      };
+    }).filter(group => group.rows.length);
+  });
+  readonly panelStatus = panelStatus;
   error = '';
-  select(mode: ScenarioMode): void { this.session.select(mode); }
-  locate(element: RuleResult['elements'][number]): void {
-    this.selection.select(element.id, element.section);
-    Array.from(this.document.querySelectorAll<HTMLElement>('[data-element-id]'))
-      .find(node => node.dataset['elementId'] === element.id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  private importRequest = 0;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => { this.importRequest++; });
   }
-  preview(finding: RuleResult): void { this.session.requestedPage = finding.page; this.showPreview.emit(); }
+
+  select(mode: ScenarioMode): void {
+    this.importRequest++;
+    this.session.select(mode);
+  }
+
+  focusSelected(): void {
+    this.selectedOnly.set(true);
+    this.filter.set('all');
+    this.heading()?.nativeElement.focus();
+  }
+
+  locate(row: ProjectedFiscalFinding, element: RuleResult['elements'][number]): void {
+    if (this.currentRows().includes(row)) this.locateElement.emit(element);
+  }
+
+  preview(row: ProjectedFiscalFinding): void {
+    if (!row.finding.page || !this.currentRows().includes(row)) return;
+    this.session.requestedPage = row.finding.page;
+    this.showPreview.emit();
+  }
+
   async importFile(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
-    const file = input.files?.[0]; if (!file) return;
+    const file = input.files?.[0];
+    if (!file) return;
+    input.value = '';
+    const request = ++this.importRequest;
     try {
       if (file.size > 2_000_000) throw new Error('El archivo supera el límite de 2 MB.');
-      this.session.importJson(await file.text()); this.error = '';
-    } catch (error) { this.error = error instanceof Error ? error.message : 'JSON inválido.'; }
-    input.value = '';
+      const json = await file.text();
+      if (request !== this.importRequest) return;
+      this.session.importJson(json);
+      this.error = '';
+    } catch (error) {
+      if (request !== this.importRequest) return;
+      this.error = error instanceof Error ? error.message : 'JSON inválido.';
+    }
     this.cdr.markForCheck();
   }
 }

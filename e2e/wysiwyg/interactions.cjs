@@ -31,6 +31,14 @@ const near = (actual, expected, tolerance=.25) => assert.ok(Math.abs(actual-expe
         return route.fulfill({body:fs.readFileSync('dist/zureo-report-designer/browser/'+asset),
           contentType:asset.endsWith('.js')?'application/javascript':asset.endsWith('.css')?'text/css':'text/html'});
       });
+      await page.addInitScript(() => {
+        window.validationFrames = 0;
+        new MutationObserver(mutations => {
+          for (const { addedNodes } of mutations) for (const node of addedNodes) {
+            if (node instanceof HTMLIFrameElement && node.style.left === '-20000px' && node.style.pointerEvents === 'none') window.validationFrames++;
+          }
+        }).observe(document, { childList: true, subtree: true });
+      });
       await page.goto('http://review.test/designer/interaction');
       await page.locator('app-design-validation').getByLabel('Escenario de validación',{exact:true}).selectOption('multi');
       const canvas=page.frameLocator('iframe[title="Lienzo con datos"]');
@@ -48,15 +56,19 @@ const near = (actual, expected, tolerance=.25) => assert.ok(Math.abs(actual-expe
       await page.getByTitle('Ajustar a otros elementos').click();
       const drag=async(id,dx,dy,handle)=>{
         await ready();
+        const frameCount = await page.evaluate(() => window.validationFrames);
         const node=handle?hit(id).locator('.resize-handle.'+handle):hit(id);
         const rect=await node.boundingBox();
         await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
         await page.mouse.down();
         await page.mouse.move(rect.x+rect.width/2+dx*ratio*zoom,rect.y+rect.height/2+dy*ratio*zoom,{steps:8});
-        await page.waitForTimeout(60);
+        // Hold past the debounce interval so a validation started during the gesture would be counted.
+        await page.waitForTimeout(350);
+        assert.equal(await page.evaluate(() => window.validationFrames), frameCount);
         const during=await box(id);
         await page.mouse.up();
         await ready();
+        await expect.poll(() => page.evaluate(() => window.validationFrames)).toBe(frameCount + 1);
         await expect.poll(async()=> (await box(id)).x).toBeCloseTo(during.x,0);
         const after=await box(id);
         for(const key of ['x','y','w','h'])near(after[key],during[key],.25);

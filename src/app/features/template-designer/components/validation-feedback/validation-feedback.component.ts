@@ -9,9 +9,11 @@ import { FeedbackGroup, ValidationFeedback } from '../../utils/validation-feedba
   selector: 'app-validation-feedback', standalone: true, imports: [NgTemplateOutlet], changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section aria-label="Controles del contenido fiscal">
+      @if (!coverageOnly) {
       <p role="status">{{ feedback.message }}</p>
       <p>{{ feedback.typeLabel }} @if (feedback.matrixVersion) { · Matriz {{ feedback.matrixVersion }} }</p>
       <p>Se evalúa este escenario del navegador. Un valor verificado no certifica el comprobante ni la salida de Zureo.</p>
+      }
       @if (feedback.receiverCoverage?.length) {
         <details data-receiver-coverage>
           <summary>Cobertura del receptor en el HTML de impresión</summary>
@@ -27,6 +29,7 @@ import { FeedbackGroup, ValidationFeedback } from '../../utils/validation-feedba
           </ul>
         </details>
       }
+      @if (!coverageOnly) {
       @for (group of feedback.groups; track group.key) {
         <details [attr.data-validation-family]="group.key" [open]="hasProminent(group)">
           <summary>{{ group.title }} · {{ group.confirmed }} confirmado(s) · {{ group.pending }} pendiente(s) · {{ group.verified }} verificado(s)</summary>
@@ -40,6 +43,7 @@ import { FeedbackGroup, ValidationFeedback } from '../../utils/validation-feedba
             }
           </details>
         </details>
+      }
       }
     </section>
     <ng-template #card let-item>
@@ -69,6 +73,7 @@ import { FeedbackGroup, ValidationFeedback } from '../../utils/validation-feedba
 export class ValidationFeedbackComponent {
   readonly roleLabels = FISCAL_ROLE_LABELS;
   @Input({ required: true }) feedback!: ValidationFeedback;
+  @Input() coverageOnly = false;
   @Input() mode: 'designer' | 'preview' = 'designer';
   @Output() readonly locate = new EventEmitter<RuleResult['elements'][number]>();
   @Output() readonly preview = new EventEmitter<RuleResult>();

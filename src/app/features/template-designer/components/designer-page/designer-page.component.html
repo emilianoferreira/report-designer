@@ -300,7 +300,7 @@
         @if (!leftPanelCollapsed) {
           <div class="panel-content">
             <app-toolbox />
-            <app-design-validation (showPreview)="setViewMode('preview')" />
+            <app-design-validation (locateElement)="locateFinding($event)" (showPreview)="setViewMode('preview')" />
           </div>
         }
         <div class="panel-edge panel-edge-left">
@@ -330,7 +330,7 @@
         </div>
         @if (!rightPanelCollapsed) {
           <div class="panel-content">
-            <app-properties-panel />
+            <app-properties-panel (reviewFiscal)="reviewSelection()" />
           </div>
         }
       </aside>
@@ -341,7 +341,7 @@
     } @else {
       <!-- Preview mode: Full-width preview -->
       <main class="panel panel-full">
-        <app-preview [draft]="isDirty" (showDesign)="setViewMode('design')" />
+        <app-preview [draft]="isDirty" (showDesign)="openSelectedFinding()" />
       </main>
     }
   </div>
