@@ -89,6 +89,7 @@ export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChang
   private initialTemplateJson = '';
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
+  private readonly validationSession = inject(ValidationSessionService);
   @ViewChild(DesignValidationComponent) private validationPanel?: DesignValidationComponent;
 
   constructor(
@@ -128,12 +129,15 @@ export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChang
   }
 
   private loadMold(mold: TemplateMold): void {
+    const previousId = this.currentMold?.id;
     this.currentMold = mold;
     this.templateName = mold.name;
     this.initialTemplateJson = JSON.stringify(mold.template);
     this.conflict = false;
     this.savedCopyId = undefined;
     this.selection.selectMultiple([], 'header');
+    if (mold.id !== previousId && mold.template.metadata.fiscalOrigin?.profile === 'uy-efactura-a4' &&
+        mold.template.compliance?.cfeType === 111) this.validationSession.select('fiscal-single');
     this.templateState.setTemplate(mold.template);
     this.templateState.clearHistory();
   }

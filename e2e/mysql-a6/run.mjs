@@ -6,6 +6,7 @@ import {checkBrowser} from '../mysql-a4/browser.mjs';
 import {login,call} from '../stage8/check-security.mjs';
 import {B} from '../stage8/check-security.mjs';
 import {expect} from '@playwright/test';
+import {checkGuidedEFacturaA4} from '../report-guided-a4.mjs';
 import {checkReportSaveConflict} from '../report-save-conflicts.mjs';
 const root=process.cwd(),checks=[];
 const {directory,report}=await runA5({verify:async({mysql,directory})=>{
@@ -115,6 +116,8 @@ const {directory,report}=await runA5({verify:async({mysql,directory})=>{
  const conflictReport=await call(mysql.urls[0],identity,'POST','/api/templates',conflictFixture,201);
  await checkReportSaveConflict(page,origin,conflictReport);
  checks.push('Angular two-tab stale report save, recovery copy, and reload on MySQL');
+ await checkGuidedEFacturaA4(page,origin);
+ checks.push('e-Factura A4 guided creation, reopen, duplicate, revision conflict, save and recovery on MySQL');
  assert.deepEqual(errors,[]);checks.push('no browser page errors');await page.goto(origin+'/templates');
  }});
 }});

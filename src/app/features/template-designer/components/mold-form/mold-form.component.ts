@@ -5,6 +5,7 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, Output, ChangeDetectionStrategy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { supportsEFacturaStartingPoint } from '../../data/e-factura-a4';
 import { ReportStartingPoint } from '../../data/blank-report';
 import {
   CompanyDocumentType,
@@ -41,7 +42,15 @@ export class MoldFormComponent implements AfterViewInit, OnDestroy {
   name = '';
   documentType: CompanyDocumentType = 'venta_contado';
   description = '';
-  startingPoint: ReportStartingPoint = 'a4';
+  startingPoint: ReportStartingPoint = 'dgi-a4';
+
+  get supportsEFactura(): boolean { return supportsEFacturaStartingPoint(this.documentType); }
+  get usesFiscalProfile(): boolean { return this.startingPoint === 'dgi-a4' || this.startingPoint === 'dgi-a4-empty'; }
+
+  selectDocumentType(type: CompanyDocumentType): void {
+    this.documentType = type;
+    if (!this.supportsEFactura && this.usesFiscalProfile) this.startingPoint = 'a4';
+  }
 
   documentTypes = Object.entries(DOCUMENT_TYPE_LABELS).map(([value, label]) => ({
     value: value as CompanyDocumentType,
@@ -57,7 +66,7 @@ export class MoldFormComponent implements AfterViewInit, OnDestroy {
   }
 
   get isValid(): boolean {
-    return this.name.trim().length > 0;
+    return this.name.trim().length > 0 && (this.isEdit || !this.usesFiscalProfile || this.supportsEFactura);
   }
 
   ngOnInit(): void {

@@ -6,6 +6,7 @@ import { ActivatedRoute, ActivatedRouteSnapshot, CanActivateFn, Router, RouterSt
 import { routes } from '../../../../app.routes';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { createDefaultTemplate } from '../../data/default-template';
+import { ValidationSessionService } from '../../services/validation-session.service';
 import { SelectionService } from '../../services/selection.service';
 import { TemplateStateService } from '../../services/template-state.service';
 import { TemplateStorageService } from '../../services/template-storage.service';
@@ -36,6 +37,7 @@ describe('DesignerPageComponent report saves', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(),
+      { provide: ValidationSessionService, useValue: jasmine.createSpyObj('validationSession', ['select']) },
       { provide: ElementRef, useValue: new ElementRef(document.createElement('div')) },
       { provide: AuthService, useValue: { leavingSession: false, session: { role: 'editor' } } }] });
     http = TestBed.inject(HttpTestingController);

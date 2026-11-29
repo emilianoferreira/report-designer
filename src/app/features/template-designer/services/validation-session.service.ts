@@ -6,6 +6,7 @@ import { InvoiceData, ReportTemplate } from '../../../core/models/template.model
 import { TemplateStateService } from './template-state.service';
 import { HtmlRendererService } from './html-renderer.service';
 import { SAMPLE_INVOICE_DATA, SAMPLE_INVOICE_FIFTEEN, SAMPLE_INVOICE_MULTILINE } from '../data/sample-invoice';
+import { sampleEFacturaA4 } from '../data/sample-e-factura-a4';
 import { sampleFiscalInvoice } from '../data/sample-fiscal-invoice';
 import { buildValidationContext } from '../utils/fiscal-context';
 import { RenderedFiscalReport } from '../utils/rendered-fiscal-rules';
@@ -55,7 +56,13 @@ export class ValidationSessionService implements OnDestroy {
   data(template = this.state.getCurrentTemplate()): InvoiceData {
     const mode = this.scenario$.value;
     if (mode === 'json' && this.imported) return this.imported;
-    if (mode.startsWith('fiscal')) return sampleFiscalInvoice(template.compliance, mode.endsWith('multi'));
+    if (mode.startsWith('fiscal')) {
+      const multiline = mode === 'fiscal-multi';
+      if (template.metadata.fiscalOrigin?.profile === 'uy-efactura-a4' && template.compliance?.cfeType === 111) {
+        return sampleEFacturaA4(multiline ? 5 : 1);
+      }
+      return sampleFiscalInvoice(template.compliance, multiline);
+    }
     if (mode === 'fifteen') return SAMPLE_INVOICE_FIFTEEN;
     return mode === 'multi' ? SAMPLE_INVOICE_MULTILINE : SAMPLE_INVOICE_DATA;
   }
