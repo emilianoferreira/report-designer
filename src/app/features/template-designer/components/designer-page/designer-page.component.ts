@@ -136,8 +136,10 @@ export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChang
     this.conflict = false;
     this.savedCopyId = undefined;
     this.selection.selectMultiple([], 'header');
-    if (mold.id !== previousId && mold.template.metadata.fiscalOrigin?.profile === 'uy-efactura-a4' &&
-        mold.template.compliance?.cfeType === 111) this.validationSession.select('fiscal-single');
+    const profile = mold.template.metadata.fiscalOrigin?.profile;
+    const type = mold.template.compliance?.cfeType;
+    if (mold.id !== previousId && ((profile === 'uy-efactura-a4' && type === 111) ||
+        (profile === 'uy-eticket-80' && type === 101))) this.validationSession.select('fiscal-single');
     this.templateState.setTemplate(mold.template);
     this.templateState.clearHistory();
   }

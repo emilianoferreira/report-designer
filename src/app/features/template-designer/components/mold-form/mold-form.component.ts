@@ -45,7 +45,9 @@ export class MoldFormComponent implements AfterViewInit, OnDestroy {
   startingPoint: ReportStartingPoint = 'dgi-a4';
 
   get supportsEFactura(): boolean { return supportsEFacturaStartingPoint(this.documentType); }
-  get usesFiscalProfile(): boolean { return this.startingPoint === 'dgi-a4' || this.startingPoint === 'dgi-a4-empty'; }
+  get usesFiscalProfile(): boolean {
+    return this.startingPoint === 'dgi-a4' || this.startingPoint === 'dgi-a4-empty' || this.startingPoint === 'dgi-ticket-80';
+  }
 
   selectDocumentType(type: CompanyDocumentType): void {
     this.documentType = type;

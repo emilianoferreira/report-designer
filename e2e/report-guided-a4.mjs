@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { expect } from '@playwright/test';
+import { checkGuidedETicket80 } from './report-guided-ticket.mjs';
 import { checkReportSaveConflict } from './report-save-conflicts.mjs';
 
 export async function checkGuidedEFacturaA4(page, origin) {
@@ -86,9 +87,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         await checkGuidedEFacturaA4(page, origin);
+        await checkGuidedETicket80(page, origin);
         assert.deepEqual(errors, []);
       }
     });
-    console.log('PASS: guided e-Factura A4 creation, preview, duplicate and conflict recovery on PostgreSQL.');
+    console.log('PASS: guided e-Factura A4 creation, preview, duplicate and conflict recovery, plus e-Ticket 80 mm creation and PDF, on PostgreSQL.');
   } });
 }

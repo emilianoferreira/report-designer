@@ -35,7 +35,7 @@ export interface TemplateMetadata {
   status: 'draft' | 'published' | 'archived';
   basedOn?: string;        // parent template ID for inheritance
   /** Provenance of the opt-in starting profile, independent of subsequent edits. */
-  fiscalOrigin?: { profile: 'uy-efactura-a4'; matrixVersion: string; recipeVersion?: 1 };
+  fiscalOrigin?: { profile: 'uy-efactura-a4' | 'uy-eticket-80'; matrixVersion: string; recipeVersion?: 1 };
 }
 
 export type PaperType = 'a4' | 'a5' | 'ticket-58' | 'ticket-80' | 'custom';

@@ -9,7 +9,7 @@ export function supportsEFacturaStartingPoint(type: CompanyDocumentType): boolea
 
 export const E_FACTURA_SEAL_BOX = { x: 0, y: 35, width: 28, height: 28 };
 
-export function createEFacturaSeal(): TemplateElement {
+export function createDgiSeal(): TemplateElement {
   const { x, y, width, height } = E_FACTURA_SEAL_BOX;
   return {
     ...createElement('qrCode', { x, y }, { name: 'Sello digital DGI', size: { width, height } }),
@@ -82,7 +82,7 @@ export function applyEFacturaA4Profile(template: ReportTemplate, withRecipe: boo
     field('Total', 'fiscal.totalAmount', 'totals.amount', 150, 21, 40),
     label('Total a pagar', 90, 28, 58),
     field('Total a pagar', 'fiscal.totalPayable', 'totals.payable', 150, 28, 40),
-    createEFacturaSeal(),
+    createDgiSeal(),
     label('Código de seguridad', 0, 64, 52),
     field('Código de seguridad', 'fiscal.securityCode', 'security.code', 0, 71, 52),
     label('Fecha emisor', 64, 39, 45),

@@ -1,4 +1,4 @@
-import { createEFacturaSeal, E_FACTURA_SEAL_BOX } from '../data/e-factura-a4';
+import { createDgiSeal, E_FACTURA_SEAL_BOX } from '../data/e-factura-a4';
 import type { RuleResult } from '../utils/static-fiscal-rules';
 import { mmToPx } from '../utils/coordinate-utils';
 import { DOCUMENT } from '@angular/common';
@@ -8,6 +8,7 @@ import { InvoiceData, ReportTemplate, SectionDefinition } from '../../../core/mo
 import { TemplateStateService } from './template-state.service';
 import { HtmlRendererService } from './html-renderer.service';
 import { SAMPLE_INVOICE_DATA, SAMPLE_INVOICE_FIFTEEN, SAMPLE_INVOICE_MULTILINE } from '../data/sample-invoice';
+import { sampleETicket80 } from '../data/sample-e-ticket-80';
 import { sampleEFacturaA4 } from '../data/sample-e-factura-a4';
 import { sampleFiscalInvoice } from '../data/sample-fiscal-invoice';
 import { buildValidationContext } from '../utils/fiscal-context';
@@ -62,6 +63,9 @@ export class ValidationSessionService implements OnDestroy {
       const multiline = mode === 'fiscal-multi';
       if (template.metadata.fiscalOrigin?.profile === 'uy-efactura-a4' && template.compliance?.cfeType === 111) {
         return sampleEFacturaA4(multiline ? 5 : 1);
+      }
+      if (template.metadata.fiscalOrigin?.profile === 'uy-eticket-80' && template.compliance?.cfeType === 101) {
+        return sampleETicket80(multiline ? 5 : 1);
       }
       return sampleFiscalInvoice(template.compliance, multiline);
     }
@@ -138,7 +142,7 @@ export class ValidationSessionService implements OnDestroy {
     const current = this.state.getCurrentTemplate();
     const version = this.generation;
     const candidate = structuredClone(current);
-    candidate.sections.footer.elements.push(createEFacturaSeal());
+    candidate.sections.footer.elements.push(createDgiSeal());
     const data = this.data(current);
     const stillCurrent = () => this.generation === version &&
       this.state.getCurrentTemplate() === current && this.report$.value === before && canEdit();

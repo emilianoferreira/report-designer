@@ -55,8 +55,8 @@ export class TemplateStorageService {
     return copy;
   }
   async create(name: string, documentType: CompanyDocumentType, description = '', startingPoint: ReportStartingPoint = 'example'): Promise<TemplateMold> {
-    if ((startingPoint === 'dgi-a4' || startingPoint === 'dgi-a4-empty') && !supportsEFacturaStartingPoint(documentType)) {
-      throw new Error('El punto de partida e-Factura requiere un tipo comercial de venta.');
+    if ((startingPoint === 'dgi-a4' || startingPoint === 'dgi-a4-empty' || startingPoint === 'dgi-ticket-80') && !supportsEFacturaStartingPoint(documentType)) {
+      throw new Error('El punto de partida fiscal requiere un tipo comercial de venta.');
     }
     const template = createReportStartingPoint(startingPoint);
     template.metadata.name = name;

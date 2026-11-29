@@ -351,7 +351,7 @@ ${footerHtml}
       padding-top: 3px;
     }`;
 
-    if (opts.resolveData && template.metadata.fiscalOrigin?.recipeVersion === 1 && page.paperType === 'a4') {
+    if (opts.resolveData && template.metadata.fiscalOrigin?.recipeVersion === 1) {
       css += '\n    .detail-table td, .element-datafield { overflow-wrap: anywhere; }';
     }
 
