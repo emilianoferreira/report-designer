@@ -19,6 +19,10 @@
     }
   </div>
 
+  <div aria-live="polite">
+    @if (repairPending()) { Probando el sello en la salida… }
+    @else { {{ repairMessage() }} }
+  </div>
   @if (failed()) {
     <button type="button" (click)="session.retry()">Reintentar evaluación</button>
   }
@@ -67,6 +71,10 @@
             }
             @if (row.reference; as reference) {
               <a [href]="reference.url" target="_blank" rel="noopener noreferrer">{{ reference.locator }}</a>
+            }
+            @if (canRestoreSeal(row.finding)) {
+              <p>Agrega el QR de 28 × 28 mm en su posición original del pie, vinculado a los datos del escenario.</p>
+              <button type="button" [disabled]="repairPending()" (click)="restoreSeal(row.finding)">Restaurar sello QR</button>
             }
             @if (row.finding.elements.length || row.finding.page) {
               <div class="actions">

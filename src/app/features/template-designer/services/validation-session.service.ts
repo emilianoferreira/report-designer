@@ -1,8 +1,10 @@
+import { createEFacturaSeal, E_FACTURA_SEAL_BOX } from '../data/e-factura-a4';
+import type { RuleResult } from '../utils/static-fiscal-rules';
 import { mmToPx } from '../utils/coordinate-utils';
 import { DOCUMENT } from '@angular/common';
 import { Inject, Injectable, OnDestroy } from '@angular/core';
 import { BehaviorSubject, combineLatest, Subscription } from 'rxjs';
-import { InvoiceData, ReportTemplate } from '../../../core/models/template.model';
+import { InvoiceData, ReportTemplate, SectionDefinition } from '../../../core/models/template.model';
 import { TemplateStateService } from './template-state.service';
 import { HtmlRendererService } from './html-renderer.service';
 import { SAMPLE_INVOICE_DATA, SAMPLE_INVOICE_FIFTEEN, SAMPLE_INVOICE_MULTILINE } from '../data/sample-invoice';
@@ -113,13 +115,73 @@ export class ValidationSessionService implements OnDestroy {
     return this.highlights.get(id);
   }
 
-  private async prepare(template: ReportTemplate, version: number): Promise<void> {
-    const data = this.data(template);
-    const artifact = this.renderer.renderWithEvidence(template, data, true);
+  canRestoreSeal(finding: RuleResult): boolean {
+    if (finding.ruleId !== 'QR-01' || finding.status !== 'fail' || this.pending$.value ||
+        !this.report$.value?.results.includes(finding)) return false;
+    const { metadata, compliance, page, sections } = this.state.getCurrentTemplate();
+    if (metadata.fiscalOrigin?.profile !== 'uy-efactura-a4' || metadata.fiscalOrigin.recipeVersion !== 1 ||
+        compliance?.cfeType !== 111 || compliance.medium !== 'sheet' || compliance.printingMode !== 'blank-paper' ||
+        page.paperType !== 'a4' || page.width !== 210 || page.height !== 297 || page.orientation !== 'portrait' || page.dynamicHeight) return false;
+    const all = (Object.values(sections) as Array<SectionDefinition | undefined>).flatMap(section => section?.elements ?? []);
+    if (all.some(element => element.type === 'qrCode' || element.fiscalRoles?.includes('security.qr'))) return false;
+    const { x, y, width, height } = E_FACTURA_SEAL_BOX;
+    if (x + width > page.width - page.margins.left - page.margins.right ||
+        y + height > sections.footer.height) return false;
+    return !sections.footer.elements.some(({ position, size }) =>
+      position.x < x + width && position.x + size.width > x &&
+      position.y < y + height && position.y + size.height > y);
+  }
+
+  async restoreSeal(finding: RuleResult, canEdit: () => boolean): Promise<boolean> {
+    if (!canEdit() || !this.canRestoreSeal(finding)) return false;
+    const before = this.report$.value!;
+    const current = this.state.getCurrentTemplate();
+    const version = this.generation;
+    const candidate = structuredClone(current);
+    candidate.sections.footer.elements.push(createEFacturaSeal());
+    const data = this.data(current);
+    const stillCurrent = () => this.generation === version &&
+      this.state.getCurrentTemplate() === current && this.report$.value === before && canEdit();
+    const frame = this.createFrame(candidate);
+    try {
+      const doc = frame.contentDocument;
+      if (!doc) return false;
+      const artifact = this.renderer.renderWithEvidence(candidate, data, true);
+      doc.open(); doc.write(artifact.html); doc.close();
+      const prepared = await prepareBrowserPrint(doc, candidate, buildValidationContext(candidate.compliance, data),
+        artifact.evidence, stillCurrent);
+      if (!prepared?.resourcesReady || prepared.paginationPending || !stillCurrent()) return false;
+      const results = prepared.report.results;
+      if (['QR-01', 'QR-02', 'QR-03', 'QR-04'].some(rule =>
+        results.filter(row => row.ruleId === rule && row.status === 'pass').length !== prepared.pages)) return false;
+
+      const key = (row: RuleResult) => JSON.stringify([row.ruleId, row.page, row.fieldPath, row.elements, row.evidenceIds]);
+      const previousRisks = new Set(before.results.filter(row =>
+        row.status === 'fail' || row.category === 'technical' && row.severity === 'warning').map(key));
+      if (results.some(row => (row.status === 'fail' || row.category === 'technical' && row.severity === 'warning') &&
+        !previousRisks.has(key(row)))) return false;
+      this.state.setTemplate(candidate);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      frame.remove();
+    }
+  }
+
+  private createFrame(template: ReportTemplate): HTMLIFrameElement {
     const frame = this.document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-same-origin'); frame.setAttribute('aria-hidden', 'true'); frame.tabIndex = -1;
     frame.style.cssText = 'position:fixed;left:-20000px;top:0;width:' + mmToPx(template.page.width) + 'px;height:1000px;border:0;pointer-events:none';
-    this.document.body.append(frame); this.frame = frame;
+    this.document.body.append(frame);
+    return frame;
+  }
+
+  private async prepare(template: ReportTemplate, version: number): Promise<void> {
+    const data = this.data(template);
+    const artifact = this.renderer.renderWithEvidence(template, data, true);
+    const frame = this.createFrame(template);
+    this.frame = frame;
     try {
       const doc = frame.contentDocument;
       if (!doc) throw new Error('No se pudo abrir el documento de validación.');

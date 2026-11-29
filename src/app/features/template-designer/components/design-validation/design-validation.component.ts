@@ -1,3 +1,4 @@
+import { AuthService } from '../../../../core/auth/auth.service';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, EventEmitter, Output, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -49,6 +50,9 @@ export class DesignValidationComponent {
   @Output() readonly locateElement = new EventEmitter<RuleResult['elements'][number]>();
   readonly session = inject(ValidationSessionService);
   readonly scenarios = REPORT_SCENARIOS;
+  private readonly auth = inject(AuthService);
+  readonly repairPending = signal(false);
+  readonly repairMessage = signal('');
   private readonly selection = inject(SelectionService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
@@ -120,6 +124,22 @@ export class DesignValidationComponent {
     if (!row.finding.page || !this.currentRows().includes(row)) return;
     this.session.requestedPage = row.finding.page;
     this.showPreview.emit();
+  }
+
+  canRestoreSeal(finding: RuleResult): boolean {
+    return !this.auth.leavingSession && this.auth.session?.role === 'editor' && this.session.canRestoreSeal(finding);
+  }
+
+  async restoreSeal(finding: RuleResult): Promise<void> {
+    if (this.repairPending() || !this.canRestoreSeal(finding)) return;
+    this.repairMessage.set('');
+    this.repairPending.set(true);
+    const applied = await this.session.restoreSeal(finding,
+      () => !this.auth.leavingSession && this.auth.session?.role === 'editor');
+    if (applied) this.heading()?.nativeElement.focus();
+    this.repairPending.set(false);
+    this.repairMessage.set(applied ? 'Sello restaurado en el borrador. Podés deshacer el cambio.' :
+      'No se aplicó la corrección. Revisá el espacio, los datos y los controles del sello.');
   }
 
   async importFile(event: Event): Promise<void> {

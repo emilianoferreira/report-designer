@@ -1,3 +1,4 @@
+import { createReportStartingPoint } from '../data/blank-report';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { ValidationSessionService } from './validation-session.service';
 import { TemplateStateService } from './template-state.service';
@@ -95,6 +96,35 @@ describe('Designer validation session', () => {
     expect(session.feedback$.value?.projection).toBeDefined();
     session.ngOnDestroy();
   });
+  it('restores a verified missing seal as one undo step and drops obsolete corrections', async () => {
+    const state = TestBed.inject(TemplateStateService);
+    const template = createReportStartingPoint('dgi-a4');
+    const footer = template.sections.footer;
+    footer.elements = footer.elements.filter(element => element.type !== 'qrCode');
+    state.setTemplate(template);
+    state.clearHistory();
+    const session = TestBed.inject(ValidationSessionService);
+    session.select('fiscal-single');
+    for (let count = 0; count < 60 && session.pending$.value; count++) await new Promise(resolve => setTimeout(resolve, 50));
+    const finding = session.report$.value!.results.find(row => row.ruleId === 'QR-01')!;
+    expect(session.canRestoreSeal(finding)).toBeTrue();
+    expect(await session.restoreSeal(finding, () => false)).toBeFalse();
+    const stale = session.restoreSeal(finding, () => true);
+    session.select('fiscal-multi');
+    expect(await stale).toBeFalse();
+    expect(state.canUndo).toBeFalse();
+    for (let count = 0; count < 60 && session.pending$.value; count++) await new Promise(resolve => setTimeout(resolve, 50));
+    const latest = session.report$.value!.results.find(row => row.ruleId === 'QR-01')!;
+    expect(await session.restoreSeal(latest, () => true)).toBeTrue();
+    expect(state.getCurrentTemplate().sections.footer.elements.filter(element => element.type === 'qrCode').length).toBe(1);
+    state.undo();
+    expect(JSON.stringify(state.getCurrentTemplate())).toBe(JSON.stringify(template));
+    expect(state.canUndo).toBeFalse();
+    state.redo();
+    expect(state.getCurrentTemplate().sections.footer.elements.filter(element => element.type === 'qrCode').length).toBe(1);
+    session.ngOnDestroy();
+  });
+
   it('publishes content feedback and highlights confirmed fields, then clears both immediately on scenario changes', async () => {
     const template = createDefaultTemplate(), element = createElement('dataField');
     if (element.type !== 'dataField') throw new Error('Unexpected element');

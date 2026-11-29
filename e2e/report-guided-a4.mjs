@@ -53,6 +53,24 @@ export async function checkGuidedEFacturaA4(page, origin) {
   assert.notEqual(copy.id, guided.id);
   await expect(page).toHaveURL(origin + '/designer/' + copy.id);
   await expect(scenario).toHaveValue('fiscal-single');
+  const seal = template.sections.footer.elements.find(element => element.type === 'qrCode');
+  await page.locator(`[data-element-id="${seal.id}"]`).click();
+  await page.keyboard.press('Delete');
+  const correction = page.getByRole('button', { name: 'Restaurar sello QR', exact: true });
+  await expect(correction).toBeVisible();
+  pending = response('PUT', '/design');
+  await page.getByRole('button', { name: 'Guardar', exact: true }).click();
+  assert.equal((await pending).status(), 200);
+  await correction.press('Enter');
+  await expect(panel).toContainText('Sello restaurado en el borrador');
+  await expect(panel).toContainText('Sin fallos que bloqueen la impresión');
+  await page.getByTitle('Deshacer (Ctrl+Z)', { exact: true }).click();
+  await expect(correction).toBeVisible();
+  await page.getByTitle('Rehacer (Ctrl+Y)', { exact: true }).click();
+  await expect(correction).toHaveCount(0);
+  pending = response('PUT', '/design');
+  await page.getByRole('button', { name: 'Guardar', exact: true }).click();
+  assert.equal((await pending).status(), 200);
   await checkReportSaveConflict(page, origin, guided);
   await page.goto(origin + '/templates');
 }

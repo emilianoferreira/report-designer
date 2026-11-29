@@ -7,6 +7,16 @@ export function supportsEFacturaStartingPoint(type: CompanyDocumentType): boolea
   return type === 'venta_contado' || type === 'venta_credito';
 }
 
+export const E_FACTURA_SEAL_BOX = { x: 0, y: 35, width: 28, height: 28 };
+
+export function createEFacturaSeal(): TemplateElement {
+  const { x, y, width, height } = E_FACTURA_SEAL_BOX;
+  return {
+    ...createElement('qrCode', { x, y }, { name: 'Sello digital DGI', size: { width, height } }),
+    type: 'qrCode', dataBinding: 'fiscal.qrPayload', errorCorrection: 'M', fiscalRoles: ['security.qr']
+  };
+}
+
 /** e-Factura (111), A4 portrait, blank paper, domestic buyer with RUT and one VAT rate. */
 export function applyEFacturaA4Profile(template: ReportTemplate, withRecipe: boolean): ReportTemplate {
   template.compliance = {
@@ -21,7 +31,7 @@ export function applyEFacturaA4Profile(template: ReportTemplate, withRecipe: boo
   const field = (name: string, source: string, role: FiscalRole, x: number, y: number, width: number,
     height = 6, format?: FormatDefinition): TemplateElement => ({
     ...createElement('dataField', { x, y }, { name, size: { width, height } }),
-    type: 'dataField', binding: { source, format }, fiscalRoles: [role]
+    type: 'dataField', binding: { source, ...(format ? { format } : {}) }, fiscalRoles: [role]
   });
   const label = (content: string, x: number, y: number, width: number, role?: FiscalRole): TemplateElement => ({
     ...createElement('text', { x, y }, { name: content, size: { width, height: 6 } }),
@@ -72,8 +82,7 @@ export function applyEFacturaA4Profile(template: ReportTemplate, withRecipe: boo
     field('Total', 'fiscal.totalAmount', 'totals.amount', 150, 21, 40),
     label('Total a pagar', 90, 28, 58),
     field('Total a pagar', 'fiscal.totalPayable', 'totals.payable', 150, 28, 40),
-    { ...createElement('qrCode', { x: 0, y: 35 }, { name: 'Sello digital DGI', size: { width: 28, height: 28 } }),
-      type: 'qrCode', dataBinding: 'fiscal.qrPayload', errorCorrection: 'M', fiscalRoles: ['security.qr'] },
+    createEFacturaSeal(),
     label('Código de seguridad', 0, 64, 52),
     field('Código de seguridad', 'fiscal.securityCode', 'security.code', 0, 71, 52),
     label('Fecha emisor', 64, 39, 45),
