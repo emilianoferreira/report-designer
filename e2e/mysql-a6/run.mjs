@@ -8,9 +8,12 @@ import {B} from '../stage8/check-security.mjs';
 import {expect} from '@playwright/test';
 import {checkGuidedETicket80} from '../report-guided-ticket.mjs';
 import {checkGuidedEFacturaA4} from '../report-guided-a4.mjs';
+import {checkFiscalServer} from '../report-fiscal-server.mjs';
 import {checkReportSaveConflict} from '../report-save-conflicts.mjs';
 const root=process.cwd(),checks=[];
 const {directory,report}=await runA5({verify:async({mysql,directory})=>{
+ await checkFiscalServer(mysql.urls[0],mysql.users.viewer);
+ checks.push('Server fiscal verdict validates paper limits, applicability, and browser session permissions on MySQL');
  const identity=await login(mysql.urls[0],mysql.users.alice),reportIds={};
  for(const key of ['report-a4','report-ticket-80']){const fixture=JSON.parse(await readFile('e2e/stage0/fixtures/'+key+'.json','utf8'));reportIds[key]=(await call(mysql.urls[0],identity,'POST','/api/templates',fixture,201)).id;}
  return checkBrowser({root,url:mysql.urls[0],user:mysql.users.multi,company:B,directory,exercise:async({page,origin})=>{

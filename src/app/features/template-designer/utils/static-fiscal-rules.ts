@@ -1,3 +1,4 @@
+import paper from '../../../../../contracts/fiscal-paper.json';
 import { ReportTemplate } from '../../../core/models/template.model';
 import { CFE_TYPES, ValidationContext } from '../../../core/models/fiscal.model';
 import { ValidationFinding } from '../../../core/models/validation.model';
@@ -24,7 +25,7 @@ export interface StaticFiscalReport {
   receiverObligations?: ReceiverRequirements;
   obligationMatrix?: { version: string; cells: Array<{ id: string; obligation: Obligation }> };
   fieldRequirements?: Array<{ id: string; applicability: 'required' | 'optional' | 'pending' | 'not-applicable' }>;
-  catalogueVersion: 'stage-0.3';
+  catalogueVersion: typeof paper.catalogueVersion;
   scope: 'static-browser';
   status: 'violations' | 'incomplete' | 'no-detected-failures';
   results: RuleResult[];
@@ -56,10 +57,12 @@ export function evaluateStaticFiscalRules(template: ReportTemplate, context: Val
     } else if (p.medium !== medium) add(id, title, 'not-applicable', 'El soporte declarado es otro.', reference);
     else {
       const short = Math.min(w, h), long = Math.max(w, h);
-      const fits = medium === 'roll' ? w >= 57 : short >= 57 && long >= 150 && short <= 216 && long <= 356;
+      const { minShortMm, minLongMm, maxShortMm, maxLongMm } = paper.sheet;
+      const fits = medium === 'roll' ? w >= paper.roll.minWidthMm :
+        short >= minShortMm && long >= minLongMm && short <= maxShortMm && long <= maxLongMm;
       add(id, title, fits ? 'pass' : 'fail', `${w} × ${h} mm declarados. ` + (medium === 'roll' ?
-        'Ancho mínimo de rollo: 57 mm; no se impone un largo máximo.' :
-        'Hoja entre 150 × 57 y 356 × 216 mm, admitiendo ambas orientaciones.'), reference,
+        `Ancho mínimo de rollo: ${paper.roll.minWidthMm} mm; no se impone un largo máximo.` :
+        `Hoja entre ${minLongMm} × ${minShortMm} y ${maxLongMm} × ${maxShortMm} mm, admitiendo ambas orientaciones.`), reference,
         'Revisar el tamaño del papel en Diseño. La medida física se verificará al imprimir.');
     }
   }
@@ -81,7 +84,7 @@ export function evaluateStaticFiscalRules(template: ReportTemplate, context: Val
     ids.add(el.id);
   }
   const receiver = receiverRequirements(context);
-  return { catalogueVersion: 'stage-0.3', scope: 'static-browser', receiverObligations: receiver,
+  return { catalogueVersion: paper.catalogueVersion, scope: 'static-browser', receiverObligations: receiver,
     obligationMatrix: { version: FISCAL_MATRIX_VERSION, cells: FISCAL_OBLIGATION_MATRIX.map(row => ({ id: row.id, obligation: obligationForContext(row, context, receiver) })) },
     fieldRequirements: FISCAL_FIELD_REQUIREMENTS.map(rule => ({ id: rule.id, applicability: rule.applicability(context) })),
     status: results.some(r => r.status === 'fail') ? 'violations' : results.some(r => r.status === 'pending') ? 'incomplete' : 'no-detected-failures', results };

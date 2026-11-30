@@ -8,6 +8,7 @@ describe('DGI layout proposals', () => {
       const base = createReportStartingPoint(profile);
       const [issuer, locked] = base.sections.header.elements;
       const original = { ...issuer.position };
+      issuer.size = { height: issuer.size.height, width: issuer.size.width };
       issuer.position = { ...original, x: original.x + 1 };
       issuer.style = { ...issuer.style, backgroundColor: '#226644' };
       locked.position = { ...locked.position, x: locked.position.x + 2 };
@@ -17,7 +18,9 @@ describe('DGI layout proposals', () => {
 
       const proposal = proposeRecipeLayout(base, 'header');
       expect(proposal?.changes.map(change => change.id)).toEqual([issuer.id]);
-      expect(proposal?.candidate.sections.header.elements[0]).toEqual({ ...issuer, position: original });
+      const restored = proposal?.candidate.sections.header.elements[0];
+      expect(restored).toEqual({ ...issuer, position: original });
+      expect(JSON.stringify(restored?.size)).toBe(JSON.stringify(issuer.size));
       expect(proposal?.candidate.sections.header.elements[1]).toEqual(locked);
       expect(proposal?.candidate.sections.header.elements.at(-1)).toEqual(custom);
       expect(proposal?.candidate.sections.footer).toEqual(base.sections.footer);

@@ -1,9 +1,12 @@
 import type { LayoutSection } from '../../utils/dgi-layout-proposal';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, EventEmitter, Output, computed, inject, signal, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { finalize, skip, takeUntil, timeout } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { ValidationSessionService, ScenarioMode, REPORT_SCENARIOS } from '../../services/validation-session.service';
+import { TemplateStateService } from '../../services/template-state.service';
+import { FiscalServerReport, ServerFiscalValidationService } from '../../services/server-fiscal-validation.service';
 import { SelectionService } from '../../services/selection.service';
 import { RuleResult } from '../../utils/static-fiscal-rules';
 import { FiscalRuleGroup } from '../../utils/fiscal-rule-catalogue';
@@ -58,6 +61,16 @@ export class DesignValidationComponent {
   readonly sectionLabel: Record<LayoutSection, string> = { header: 'Encabezado', detail: 'Detalle', footer: 'Pie' };
   canEdit(): boolean { return !this.auth.leavingSession && this.auth.session?.role === 'editor'; }
   private readonly selection = inject(SelectionService);
+  private readonly state = inject(TemplateStateService);
+  private readonly serverValidation = inject(ServerFiscalValidationService);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly serverPending = signal(false);
+  readonly serverResult = signal<FiscalServerReport | undefined>(undefined);
+  readonly serverUnavailable = signal(false);
+  readonly serverStatusLabels = {
+    pass: 'Correcto', fail: 'Incumplimiento', pending: 'Pendiente de verificar', 'not-applicable': 'No aplica'
+  };
+
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
   readonly feedback = toSignal(this.session.feedback$);
@@ -110,7 +123,28 @@ export class DesignValidationComponent {
   private importRequest = 0;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => { this.importRequest++; });
+    this.destroyRef.onDestroy(() => { this.importRequest++; });
+    this.session.feedback$.pipe(skip(1), takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      this.serverResult.set(undefined);
+      this.serverUnavailable.set(false);
+    });
+  }
+
+  evaluateOnServer(): void {
+    if (this.serverPending() || this.pending() || !this.feedback() || this.auth.leavingSession) return;
+    this.serverResult.set(undefined);
+    this.serverUnavailable.set(false);
+    this.serverPending.set(true);
+    const template = this.state.getCurrentTemplate();
+    this.serverValidation.evaluate(template, this.session.data(template)).pipe(
+      timeout(10000),
+      takeUntil(this.session.feedback$.pipe(skip(1))),
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.serverPending.set(false))
+    ).subscribe({
+      next: result => this.serverResult.set(result),
+      error: () => this.serverUnavailable.set(true)
+    });
   }
 
   select(mode: ScenarioMode): void {

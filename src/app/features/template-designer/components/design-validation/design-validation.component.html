@@ -34,6 +34,33 @@
       <li><strong>{{ counts().pending }}</strong> Pendientes</li>
     </ul>
     <p class="scope">Solo este escenario y la salida del navegador. {{ result.message }}</p>
+    <details class="server-validation">
+      <summary>Dictamen del servidor</summary>
+      <p>Evalúa las dimensiones declaradas del molde para el escenario activo.</p>
+      <button type="button" [disabled]="serverPending()" (click)="evaluateOnServer()">Consultar dictamen</button>
+      <div aria-live="polite">
+        @if (serverPending()) { <p>Consultando el dictamen…</p> }
+        @if (serverUnavailable()) { <p>El dictamen no está disponible. Podés seguir usando la validación del navegador.</p> }
+        @if (serverResult(); as report) {
+          <p>Catálogo {{ report.catalogueVersion }} ·
+            @switch (report.status) {
+              @case ('violations') { Incumplimiento en las dimensiones declaradas }
+              @case ('not-applicable') { No aplica al escenario }
+              @default { Revisión parcial }
+            }
+          </p>
+          <ul>
+            @for (row of report.findings; track row.ruleId) {
+              <li>
+                <strong>{{ row.title }} · {{ serverStatusLabels[row.status] }}</strong> ({{ row.ruleId }})
+                <p>{{ row.message }}</p>
+                @if (row.source) { <a [href]="row.source" target="_blank" rel="noopener noreferrer">{{ row.reference }}</a> }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </details>
     <label for="dgi-filter">Mostrar</label>
     <select id="dgi-filter" [ngModel]="filter()" (ngModelChange)="filter.set($event)">
       <option value="issues">Por atender</option>

@@ -79,8 +79,8 @@ function layoutProposal(base: ReportTemplate, section: LayoutSection, changes: L
   for (const element of candidate.sections[section].elements) {
     const change = byId.get(element.id);
     if (change) {
-      element.position = change.position;
-      element.size = change.size;
+      Object.assign(element.position, change.position);
+      Object.assign(element.size, change.size);
     }
   }
   return { base, candidate, section, changes };

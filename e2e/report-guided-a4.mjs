@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { expect } from '@playwright/test';
 import { checkGuidedETicket80 } from './report-guided-ticket.mjs';
+import { checkFiscalServer } from './report-fiscal-server.mjs';
 import { checkReportSaveConflict } from './report-save-conflicts.mjs';
 
 export async function checkGuidedEFacturaA4(page, origin) {
@@ -35,7 +36,30 @@ export async function checkGuidedEFacturaA4(page, origin) {
   const panel = page.locator('app-design-validation');
   await expect(panel).toContainText('Actualizado');
   await expect(panel).toContainText('Sin fallos que bloqueen la impresión');
+  const server = panel.locator('.server-validation');
+  await server.getByText('Dictamen del servidor', { exact: true }).click();
+  pending = response('POST', '/api/fiscal/validation');
+  await server.getByRole('button', { name: 'Consultar dictamen', exact: true }).click();
+  const decision = await pending;
+  assert.equal(decision.status(), 200);
+  const submitted = decision.request().postDataJSON();
+  assert.deepEqual(Object.keys(submitted).sort(), ['fiscal', 'page', 'profile', 'schemaVersion']);
+  assert.deepEqual(Object.keys(submitted.fiscal).sort(), ['cfeType', 'isCfe', 'schemaVersion']);
+  await expect(server).toContainText('Dimensiones declaradas de hoja · Correcto');
+  await expect(server).toContainText('Representación final · Pendiente de verificar');
+  await expect(panel).toContainText('Sin fallos que bloqueen la impresión');
+  await expect(page.getByRole('button', { name: 'Guardar', exact: true })).toBeDisabled();
+
   await scenario.selectOption('fiscal-multi');
+  await expect(panel).toContainText('Actualizado');
+  await expect(server).not.toContainText('Dimensiones declaradas de hoja');
+  await server.getByText('Dictamen del servidor', { exact: true }).click();
+  const fiscalEndpoint = '**/api/fiscal/validation';
+  await page.route(fiscalEndpoint, route => route.fulfill({ status: 503 }));
+  await server.getByRole('button', { name: 'Consultar dictamen', exact: true }).click();
+  await expect(server).toContainText('El dictamen no está disponible');
+  await expect(panel).toContainText('Sin fallos que bloqueen la impresión');
+  await page.unroute(fiscalEndpoint);
   await page.getByRole('button', { name: 'Vista Previa', exact: true }).click();
   await expect(page.locator('[data-print-preparation] > summary')).toContainText('carga finalizada');
   const preview = page.frameLocator('iframe[title="Vista previa"]');
@@ -122,6 +146,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const { B } = await import('./stage8/check-security.mjs');
   await runIsolatedApi({ verify: async ({ urls, users, db, root, resultsDir }) => {
     await db.query("UPDATE auth_memberships SET role = 'viewer' WHERE user_id = $1 AND company_id = $2", [users.multi.id, B]);
+    await checkFiscalServer(urls[1], users.viewer);
     await checkBrowser({ root, url: urls[1], user: users.multi, company: B, directory: resultsDir,
       exercise: async ({ page, origin }) => {
         await expect(page).toHaveURL(origin + '/templates');
@@ -132,6 +157,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         assert.deepEqual(errors, []);
       }
     });
-    console.log('PASS: guided e-Factura A4 and e-Ticket 80 mm, guides, reversible layout changes, QR restoration, PDF and conflict recovery, on PostgreSQL.');
+    console.log('PASS: guided e-Factura A4 and e-Ticket 80 mm, guides, reversible layout changes, server assessment, QR restoration, PDF and conflict recovery, on PostgreSQL.');
   } });
 }

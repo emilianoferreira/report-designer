@@ -1,8 +1,9 @@
+import paper from '../../../../../contracts/fiscal-paper.json';
 import { FiscalField, FiscalRole, ValidationContext } from '../../../core/models/fiscal.model';
 import { supportsFiscalBrowserRules } from './fiscal-context';
 import { receiverRequirements } from './receiver-requirements';
 
-export const CFE_FORMAT_SOURCE = 'https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es';
+export const CFE_FORMAT_SOURCE = paper.source;
 export interface FiscalFieldRequirement {
   id: string;
   roles: FiscalRole[];
@@ -168,8 +169,8 @@ export function fiscalRuleGroup(ruleId: string): FiscalRuleGroup {
 
 // Printed page labels in the official PDF. Keep legacy citations for controls without a verified locator here.
 const printedPages = new Map<string, string>([
-  ['PAP-01', 'p. 79'],
-  ['PAP-02', 'p. 79'],
+  ['PAP-01', paper.reference],
+  ['PAP-02', paper.reference],
   ...FISCAL_DEFERRED_CONTROLS.filter(([id]) => !id.startsWith('REF-') && !id.startsWith('CON-05.'))
     .map(([id, , reference]): [string, string] => [id, reference])
 ]);
