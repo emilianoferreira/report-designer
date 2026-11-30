@@ -20,7 +20,7 @@
   </div>
 
   <div aria-live="polite">
-    @if (repairPending()) { Probando el sello en la salida… }
+    @if (repairPending()) { Probando la corrección en la salida… }
     @else { {{ repairMessage() }} }
   </div>
   @if (failed()) {
@@ -46,6 +46,23 @@
     <label class="selection">
       <input type="checkbox" [ngModel]="selectedOnly()" (ngModelChange)="selectedOnly.set($event)" /> Solo elementos seleccionados
     </label>
+    @if (session.hasRecipe && canEdit() && activeSection(); as section) {
+      <button type="button" [disabled]="repairPending()" (click)="reviewLayout(section)">
+        Revisar distribución original · {{ sectionLabel[section] }}
+      </button>
+    }
+    @if (visibleLayoutReview(); as review) {
+      <section aria-label="Cambios de distribución propuestos">
+        <h3>{{ sectionLabel[review.section] }}</h3>
+        <ul>
+          @for (change of review.changes; track change.id) {
+            <li>{{ change.name }} · X {{ change.position.x }} mm · Y {{ change.position.y }} mm · {{ change.size.width }} × {{ change.size.height }} mm</li>
+          }
+        </ul>
+        <button type="button" (click)="applyLayout()">Aplicar distribución</button>
+        <button type="button" (click)="layoutReview.set(undefined)">Cancelar ajuste</button>
+      </section>
+    }
     @if (result.receiverCoverage?.length) {
       <app-validation-feedback [feedback]="result" [coverageOnly]="true" />
     }
@@ -75,6 +92,11 @@
             @if (canRestoreSeal(row.finding)) {
               <p>Agrega el QR de 28 × 28 mm en su posición original del pie, vinculado a los datos del escenario.</p>
               <button type="button" [disabled]="repairPending()" (click)="restoreSeal(row.finding)">Restaurar sello QR</button>
+            }
+            @if (canEdit() && row.finding.ruleId === 'TEC-CLIP' && row.finding.status === 'fail' && row.finding.elements.length === 1) {
+              <button type="button" [disabled]="repairPending()" (click)="reviewLayout(row.finding.elements[0].section, row.finding)">
+                Revisar ajuste a la sección
+              </button>
             }
             @if (row.finding.elements.length || row.finding.page) {
               <div class="actions">

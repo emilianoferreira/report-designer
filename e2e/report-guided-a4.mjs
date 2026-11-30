@@ -41,7 +41,47 @@ export async function checkGuidedEFacturaA4(page, origin) {
   const preview = page.frameLocator('iframe[title="Vista previa"]');
   await expect(preview.locator('svg[data-qr-modules]')).toHaveCount(1);
   await expect(preview.locator('.detail-table tbody tr')).toHaveCount(5);
+  const printedBody = await preview.locator('body').innerHTML();
   await page.getByRole('button', { name: 'Diseño', exact: true }).click();
+
+  const guideControls = page.locator('app-design-canvas .dgi-guide-controls');
+  await guideControls.locator('summary').click();
+  await guideControls.getByLabel('Zonas de composición').check();
+  await guideControls.getByLabel('Roles obligatorios').check();
+  await expect(page.locator('.dgi-zone')).toHaveCount(3);
+  await expect(page.locator('.dgi-element-guide').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Guardar', exact: true })).toBeDisabled();
+  await page.getByRole('button', { name: 'Vista Previa', exact: true }).click();
+  await expect(page.locator('[data-print-preparation] > summary')).toContainText('carga finalizada');
+  assert.equal(await preview.locator('body').innerHTML(), printedBody);
+  await page.getByRole('button', { name: 'Diseño', exact: true }).click();
+
+  const issuer = template.sections.header.elements.find(element => element.fiscalRoles?.includes('issuer.name'));
+  const issuerBox = page.locator(`[data-element-id="${issuer.id}"]`);
+  const x = page.locator('#element-x');
+  await issuerBox.click();
+  await x.fill('1');
+  await x.blur();
+  await expect(panel).toContainText('Actualizado');
+  await panel.getByRole('button', { name: 'Revisar distribución original · Encabezado', exact: true }).click();
+  await expect(panel).toContainText(issuer.name);
+  await expect(x).toHaveValue('1');
+  await panel.getByRole('button', { name: 'Aplicar distribución', exact: true }).click();
+  await expect(x).toHaveValue('0');
+  await page.getByTitle('Deshacer (Ctrl+Z)', { exact: true }).click();
+  await expect(x).toHaveValue('1');
+  await page.getByTitle('Rehacer (Ctrl+Y)', { exact: true }).click();
+  await expect(x).toHaveValue('0');
+  await expect(page.getByRole('button', { name: 'Guardar', exact: true })).toBeDisabled();
+
+  await x.fill('-15');
+  await x.blur();
+  const clip = panel.locator('article').filter({ has: page.getByRole('heading', { name: 'Contenido recortado', exact: true }) });
+  await expect(clip).toHaveCount(1);
+  await clip.getByRole('button', { name: 'Revisar ajuste a la sección', exact: true }).click();
+  await panel.getByRole('button', { name: 'Aplicar distribución', exact: true }).click();
+  await expect(x).toHaveValue('0');
+  await expect(clip).toHaveCount(0);
 
   await page.getByTitle('Volver a la lista de moldes').click();
   const card = page.locator('.mold-card').filter({ has: page.getByRole('heading', { name, exact: true }) });
@@ -84,6 +124,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     await db.query("UPDATE auth_memberships SET role = 'viewer' WHERE user_id = $1 AND company_id = $2", [users.multi.id, B]);
     await checkBrowser({ root, url: urls[1], user: users.multi, company: B, directory: resultsDir,
       exercise: async ({ page, origin }) => {
+        await expect(page).toHaveURL(origin + '/templates');
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         await checkGuidedEFacturaA4(page, origin);
@@ -91,6 +132,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         assert.deepEqual(errors, []);
       }
     });
-    console.log('PASS: guided e-Factura A4 creation, preview, duplicate and conflict recovery, plus e-Ticket 80 mm creation and PDF, on PostgreSQL.');
+    console.log('PASS: guided e-Factura A4 and e-Ticket 80 mm, guides, reversible layout changes, QR restoration, PDF and conflict recovery, on PostgreSQL.');
   } });
 }

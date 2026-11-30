@@ -1,3 +1,4 @@
+import type { LayoutSection } from '../../utils/dgi-layout-proposal';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, EventEmitter, Output, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -53,10 +54,17 @@ export class DesignValidationComponent {
   private readonly auth = inject(AuthService);
   readonly repairPending = signal(false);
   readonly repairMessage = signal('');
+  readonly layoutReview = signal<ReturnType<ValidationSessionService['proposeLayout']>>(undefined);
+  readonly sectionLabel: Record<LayoutSection, string> = { header: 'Encabezado', detail: 'Detalle', footer: 'Pie' };
+  canEdit(): boolean { return !this.auth.leavingSession && this.auth.session?.role === 'editor'; }
   private readonly selection = inject(SelectionService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
   readonly feedback = toSignal(this.session.feedback$);
+  readonly visibleLayoutReview = computed(() => {
+    const proposal = this.layoutReview();
+    return proposal && this.feedback() && this.session.isLayoutCurrent(proposal) ? proposal : undefined;
+  });
   readonly pending = toSignal(this.session.pending$, { initialValue: true });
   readonly failed = toSignal(this.session.failed$, { initialValue: false });
   readonly scenario = toSignal(this.session.scenario$, { initialValue: 'single' });
@@ -127,7 +135,7 @@ export class DesignValidationComponent {
   }
 
   canRestoreSeal(finding: RuleResult): boolean {
-    return !this.auth.leavingSession && this.auth.session?.role === 'editor' && this.session.canRestoreSeal(finding);
+    return this.canEdit() && this.session.canRestoreSeal(finding);
   }
 
   async restoreSeal(finding: RuleResult): Promise<void> {
@@ -135,11 +143,30 @@ export class DesignValidationComponent {
     this.repairMessage.set('');
     this.repairPending.set(true);
     const applied = await this.session.restoreSeal(finding,
-      () => !this.auth.leavingSession && this.auth.session?.role === 'editor');
+      () => this.canEdit());
     if (applied) this.heading()?.nativeElement.focus();
     this.repairPending.set(false);
     this.repairMessage.set(applied ? 'Sello restaurado en el borrador. Podés deshacer el cambio.' :
       'No se aplicó la corrección. Revisá el espacio, los datos y los controles del sello.');
+  }
+
+  reviewLayout(section: LayoutSection, finding?: RuleResult): void {
+    if (!this.canEdit() || this.repairPending()) return;
+    const proposal = this.session.proposeLayout(section, finding);
+    this.layoutReview.set(proposal);
+    this.repairMessage.set(proposal ? '' : 'No hay un ajuste inequívoco disponible. Revisá el diseño manualmente.');
+  }
+
+  async applyLayout(): Promise<void> {
+    const proposal = this.visibleLayoutReview();
+    if (!proposal || !this.canEdit() || this.repairPending()) return;
+    this.layoutReview.set(undefined);
+    this.repairPending.set(true);
+    const applied = await this.session.applyLayout(proposal, () => this.canEdit());
+    this.repairPending.set(false);
+    this.repairMessage.set(applied ? 'Distribución aplicada al borrador. Podés deshacer el cambio.' :
+      'No se aplicó el ajuste. Cambió el escenario o la salida necesita revisión.');
+    this.heading()?.nativeElement.focus();
   }
 
   async importFile(event: Event): Promise<void> {

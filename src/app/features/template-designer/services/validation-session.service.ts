@@ -1,3 +1,4 @@
+import { LayoutProposal, LayoutSection, proposeClippedElementFit, proposeRecipeLayout } from '../utils/dgi-layout-proposal';
 import { createDgiSeal, E_FACTURA_SEAL_BOX } from '../data/e-factura-a4';
 import type { RuleResult } from '../utils/static-fiscal-rules';
 import { mmToPx } from '../utils/coordinate-utils';
@@ -123,9 +124,12 @@ export class ValidationSessionService implements OnDestroy {
     if (finding.ruleId !== 'QR-01' || finding.status !== 'fail' || this.pending$.value ||
         !this.report$.value?.results.includes(finding)) return false;
     const { metadata, compliance, page, sections } = this.state.getCurrentTemplate();
-    if (metadata.fiscalOrigin?.profile !== 'uy-efactura-a4' || metadata.fiscalOrigin.recipeVersion !== 1 ||
-        compliance?.cfeType !== 111 || compliance.medium !== 'sheet' || compliance.printingMode !== 'blank-paper' ||
-        page.paperType !== 'a4' || page.width !== 210 || page.height !== 297 || page.orientation !== 'portrait' || page.dynamicHeight) return false;
+    const a4 = metadata.fiscalOrigin?.profile === 'uy-efactura-a4' && compliance?.cfeType === 111 &&
+      compliance.medium === 'sheet' && page.paperType === 'a4' && page.width === 210 && page.height === 297 && !page.dynamicHeight;
+    const ticket = metadata.fiscalOrigin?.profile === 'uy-eticket-80' && compliance?.cfeType === 101 &&
+      compliance.medium === 'roll' && page.paperType === 'ticket-80' && page.width === 80 && page.dynamicHeight;
+    if ((!a4 && !ticket) || metadata.fiscalOrigin?.recipeVersion !== 1 ||
+        compliance?.printingMode !== 'blank-paper' || page.orientation !== 'portrait') return false;
     const all = (Object.values(sections) as Array<SectionDefinition | undefined>).flatMap(section => section?.elements ?? []);
     if (all.some(element => element.type === 'qrCode' || element.fiscalRoles?.includes('security.qr'))) return false;
     const { x, y, width, height } = E_FACTURA_SEAL_BOX;
@@ -138,11 +142,41 @@ export class ValidationSessionService implements OnDestroy {
 
   async restoreSeal(finding: RuleResult, canEdit: () => boolean): Promise<boolean> {
     if (!canEdit() || !this.canRestoreSeal(finding)) return false;
-    const before = this.report$.value!;
     const current = this.state.getCurrentTemplate();
-    const version = this.generation;
     const candidate = structuredClone(current);
     candidate.sections.footer.elements.push(createDgiSeal());
+    return this.applyCheckedLayout(current, candidate, canEdit, (results, pages) =>
+      ['QR-01', 'QR-02', 'QR-03', 'QR-04'].every(rule =>
+        results.filter(row => row.ruleId === rule && row.status === 'pass').length === pages));
+  }
+
+  get hasRecipe(): boolean { return this.state.getCurrentTemplate().metadata.fiscalOrigin?.recipeVersion === 1; }
+
+  proposeLayout(section: LayoutSection, finding?: RuleResult): (LayoutProposal & { generation: number }) | undefined {
+    if (this.pending$.value || !this.report$.value) return;
+    const base = this.state.getCurrentTemplate();
+    const proposal = !finding ? proposeRecipeLayout(base, section) :
+      this.report$.value.results.includes(finding) ? proposeClippedElementFit(base, finding) : undefined;
+    return proposal ? { ...proposal, generation: this.generation } : undefined;
+  }
+
+  isLayoutCurrent(proposal: LayoutProposal & { generation: number }): boolean {
+    return proposal.generation === this.generation && !this.pending$.value;
+  }
+
+  async applyLayout(proposal: LayoutProposal & { generation: number }, canEdit: () => boolean): Promise<boolean> {
+    if (!this.isLayoutCurrent(proposal)) return false;
+    const original = proposal.finding;
+    return this.applyCheckedLayout(proposal.base, proposal.candidate, canEdit, results =>
+      !original || !results.some(row => row.ruleId === 'TEC-CLIP' && row.status === 'fail' &&
+        row.elements.some(element => element.section === proposal.section && element.id === proposal.changes[0].id)));
+  }
+
+  private async applyCheckedLayout(current: ReportTemplate, candidate: ReportTemplate, canEdit: () => boolean,
+    resolved: (results: RuleResult[], pages: number) => boolean): Promise<boolean> {
+    const before = this.report$.value;
+    const version = this.generation;
+    if (!before || this.pending$.value || this.state.getCurrentTemplate() !== current || !canEdit()) return false;
     const data = this.data(current);
     const stillCurrent = () => this.generation === version &&
       this.state.getCurrentTemplate() === current && this.report$.value === before && canEdit();
@@ -156,8 +190,7 @@ export class ValidationSessionService implements OnDestroy {
         artifact.evidence, stillCurrent);
       if (!prepared?.resourcesReady || prepared.paginationPending || !stillCurrent()) return false;
       const results = prepared.report.results;
-      if (['QR-01', 'QR-02', 'QR-03', 'QR-04'].some(rule =>
-        results.filter(row => row.ruleId === rule && row.status === 'pass').length !== prepared.pages)) return false;
+      if (!resolved(results, prepared.pages)) return false;
 
       const key = (row: RuleResult) => JSON.stringify([row.ruleId, row.page, row.fieldPath, row.elements, row.evidenceIds]);
       const previousRisks = new Set(before.results.filter(row =>

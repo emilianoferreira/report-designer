@@ -47,5 +47,16 @@ export async function checkGuidedETicket80(page, origin) {
   const first = await paperHeight(1);
   await page.locator('#report-print-scenario').selectOption('fiscal-multi');
   assert.ok(await paperHeight(5) > first);
+  await page.getByRole('button', { name: 'Diseño', exact: true }).click();
+  const seal = mold.template_json.template.sections.footer.elements.find(element => element.type === 'qrCode');
+  await page.locator(`[data-element-id="${seal.id}"]`).click();
+  await page.keyboard.press('Delete');
+  const correction = page.getByRole('button', { name: 'Restaurar sello QR', exact: true });
+  await correction.click();
+  await expect(page.locator('app-design-validation')).toContainText('Sello restaurado en el borrador');
+  await page.getByTitle('Deshacer (Ctrl+Z)', { exact: true }).click();
+  await expect(correction).toBeVisible();
+  await page.getByTitle('Rehacer (Ctrl+Y)', { exact: true }).click();
+  await expect(correction).toHaveCount(0);
   await page.goto(origin + '/templates');
 }

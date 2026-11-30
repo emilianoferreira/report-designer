@@ -438,3 +438,14 @@ $margin-color: rgba(255, 0, 0, 0.08);
 .canvas-page.comparing {
   .sheet-boundary, .generated-outline, .warning-outline { display: none; }
 }
+
+.dgi-guide-controls {
+  padding: 6px 12px;
+  label { display: inline-block; margin: 5px 12px 0 0; }
+}
+.dgi-zone {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed #315d9d;
+  pointer-events: none;
+}
