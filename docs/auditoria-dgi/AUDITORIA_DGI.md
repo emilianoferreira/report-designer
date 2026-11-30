@@ -1,5 +1,7 @@
 # Auditoría del Asistente de Diseño Normativo DGI
 
+**Seguimiento posterior al dictamen.** H-01 quedó corregido en las muestras digitales A4 y 80 mm, con la impresión física pendiente en ambos soportes. H-02 quedó cerrado tras verificar el contrato y repetir las pruebas de vigencia. El dictamen y la tabla siguientes conservan las observaciones del SHA auditado. [Cierre de la Etapa 1](CIERRE_ETAPA_1.md)
+
 **Dictamen del 30 de noviembre de 2026. Apto para revisión técnica y demostración acotada. Pendiente de estabilización para producción como asistente de cumplimiento.** El circuito de edición, corrección, guardado y exportación funcionó en los dos perfiles guiados. Los PDF predeterminados presentan caracteres por debajo de una altura documentada. Además, el panel puede mostrar una comprobación favorable de un servidor cuyo contrato no entiende. Una suite verde no detectó ninguna de las dos situaciones.
 
 ## A. Alcance y método

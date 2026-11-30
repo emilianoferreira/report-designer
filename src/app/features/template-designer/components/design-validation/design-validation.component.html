@@ -40,7 +40,8 @@
       <button type="button" [disabled]="serverPending()" (click)="evaluateOnServer()">Consultar dictamen</button>
       <div aria-live="polite">
         @if (serverPending()) { <p>Consultando el dictamen…</p> }
-        @if (serverUnavailable()) { <p>El dictamen no está disponible. Podés seguir usando la validación del navegador.</p> }
+        @if (serverError() === 'invalid') { <p>El servidor devolvió un dictamen incompatible. Podés seguir usando la validación del navegador.</p> }
+        @if (serverError() === 'unavailable') { <p>El dictamen no está disponible. Podés seguir usando la validación del navegador.</p> }
         @if (serverResult(); as report) {
           <p>Catálogo {{ report.catalogueVersion }} ·
             @switch (report.status) {

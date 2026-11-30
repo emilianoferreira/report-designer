@@ -1,0 +1,222 @@
+{
+  "sheet": {
+    "schemaVersion": "1.0",
+    "scope": "server-declared-design",
+    "catalogueVersion": "stage-0.3",
+    "status": "incomplete",
+    "findings": [
+      {
+        "ruleId": "PAP-01",
+        "status": "pass",
+        "category": "normative",
+        "title": "Dimensiones declaradas de hoja",
+        "message": "Hoja entre 150 \u00D7 57 y 356 \u00D7 216 mm en ambas orientaciones.",
+        "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+        "reference": "p. 79"
+      },
+      {
+        "ruleId": "PAP-02",
+        "status": "not-applicable",
+        "category": "normative",
+        "title": "Ancho declarado de rollo",
+        "message": "El soporte declarado es otro.",
+        "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+        "reference": "p. 79"
+      },
+      {
+        "ruleId": "COB-REP",
+        "status": "pending",
+        "category": "technical",
+        "title": "Representaci\u00F3n final",
+        "message": "La presencia y los valores impresos, el sello QR, la adenda y la repetici\u00F3n por p\u00E1gina requieren inspeccionar la representaci\u00F3n.",
+        "source": null,
+        "reference": null
+      },
+      {
+        "ruleId": "COB-FIS",
+        "status": "pending",
+        "category": "technical",
+        "title": "Soporte e impresi\u00F3n f\u00EDsica",
+        "message": "Los preimpresos, la legibilidad y las medidas f\u00EDsicas requieren evidencia del soporte y de la impresi\u00F3n.",
+        "source": null,
+        "reference": null
+      }
+    ]
+  },
+  "roll": {
+    "schemaVersion": "1.0",
+    "scope": "server-declared-design",
+    "catalogueVersion": "stage-0.3",
+    "status": "incomplete",
+    "findings": [
+      {
+        "ruleId": "PAP-01",
+        "status": "not-applicable",
+        "category": "normative",
+        "title": "Dimensiones declaradas de hoja",
+        "message": "El soporte declarado es otro.",
+        "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+        "reference": "p. 79"
+      },
+      {
+        "ruleId": "PAP-02",
+        "status": "pass",
+        "category": "normative",
+        "title": "Ancho declarado de rollo",
+        "message": "El rollo requiere un ancho m\u00EDnimo de 57 mm.",
+        "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+        "reference": "p. 79"
+      },
+      {
+        "ruleId": "COB-REP",
+        "status": "pending",
+        "category": "technical",
+        "title": "Representaci\u00F3n final",
+        "message": "La presencia y los valores impresos, el sello QR, la adenda y la repetici\u00F3n por p\u00E1gina requieren inspeccionar la representaci\u00F3n.",
+        "source": null,
+        "reference": null
+      },
+      {
+        "ruleId": "COB-FIS",
+        "status": "pending",
+        "category": "technical",
+        "title": "Soporte e impresi\u00F3n f\u00EDsica",
+        "message": "Los preimpresos, la legibilidad y las medidas f\u00EDsicas requieren evidencia del soporte y de la impresi\u00F3n.",
+        "source": null,
+        "reference": null
+      }
+    ]
+  },
+  "violations": {
+    "schemaVersion": "1.0",
+    "scope": "server-declared-design",
+    "catalogueVersion": "stage-0.3",
+    "status": "violations",
+    "findings": [
+      {
+        "ruleId": "PAP-01",
+        "status": "fail",
+        "category": "normative",
+        "title": "Dimensiones declaradas de hoja",
+        "message": "Hoja entre 150 \u00D7 57 y 356 \u00D7 216 mm en ambas orientaciones.",
+        "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+        "reference": "p. 79"
+      },
+      {
+        "ruleId": "PAP-02",
+        "status": "not-applicable",
+        "category": "normative",
+        "title": "Ancho declarado de rollo",
+        "message": "El soporte declarado es otro.",
+        "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+        "reference": "p. 79"
+      },
+      {
+        "ruleId": "COB-REP",
+        "status": "pending",
+        "category": "technical",
+        "title": "Representaci\u00F3n final",
+        "message": "La presencia y los valores impresos, el sello QR, la adenda y la repetici\u00F3n por p\u00E1gina requieren inspeccionar la representaci\u00F3n.",
+        "source": null,
+        "reference": null
+      },
+      {
+        "ruleId": "COB-FIS",
+        "status": "pending",
+        "category": "technical",
+        "title": "Soporte e impresi\u00F3n f\u00EDsica",
+        "message": "Los preimpresos, la legibilidad y las medidas f\u00EDsicas requieren evidencia del soporte y de la impresi\u00F3n.",
+        "source": null,
+        "reference": null
+      }
+    ]
+  },
+  "pending": {
+    "schemaVersion": "1.0",
+    "scope": "server-declared-design",
+    "catalogueVersion": "stage-0.3",
+    "status": "incomplete",
+    "findings": [
+      {
+        "ruleId": "PAP-01",
+        "status": "pending",
+        "category": "normative",
+        "title": "Dimensiones declaradas de hoja",
+        "message": "Falta un tipo CFE soportado en los datos del comprobante o en el perfil.",
+        "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+        "reference": "p. 79"
+      },
+      {
+        "ruleId": "PAP-02",
+        "status": "pending",
+        "category": "normative",
+        "title": "Ancho declarado de rollo",
+        "message": "Falta un tipo CFE soportado en los datos del comprobante o en el perfil.",
+        "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+        "reference": "p. 79"
+      },
+      {
+        "ruleId": "COB-REP",
+        "status": "pending",
+        "category": "technical",
+        "title": "Representaci\u00F3n final",
+        "message": "La presencia y los valores impresos, el sello QR, la adenda y la repetici\u00F3n por p\u00E1gina requieren inspeccionar la representaci\u00F3n.",
+        "source": null,
+        "reference": null
+      },
+      {
+        "ruleId": "COB-FIS",
+        "status": "pending",
+        "category": "technical",
+        "title": "Soporte e impresi\u00F3n f\u00EDsica",
+        "message": "Los preimpresos, la legibilidad y las medidas f\u00EDsicas requieren evidencia del soporte y de la impresi\u00F3n.",
+        "source": null,
+        "reference": null
+      }
+    ]
+  },
+  "excluded": {
+    "schemaVersion": "1.0",
+    "scope": "server-declared-design",
+    "catalogueVersion": "stage-0.3",
+    "status": "not-applicable",
+    "findings": [
+      {
+        "ruleId": "PAP-01",
+        "status": "not-applicable",
+        "category": "normative",
+        "title": "Dimensiones declaradas de hoja",
+        "message": "El escenario indica que el documento no es un CFE.",
+        "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+        "reference": "p. 79"
+      },
+      {
+        "ruleId": "PAP-02",
+        "status": "not-applicable",
+        "category": "normative",
+        "title": "Ancho declarado de rollo",
+        "message": "El escenario indica que el documento no es un CFE.",
+        "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+        "reference": "p. 79"
+      },
+      {
+        "ruleId": "COB-REP",
+        "status": "not-applicable",
+        "category": "technical",
+        "title": "Representaci\u00F3n final",
+        "message": "El escenario indica que el documento no es un CFE.",
+        "source": null,
+        "reference": null
+      },
+      {
+        "ruleId": "COB-FIS",
+        "status": "not-applicable",
+        "category": "technical",
+        "title": "Soporte e impresi\u00F3n f\u00EDsica",
+        "message": "El escenario indica que el documento no es un CFE.",
+        "source": null,
+        "reference": null
+      }
+    ]
+  }
+}

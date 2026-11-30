@@ -4,6 +4,8 @@
 
 ## Etapa 1. Evitar conclusiones infundadas
 
+**Estado de ejecución.** R-01 superó T-PDF en las dos recetas. Queda pendiente el ensayo físico de cada soporte. R-02 superó T-API y T-VIG. [Informe de cierre y evidencias](CIERRE_ETAPA_1.md)
+
 | ID | Trabajo y dependencias | Se acepta cuando |
 |---|---|---|
 | R-02 · H-02 · P1 | Validar el resultado en el límite de `server-fiscal-validation.service.ts` antes de asignarlo en `design-validation.component.ts`. Usar el contrato publicado por ASP.NET, distinguir error de transporte e informe inutilizable y conservar el carácter parcial del servidor. Dependencia: acuerdo de versión, estados y campos obligatorios con `FiscalDesignValidation.cs`. | En T-API y T-VIG se acepta el contrato vigente; objeto vacío, lista ausente, alcance/versión incompatibles, estados incoherentes y respuesta fuera de orden jamás producen una fila correcta o no aplicable inválida. 503, aborto y timeout conservan el fallback local. Los tres cambios invalidan tanto resultados visibles como en vuelo. |

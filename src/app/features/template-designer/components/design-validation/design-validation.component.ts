@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import type { LayoutSection } from '../../utils/dgi-layout-proposal';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, EventEmitter, Output, computed, inject, signal, viewChild } from '@angular/core';
@@ -6,7 +7,7 @@ import { finalize, skip, takeUntil, timeout } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { ValidationSessionService, ScenarioMode, REPORT_SCENARIOS } from '../../services/validation-session.service';
 import { TemplateStateService } from '../../services/template-state.service';
-import { FiscalServerReport, ServerFiscalValidationService } from '../../services/server-fiscal-validation.service';
+import { FiscalServerReport, InvalidFiscalServerReport, ServerFiscalValidationService } from '../../services/server-fiscal-validation.service';
 import { SelectionService } from '../../services/selection.service';
 import { RuleResult } from '../../utils/static-fiscal-rules';
 import { FiscalRuleGroup } from '../../utils/fiscal-rule-catalogue';
@@ -66,7 +67,7 @@ export class DesignValidationComponent {
   private readonly destroyRef = inject(DestroyRef);
   readonly serverPending = signal(false);
   readonly serverResult = signal<FiscalServerReport | undefined>(undefined);
-  readonly serverUnavailable = signal(false);
+  readonly serverError = signal<'unavailable' | 'invalid' | undefined>(undefined);
   readonly serverStatusLabels = {
     pass: 'Correcto', fail: 'Incumplimiento', pending: 'Pendiente de verificar', 'not-applicable': 'No aplica'
   };
@@ -126,14 +127,14 @@ export class DesignValidationComponent {
     this.destroyRef.onDestroy(() => { this.importRequest++; });
     this.session.feedback$.pipe(skip(1), takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       this.serverResult.set(undefined);
-      this.serverUnavailable.set(false);
+      this.serverError.set(undefined);
     });
   }
 
   evaluateOnServer(): void {
     if (this.serverPending() || this.pending() || !this.feedback() || this.auth.leavingSession) return;
     this.serverResult.set(undefined);
-    this.serverUnavailable.set(false);
+    this.serverError.set(undefined);
     this.serverPending.set(true);
     const template = this.state.getCurrentTemplate();
     this.serverValidation.evaluate(template, this.session.data(template)).pipe(
@@ -143,7 +144,11 @@ export class DesignValidationComponent {
       finalize(() => this.serverPending.set(false))
     ).subscribe({
       next: result => this.serverResult.set(result),
-      error: () => this.serverUnavailable.set(true)
+      error: error => {
+        const invalid = error instanceof InvalidFiscalServerReport ||
+          (error instanceof HttpErrorResponse && error.status >= 200 && error.status < 300);
+        this.serverError.set(invalid ? 'invalid' : 'unavailable');
+      }
     });
   }
 

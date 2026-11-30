@@ -2,7 +2,7 @@ import type { FiscalRole } from '../../../core/models/fiscal.model';
 import type { ReportTemplate, TemplateElement } from '../../../core/models/template.model';
 import { createElement } from '../utils/element-factory';
 import { FISCAL_MATRIX_VERSION } from '../utils/fiscal-obligation-matrix';
-import { createDgiSeal } from './e-factura-a4';
+import { createDgiSeal, fiscalText } from './e-factura-a4';
 
 /** Domestic consumer sale on blank roll. Quantities and amounts come from the scenario. */
 export function applyETicket80Profile(template: ReportTemplate): ReportTemplate {
@@ -28,52 +28,54 @@ export function applyETicket80Profile(template: ReportTemplate): ReportTemplate 
     ...(role ? { fiscalRoles: [role] } : {})
   });
 
+  // The generated item table inherits its font from this new recipe's page.
+  template.page.defaultFont = { ...template.page.defaultFont, size: 11.5 };
   template.sections.header.height = 118;
   template.sections.header.elements = [
-    field('Razón social del emisor', 'issuerName', 'issuer.name', 0, 0, 70, 16),
-    field('Nombre comercial', 'issuerTradeName', 'issuer.trade-name', 0, 17, 70, 11, true),
-    field('Domicilio fiscal', 'issuerAddress', 'issuer.address', 0, 29, 70, 16),
-    field('RUT del emisor', 'issuerRut', 'issuer.rut', 0, 46),
-    label('e-Ticket', 0, 53, 70, 'document.type'),
-    label('Serie', 0, 60, 22),
-    field('Serie', 'series', 'document.series', 23, 60, 47),
-    label('Número', 0, 67, 22),
-    field('Número', 'number', 'document.number', 23, 67, 47),
-    label('Pago', 0, 74, 22),
-    { ...createElement('formula', { x: 23, y: 74 }, { name: 'Forma de pago', size: { width: 47, height: 6 } }),
+    fiscalText(field('Razón social del emisor', 'issuerName', 'issuer.name', 0, 0, 70, 16), 2),
+    fiscalText(field('Nombre comercial', 'issuerTradeName', 'issuer.trade-name', 0, 17, 70, 11, true), 2),
+    fiscalText(field('Domicilio fiscal', 'issuerAddress', 'issuer.address', 0, 29, 70, 16), 2),
+    fiscalText(field('RUT del emisor', 'issuerRut', 'issuer.rut', 0, 46)),
+    fiscalText(label('e-Ticket', 0, 54, 70, 'document.type')),
+    fiscalText(label('Serie', 0, 62, 24)),
+    fiscalText(field('Serie', 'series', 'document.series', 25, 62, 45)),
+    fiscalText(label('Número', 0, 70, 24)),
+    fiscalText(field('Número', 'number', 'document.number', 25, 70, 45)),
+    fiscalText(label('Pago', 0, 78, 24)),
+    fiscalText({ ...createElement('formula', { x: 25, y: 78 }, { name: 'Forma de pago', size: { width: 45, height: 6 } }),
       type: 'formula', expression: "fiscal.paymentMethod === 'credit' ? 'Crédito' : (fiscal.paymentMethod === 'cash' ? 'Contado' : '')",
-      format: { type: 'text' }, fiscalRoles: ['document.payment'] },
-    frame('Recuadro del receptor', 81, 58, 13, 'recipient.boundary'),
-    label('CONSUMO FINAL', 3, 85, 52, 'recipient.label'),
-    field('Documento del receptor', 'receiverDocumentNumber', 'recipient.document', 0, 95, 43, 6, true),
-    field('País del documento', 'receiverCountry', 'recipient.country', 44, 95, 26, 6, true),
-    label('Fecha de emisión', 0, 105, 34),
-    field('Fecha de emisión', 'issueDate', 'document.date', 35, 105, 35)
+      format: { type: 'text' }, fiscalRoles: ['document.payment'] }),
+    frame('Recuadro del receptor', 87, 66, 13, 'recipient.boundary'),
+    fiscalText(label('CONSUMO FINAL', 3, 89, 60, 'recipient.label')),
+    field('Documento del receptor', 'receiverDocumentNumber', 'recipient.document', 0, 101, 43, 6, true),
+    field('País del documento', 'receiverCountry', 'recipient.country', 44, 101, 26, 6, true),
+    fiscalText(label('Fecha de emisión', 0, 110, 34), 2),
+    field('Fecha de emisión', 'issueDate', 'document.date', 35, 110, 35)
   ];
 
   template.sections.footer.height = 133;
   template.sections.footer.elements = [
-    label('Moneda', 0, 0, 35),
+    fiscalText(label('Moneda', 0, 0, 35), 2),
     field('Moneda', 'currency', 'totals.currency', 36, 0, 34),
-    label('Total', 0, 7, 35),
+    fiscalText(label('Total', 0, 7, 35), 2),
     field('Total', 'totalAmount', 'totals.amount', 36, 7, 34),
-    label('Total a pagar', 0, 14, 35),
+    fiscalText(label('Total a pagar', 0, 14, 35), 2),
     field('Total a pagar', 'totalPayable', 'totals.payable', 36, 14, 34),
     createDgiSeal(),
-    label('Código de seguridad', 0, 64, 42),
+    fiscalText(label('Código de seguridad', 0, 64, 42), 2),
     field('Código de seguridad', 'securityCode', 'security.code', 43, 64, 27),
-    label('Fecha emisor', 0, 71, 35),
+    fiscalText(label('Fecha emisor', 0, 71, 35), 2),
     field('Fecha emisor', 'issuerStartDate', 'footer.issuer-start', 36, 71, 34),
-    label('Puede verificar comprobante en', 0, 78),
-    field('Sitio de verificación', 'verificationUrl', 'footer.verification', 0, 85),
+    fiscalText(label('Puede verificar comprobante en', 0, 78), 2),
+    fiscalText(field('Sitio de verificación', 'verificationUrl', 'footer.verification', 0, 85), 2),
     label('CAE', 0, 92, 24),
     field('Número de CAE', 'caeNumber', 'footer.cae', 25, 92, 45),
-    label('Rango', 0, 99, 24),
+    fiscalText(label('Rango', 0, 99, 24), 2),
     field('Inicio del CAE', 'caeFrom', 'footer.cae-range', 25, 99, 20),
     field('Fin del CAE', 'caeTo', 'footer.cae-range', 46, 99, 24),
-    frame('Recuadro de vencimiento', 107, 60, 22),
-    label('Fecha de vencimiento', 3, 110, 53),
-    field('Vencimiento del CAE', 'caeExpiryDate', 'footer.cae-expiry', 3, 118, 53)
+    frame('Recuadro de vencimiento', 107, 70, 22),
+    fiscalText(label('Fecha de vencimiento', 3, 109, 64)),
+    fiscalText(field('Vencimiento del CAE', 'caeExpiryDate', 'footer.cae-expiry', 3, 118, 64))
   ];
   return template;
 }

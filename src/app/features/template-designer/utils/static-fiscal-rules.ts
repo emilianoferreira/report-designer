@@ -31,6 +31,13 @@ export interface StaticFiscalReport {
   results: RuleResult[];
 }
 const source = CFE_FORMAT_SOURCE;
+export function fitsDeclaredPaper(medium: 'sheet' | 'roll', width: number, height: number): boolean {
+  if (medium === 'roll') return width >= paper.roll.minWidthMm;
+  const short = Math.min(width, height), long = Math.max(width, height);
+  const { minShortMm, minLongMm, maxShortMm, maxLongMm } = paper.sheet;
+  return short >= minShortMm && long >= minLongMm && short <= maxShortMm && long <= maxLongMm;
+}
+
 export function evaluateStaticFiscalRules(template: ReportTemplate, context: ValidationContext): StaticFiscalReport {
   const results: RuleResult[] = [];
   const add = (id: string, title: string, status: RuleStatus, message: string, reference: string,
@@ -56,10 +63,8 @@ export function evaluateStaticFiscalRules(template: ReportTemplate, context: Val
       add(id, title, 'pending', 'Falta contexto inequívoco o dimensiones válidas para determinar la aplicación.', reference);
     } else if (p.medium !== medium) add(id, title, 'not-applicable', 'El soporte declarado es otro.', reference);
     else {
-      const short = Math.min(w, h), long = Math.max(w, h);
       const { minShortMm, minLongMm, maxShortMm, maxLongMm } = paper.sheet;
-      const fits = medium === 'roll' ? w >= paper.roll.minWidthMm :
-        short >= minShortMm && long >= minLongMm && short <= maxShortMm && long <= maxLongMm;
+      const fits = fitsDeclaredPaper(medium, w, h);
       add(id, title, fits ? 'pass' : 'fail', `${w} × ${h} mm declarados. ` + (medium === 'roll' ?
         `Ancho mínimo de rollo: ${paper.roll.minWidthMm} mm; no se impone un largo máximo.` :
         `Hoja entre ${minLongMm} × ${minShortMm} y ${maxLongMm} × ${maxShortMm} mm, admitiendo ambas orientaciones.`), reference,
