@@ -1,0 +1,677 @@
+# Rediseño integral del control normativo DGI — Asistente de Diseño Normativo
+
+## 1. Contexto del proyecto
+
+Estamos trabajando sobre el Diseñador de Reportes, cuya arquitectura actual utiliza Angular en el frontend, ASP.NET Core en el backend y MySQL como motor de base de datos.
+
+El proyecto ya cuenta con un sistema de validaciones relacionadas con los requisitos de DGI para la representación impresa de comprobantes fiscales electrónicos (CFE).
+
+Sin embargo, queremos evolucionar su funcionamiento, su presentación visual y la experiencia de usuario.
+
+El objetivo es transformar el sistema actual, que funciona principalmente como detector de incumplimientos, en un **Asistente de Diseño Normativo DGI**, integrado de manera natural en el proceso de creación y personalización de moldes.
+
+La propuesta funcional y conceptual que se detalla a continuación ya fue validada.
+
+## 2. Instrucciones para esta etapa
+
+Estamos trabajando en Plan Mode.
+
+Antes de implementar cualquier modificación:
+
+- Analiza exhaustivamente el estado actual del repositorio.
+- Estudia la arquitectura y las funcionalidades existentes.
+- Identifica los componentes, servicios, entidades, validadores y modelos relacionados con DGI.
+- Identifica qué funcionalidades podemos reutilizar, cuáles debemos modificar y cuáles necesitamos incorporar.
+- Detecta posibles inconsistencias, dependencias, duplicaciones y riesgos técnicos.
+- Contrasta esta propuesta con la implementación real del proyecto.
+- Genera un plan de implementación incremental, dividido en etapas independientes y verificables.
+
+No comiences a implementar código en esta instancia.
+
+No quiero reconstruir el sistema desde cero ni incorporar un segundo motor normativo si podemos evolucionar el existente.
+
+El plan debe contemplar la arquitectura real del repositorio y no limitarse a reproducir esta propuesta conceptual.
+
+## 3. Objetivo general
+
+Transformar el control normativo DGI en una herramienta basada en tres pilares:
+
+1. **Prevención:** generar moldes cuya estructura inicial cumpla los requisitos normativos aplicables y evaluables.
+2. **Asistencia:** acompañar al usuario durante la edición mediante validaciones en tiempo real y ayudas visuales.
+3. **Corrección:** facilitar la resolución de incumplimientos mediante instrucciones claras y correcciones automáticas cuando sean posibles.
+
+El usuario no debería necesitar conocer en profundidad la documentación de DGI para comenzar a diseñar un comprobante.
+
+El sistema debe facilitar el cumplimiento normativo sin eliminar la libertad de personalización.
+
+## 4. Alcance y prioridades
+
+El rediseño debe centrarse exclusivamente en el diseñador de comprobantes fiscales.
+
+Priorizar:
+
+- Representaciones impresas en A4.
+- Representaciones impresas en impresoras térmicas.
+- Experiencia de usuario para diseñadores de moldes.
+- Coherencia entre creación, edición, validación, vista previa, guardado e impresión.
+
+Contemplar otros formatos en función de las capacidades existentes y las restricciones normativas correspondientes.
+
+No introducir modificaciones innecesarias en el diseñador de etiquetas ni en funcionalidades ajenas al control normativo.
+
+## 5. Auditoría del sistema normativo existente
+
+Como primera etapa, estudiar en profundidad:
+
+- Cómo se definen actualmente las reglas DGI.
+- Dónde se encuentran implementadas.
+- Cómo se identifican los elementos obligatorios.
+- Cómo se determinan las condiciones de obligatoriedad.
+- Cómo se validan posiciones, dimensiones y tamaños.
+- Cómo se detectan superposiciones.
+- Cómo se manejan las omisiones y excepciones.
+- Cómo se presentan actualmente las alertas.
+- Cuándo se ejecutan las validaciones.
+- Cómo se comunican frontend y backend.
+- Cómo se almacenan los moldes.
+- Qué relación existe entre el lienzo y la representación final impresa.
+- Qué documentación normativa existe dentro del repositorio.
+- Qué pruebas automatizadas existen y qué cobertura tienen.
+
+Identificar especialmente si existen reglas duplicadas entre frontend y backend, reglas excesivamente rígidas o interpretaciones que no estén respaldadas expresamente por la documentación oficial.
+
+El resultado de esta auditoría debe servir como fundamento para todas las etapas posteriores.
+
+## 6. Generación automática de moldes base DGI
+
+Esta es una de las principales mejoras funcionales del rediseño.
+
+Actualmente, el usuario puede verse obligado a incorporar y distribuir manualmente elementos necesarios para cumplir la normativa.
+
+Queremos que, al crear un nuevo molde, el sistema genere por defecto una estructura inicial que contemple todos los elementos obligatorios aplicables.
+
+### 6.1. Configuración inicial
+
+Durante la creación del molde, el usuario debería poder seleccionar, según las capacidades existentes:
+
+- Tipo de comprobante.
+- Formato de impresión.
+- Dimensiones del papel.
+- Orientación, cuando corresponda.
+- Estructura inicial.
+
+Ofrecer dos modalidades:
+
+**Molde base DGI — opción predeterminada**
+
+Genera automáticamente los elementos obligatorios, distribuidos de forma coherente y respetando las restricciones normativas aplicables.
+
+**Molde vacío — opción avanzada**
+
+Permite comenzar desde cero, manteniendo activo el asistente normativo.
+
+Las combinaciones de comprobantes y formatos disponibles deberán depender de los perfiles normativos aplicables y de las capacidades reales del sistema.
+
+### 6.2. Estructura generada
+
+El generador deberá contemplar, cuando corresponda:
+
+- Datos del emisor.
+- Identificación del comprobante.
+- Datos del receptor.
+- Información de la operación.
+- Detalle de artículos o servicios.
+- Moneda.
+- Subtotales.
+- Impuestos.
+- Totales.
+- Sello digital y código correspondiente.
+- Leyendas obligatorias.
+- Información fiscal complementaria.
+- Adenda.
+
+Esta enumeración es conceptual y no debe interpretarse como una lista universal de requisitos para todos los comprobantes.
+
+La composición definitiva debe derivarse de la documentación normativa y de los perfiles correspondientes.
+
+### 6.3. Requisitos del molde generado
+
+El molde inicial debe:
+
+- Contener los elementos obligatorios aplicables.
+- Respetar las restricciones documentadas de ubicación.
+- Respetar las dimensiones mínimas y máximas aplicables.
+- Contemplar los tamaños de texto exigidos.
+- Evitar superposiciones indebidas.
+- Mantener una distribución visual coherente.
+- Adaptarse al formato de impresión.
+- Contemplar contenido dinámico.
+- Superar las validaciones normativas que puedan evaluarse durante su generación.
+
+El generador y el validador deben utilizar criterios normativos consistentes.
+
+No debe existir una situación en la que el propio sistema genere un molde que posteriormente rechace por incumplimientos previsibles.
+
+Si una regla depende de información todavía desconocida, debe quedar identificada como pendiente de verificar.
+
+## 7. Clasificación de elementos
+
+Analizar la posibilidad de establecer una clasificación normativa para los elementos del comprobante:
+
+| Clasificación | Comportamiento esperado |
+|---|---|
+| Obligatorio | Debe estar presente cuando corresponda al perfil normativo. |
+| Obligatorio condicional | Su obligatoriedad depende del contexto de la operación. |
+| Opcional | Puede incorporarse o eliminarse libremente, sujeto a restricciones aplicables. |
+| Restringido | Presenta condiciones específicas de ubicación, tamaño o formato. |
+| Personalizado | Incorporado por el usuario, sin generar incumplimientos. |
+
+Estas características pueden coexistir. Por ejemplo, un elemento obligatorio también puede tener restricciones de tamaño.
+
+Evaluar cómo representar esta información aprovechando los modelos existentes.
+
+No bloquear completamente la edición de los elementos obligatorios. El usuario debe poder personalizar el diseño, pero debe recibir información inmediata si genera un incumplimiento.
+
+## 8. Validación normativa en tiempo real
+
+La validación debe integrarse naturalmente en el proceso de edición.
+
+No debe depender exclusivamente de un botón de validación manual.
+
+Evaluar automáticamente las modificaciones relacionadas con:
+
+- Incorporación de elementos.
+- Eliminación de elementos.
+- Movimiento.
+- Redimensionamiento.
+- Cambio de tipografía.
+- Cambio de tamaño de texto.
+- Cambio de alineación.
+- Modificación de márgenes.
+- Cambios en las dimensiones del papel.
+- Cambios en el tipo de comprobante.
+- Cambios en las propiedades de elementos dinámicos.
+- Cambios en la distribución de las secciones.
+
+### 8.1. Rendimiento
+
+La validación no debe generar problemas de fluidez durante la edición.
+
+Evaluar alternativas como:
+
+- Validaciones geométricas inmediatas en el frontend.
+- Debounce de modificaciones sucesivas.
+- Reevaluación incremental de reglas afectadas.
+- Validación consolidada al finalizar movimientos.
+- Cancelación o descarte de resultados de validaciones obsoletas.
+- Validación integral mediante el backend.
+
+Evitar peticiones al backend por cada píxel desplazado durante un movimiento.
+
+Evitar duplicar innecesariamente la lógica normativa entre frontend y backend.
+
+El backend debe mantener la responsabilidad de la validación normativa definitiva dentro de las capacidades del sistema.
+
+## 9. Rediseño del panel lateral DGI
+
+Rediseñar completamente la presentación visual del menú lateral de alertas.
+
+El nuevo panel se denominará **Control normativo DGI**.
+
+Debe funcionar como un asistente y no como una simple lista de errores técnicos.
+
+### 9.1. Resumen general
+
+En la parte superior mostrar:
+
+- Estado general del molde.
+- Estado de la validación automática.
+- Cantidad de requisitos evaluados correctamente.
+- Cantidad de incumplimientos.
+- Cantidad de advertencias.
+- Cantidad de reglas pendientes de verificar.
+
+Evaluar una representación gráfica compacta de estos resultados.
+
+No utilizar un porcentaje de cumplimiento como garantía de conformidad normativa. Una única regla obligatoria incumplida puede ser determinante.
+
+### 9.2. Agrupación de validaciones
+
+Organizar las validaciones por secciones funcionales del comprobante.
+
+Por ejemplo:
+
+- Emisor.
+- Identificación del CFE.
+- Receptor.
+- Detalle.
+- Totales.
+- Información fiscal.
+- Adenda.
+- Distribución general.
+
+Estas agrupaciones deberán adaptarse a la estructura real del sistema.
+
+Cada sección debe poder expandirse y contraerse, mostrando un resumen de su estado.
+
+### 9.3. Clasificación de resultados
+
+Diferenciar claramente los siguientes estados:
+
+**Correcto**
+
+La regla aplicable fue evaluada y no presenta incumplimientos.
+
+**Incumplimiento normativo**
+
+Existe una contradicción con un requisito obligatorio respaldado por la documentación correspondiente.
+
+**Advertencia**
+
+Existe un posible problema de diseño, legibilidad o impresión que requiere revisión.
+
+**Observación**
+
+Existe una recomendación de diseño o un aspecto no especificado expresamente por DGI.
+
+**Pendiente de verificar**
+
+La regla necesita información que todavía no está disponible.
+
+Contemplar también el estado no aplicable para las reglas que no correspondan al contexto del comprobante.
+
+No clasificar como incumplimiento normativo una interpretación propia o una recomendación estética.
+
+### 9.4. Presentación individual de alertas
+
+Cada alerta debe comunicar claramente:
+
+- Qué elemento presenta el problema.
+- Qué está ocurriendo.
+- Por qué es relevante.
+- Qué valor o propiedad tiene actualmente.
+- Qué condición debería cumplir.
+- Cómo puede solucionarse.
+- Qué documentación respalda la regla, cuando corresponda.
+
+Evitar mensajes excesivamente técnicos, genéricos o repetitivos.
+
+Ejemplo conceptual:
+
+**Tamaño de texto insuficiente**
+
+El tamaño actual del elemento es inferior al mínimo establecido por la regla aplicable.
+
+Acciones disponibles:
+
+- Localizar elemento.
+- Ver requisito.
+- Aplicar corrección.
+
+El ejemplo es ilustrativo; los valores normativos reales deben obtenerse de la documentación correspondiente.
+
+### 9.5. Filtros y navegación
+
+Permitir visualizar:
+
+- Todas las validaciones.
+- Únicamente incumplimientos.
+- Advertencias y observaciones.
+- Reglas pendientes.
+- Requisitos correctos.
+
+Priorizar visualmente los problemas que requieren intervención.
+
+Evitar saturar al usuario con validaciones correctas cuando no necesita consultarlas.
+
+Mantener coherencia con el sistema de diseño, componentes, colores, tipografías y estilos actuales del proyecto.
+
+Contemplar accesibilidad: los estados no deben distinguirse únicamente mediante colores.
+
+## 10. Sincronización entre panel, lienzo e inspector
+
+El panel normativo debe estar directamente conectado con el lienzo de edición.
+
+### Desde el panel hacia el lienzo
+
+Al seleccionar una alerta:
+
+- Localizar el elemento afectado.
+- Seleccionarlo automáticamente.
+- Desplazar o ajustar la vista cuando sea necesario.
+- Destacar visualmente el elemento.
+- Mostrar sus propiedades relevantes.
+- Permitir aplicar una corrección, cuando corresponda.
+
+Si la alerta corresponde a un elemento obligatorio ausente, ofrecer una acción adecuada para incorporarlo en lugar de intentar seleccionar un elemento inexistente.
+
+### Desde el lienzo hacia el panel
+
+Al seleccionar un elemento:
+
+- Identificar las reglas relacionadas.
+- Mostrar su estado normativo.
+- Mostrar incumplimientos asociados.
+- Facilitar el acceso a los requisitos y correcciones.
+
+### Indicadores visuales
+
+Evaluar la incorporación de:
+
+- Contornos verdes para elementos correctos, cuando se habilite esta visualización.
+- Contornos rojos para incumplimientos.
+- Indicadores amarillos para advertencias.
+- Iconos discretos de estado.
+- Resaltado temporal del elemento seleccionado.
+- Indicadores para elementos obligatorios.
+
+Evitar que la visualización normativa interfiera con la edición normal.
+
+Todos estos indicadores deben pertenecer exclusivamente al editor.
+
+**Nunca deben formar parte del comprobante exportado o impreso.**
+
+## 11. Visualización de zonas normativas
+
+Incorporar una herramienta denominada conceptualmente **Mostrar zonas DGI**.
+
+Debe permitir visualizar las regiones funcionales del comprobante y, cuando corresponda, sus restricciones documentadas.
+
+Considerar zonas como:
+
+- Encabezado.
+- Receptor.
+- Detalle.
+- Totales.
+- Información fiscal.
+- Adenda.
+
+Distinguir entre zonas normativamente exigidas y agrupaciones visuales propuestas por el diseñador.
+
+No establecer posiciones o dimensiones rígidas sin fundamento documental.
+
+Evaluar la posibilidad de activar y desactivar individualmente:
+
+- Zonas normativas.
+- Límites y márgenes.
+- Elementos obligatorios.
+- Elementos con incumplimientos.
+- Superposiciones.
+- Guías de alineación.
+
+Estas ayudas deben ser opcionales y no modificar el contenido real del molde.
+
+## 12. Correcciones automáticas
+
+El asistente debe evolucionar desde la detección hacia la resolución de problemas.
+
+Evaluar correcciones automáticas para:
+
+- Tamaños de texto insuficientes.
+- Dimensiones incorrectas.
+- Elementos fuera de los límites.
+- Incumplimientos de ubicación.
+- Elementos obligatorios ausentes.
+- Determinadas superposiciones.
+- Restricciones geométricas.
+- Márgenes incorrectos.
+
+Cada corrección debe:
+
+- Explicar qué modificación realizará.
+- Requerir una acción explícita del usuario cuando modifique el diseño.
+- Preservar las propiedades no relacionadas.
+- Integrarse con el sistema de deshacer y rehacer.
+- Ejecutar nuevamente las validaciones correspondientes.
+- Detectar si la corrección genera nuevos conflictos.
+
+No realizar modificaciones silenciosas que alteren las decisiones de diseño del usuario.
+
+Cuando existan múltiples soluciones posibles o no sea seguro corregir automáticamente, presentar instrucciones manuales.
+
+Evaluar también una funcionalidad de restauración de la distribución original por sección, sin eliminar innecesariamente el resto de las personalizaciones.
+
+No priorizar una corrección masiva de todos los errores hasta garantizar que las correcciones individuales sean fiables.
+
+## 13. Gestión y trazabilidad de las reglas DGI
+
+Estudiar si el motor existente permite representar adecuadamente:
+
+- Identificador único de la regla.
+- Nombre comprensible.
+- Descripción.
+- Fundamento documental.
+- Documento, apartado o página de referencia.
+- Versión normativa.
+- Condiciones de aplicación.
+- Severidad.
+- Elementos afectados.
+- Propiedades evaluadas.
+- Valor esperado.
+- Valor encontrado.
+- Posibilidad de corrección automática.
+- Contexto necesario para su evaluación.
+
+Evitar introducir reglas basadas en suposiciones.
+
+Cuando la documentación presente ambigüedades o no especifique una distribución concreta, el sistema debe distinguirlo de un requisito obligatorio.
+
+No convertir una decisión de diseño interna en una exigencia de DGI.
+
+Analizar cómo versionar las reglas y mantener trazabilidad sobre los perfiles normativos utilizados por los moldes existentes.
+
+No incorporar una nueva arquitectura de persistencia sin justificar previamente su necesidad.
+
+## 14. Validación de la representación final
+
+No considerar suficiente la validación del lienzo estático.
+
+Un molde puede cumplir determinadas restricciones durante la edición y presentar problemas cuando se completa con información real.
+
+Contemplar escenarios como:
+
+- Razones sociales extensas.
+- Domicilios extensos.
+- Receptores con diferentes características.
+- Omisiones y excepciones permitidas.
+- Elementos condicionales.
+- Diferentes monedas.
+- Distintos escenarios de impuestos.
+- Múltiples artículos.
+- Descripciones extensas.
+- Saltos de página.
+- Contenido dinámico.
+- Impresión térmica de longitud variable.
+- Desbordamientos y recortes.
+- Superposiciones generadas durante el renderizado.
+
+Analizar la relación entre el motor de validación y el mecanismo actual de renderizado.
+
+La vista previa debe representar de manera fiable el resultado esperado de la impresión.
+
+Evaluar un conjunto de escenarios de prueba reproducibles que permitan validar un mismo molde con diferentes datos.
+
+Distinguir qué puede verificarse automáticamente y qué requiere una prueba física de impresión.
+
+## 15. Guardado y estado de los moldes
+
+El usuario debe poder guardar su trabajo aunque todavía presente incumplimientos.
+
+Evaluar la distinción entre:
+
+- Borrador.
+- Molde con incumplimientos.
+- Molde pendiente de revisión.
+- Molde sin incumplimientos detectados en las reglas evaluables.
+
+Si existe o se propone una funcionalidad de publicación o habilitación productiva, analizar qué validaciones deberían exigirse en esa instancia.
+
+No introducir restricciones de guardado que generen pérdida de trabajo.
+
+No considerar automáticamente inválidos todos los moldes históricos por cambios en la clasificación o versión de las reglas.
+
+Estudiar una estrategia de compatibilidad y migración cuando sea necesaria.
+
+No presentar el resultado de las validaciones como una certificación oficial de DGI.
+
+## 16. Arquitectura técnica
+
+Estudiar la posibilidad de mantener responsabilidades claramente diferenciadas entre:
+
+### Frontend Angular
+
+- Lienzo de edición.
+- Inspector de propiedades.
+- Panel normativo.
+- Estado reactivo de validaciones.
+- Indicadores visuales.
+- Navegación hacia elementos.
+- Interacción con correcciones.
+- Validaciones geométricas inmediatas.
+- Vista previa.
+
+### Backend ASP.NET Core
+
+- Motor normativo.
+- Perfiles de comprobantes.
+- Generador de moldes base.
+- Evaluación integral de reglas.
+- Condiciones de obligatoriedad.
+- Propuestas de corrección.
+- Validación definitiva.
+
+### Persistencia MySQL
+
+Cuando sea necesario:
+
+- Configuración de moldes.
+- Referencias a perfiles normativos.
+- Versiones.
+- Estados y metadatos relevantes.
+
+Esta separación es una propuesta conceptual.
+
+Adáptala a la arquitectura existente y justifica cualquier nuevo servicio, componente, entidad, endpoint o dependencia.
+
+Evita sobreingeniería, duplicación de responsabilidades y refactorizaciones que no aporten valor directo.
+
+## 17. Principios de experiencia de usuario
+
+El rediseño debe respetar los siguientes principios:
+
+- El camino más sencillo debe ser comenzar con un molde normativamente correcto.
+- El usuario debe entender inmediatamente qué está mal.
+- Cada problema debe poder localizarse visualmente.
+- Cada alerta debe proporcionar una explicación comprensible.
+- Las correcciones deben ser accesibles y reversibles.
+- El sistema debe diferenciar obligaciones de recomendaciones.
+- Las ayudas visuales deben ser discretas y configurables.
+- No deben existir pasos manuales innecesarios.
+- La edición debe mantenerse fluida.
+- Debe existir coherencia entre el editor, el panel normativo, el inspector y la vista previa.
+- El usuario debe conservar libertad de personalización.
+- El sistema debe evitar generar una falsa sensación de cumplimiento.
+
+## 18. Plan de implementación incremental
+
+Utiliza como referencia las siguientes etapas, pero reorganízalas si la auditoría técnica demuestra que existe un orden más adecuado.
+
+### Etapa 1 — Auditoría técnica y normativa
+
+Revisión de la implementación existente, documentación, reglas, componentes, arquitectura y pruebas.
+
+### Etapa 2 — Estandarización del motor normativo
+
+Clasificación de reglas, resultados, severidades, condiciones de aplicación y trazabilidad documental.
+
+### Etapa 3 — Generador de moldes base
+
+Generación de estructuras iniciales por tipo de comprobante y formato de impresión.
+
+Priorizar A4 y posteriormente formatos térmicos compatibles.
+
+### Etapa 4 — Validación reactiva
+
+Integración de validaciones durante la edición, control de rendimiento y sincronización de estados.
+
+### Etapa 5 — Rediseño del panel normativo
+
+Nueva presentación visual, resumen, agrupaciones, filtros y mensajes comprensibles.
+
+### Etapa 6 — Integración entre panel, lienzo e inspector
+
+Selección, localización, resaltado y navegación bidireccional.
+
+### Etapa 7 — Ayudas visuales normativas
+
+Zonas, límites, elementos obligatorios y visualización de incumplimientos.
+
+### Etapa 8 — Correcciones automáticas
+
+Correcciones individuales, restauración por sección e integración con deshacer y rehacer.
+
+### Etapa 9 — Validación de la representación final
+
+Escenarios dinámicos, vista previa, saltos de página y diferentes datos de comprobantes.
+
+### Etapa 10 — Consolidación y pruebas de regresión
+
+Compatibilidad, rendimiento, accesibilidad, persistencia, exportación e impresión.
+
+Cada etapa debe tener un alcance acotado y dejar el proyecto en un estado funcional.
+
+No quiero ejecutar todas las etapas de una sola vez.
+
+La intención es revisar y aprobar individualmente cada etapa antes de avanzar a la siguiente.
+
+## 19. Criterios generales de aceptación
+
+El rediseño se considerará funcionalmente satisfactorio cuando permita:
+
+- Crear un molde base que no presente incumplimientos en las reglas aplicables y evaluables.
+- Incorporar automáticamente los elementos obligatorios correspondientes.
+- Detectar incumplimientos durante la edición.
+- Localizar visualmente los elementos afectados.
+- Comprender las alertas sin conocimientos técnicos avanzados.
+- Consultar el fundamento de las reglas normativas.
+- Aplicar correcciones seguras y reversibles.
+- Diferenciar incumplimientos, advertencias, observaciones y validaciones pendientes.
+- Validar escenarios con información dinámica.
+- Mantener coherencia entre edición y representación final.
+- Preservar los moldes existentes.
+- Mantener operativas las funcionalidades ajenas al rediseño.
+- Evitar degradaciones significativas de rendimiento.
+- Garantizar que las ayudas visuales no aparezcan en la impresión.
+
+## 20. Entregable esperado del Plan Mode
+
+Genera un plan técnico detallado que contenga:
+
+1. Diagnóstico del estado actual del repositorio.
+2. Análisis de la implementación normativa existente.
+3. Funcionalidades que pueden reutilizarse.
+4. Funcionalidades que necesitan modificarse.
+5. Funcionalidades que necesitan desarrollarse.
+6. Propuesta de arquitectura adaptada al proyecto.
+7. Propuesta de estructura visual del nuevo panel.
+8. Flujo completo de creación, edición, validación y guardado.
+9. Identificación de archivos y componentes involucrados.
+10. Etapas de implementación ordenadas por dependencias.
+11. Objetivos y alcance de cada etapa.
+12. Criterios de aceptación específicos por etapa.
+13. Pruebas necesarias por etapa.
+14. Riesgos técnicos y funcionales.
+15. Estrategia de compatibilidad con moldes existentes.
+16. Ambigüedades normativas o decisiones pendientes.
+17. Estrategia de reversión ante regresiones.
+18. Recomendación sobre cuál debería ser la primera implementación.
+
+Clasifica las funcionalidades por prioridad, complejidad y dependencias.
+
+Identifica un MVP que permita obtener valor temprano sin esperar a que todas las funcionalidades estén implementadas.
+
+No asumas que todo lo solicitado requiere componentes nuevos. Prioriza reutilizar y mejorar lo existente.
+
+Si detectas que alguna parte de esta propuesta contradice la arquitectura actual o presenta una complejidad innecesaria, plantea una alternativa y justifícala.
+
+**En esta instancia, únicamente analiza y genera el plan. No implementes código ni comiences ninguna etapa sin mi aprobación.**

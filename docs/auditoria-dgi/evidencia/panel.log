@@ -1,0 +1,9 @@
+{"variant":"válido","text":"Dictamen del servidor\n\nEvalúa las dimensiones declaradas del molde para el escenario activo.\n\nConsultar dictamen\n\nCatálogo AUD-ORIGINAL · Revisión parcial\n\nPapel de prueba · Correcto (PAP-01)","errors":[]}
+{"variant":"vacío","text":"Dictamen del servidor\n\nEvalúa las dimensiones declaradas del molde para el escenario activo.\n\nConsultar dictamen\n\nCatálogo · Revisión parcial","errors":[]}
+{"variant":"incompleto","text":"Dictamen del servidor\n\nEvalúa las dimensiones declaradas del molde para el escenario activo.\n\nConsultar dictamen\n\nCatálogo AUD-ORIGINAL · No aplica al escenario","errors":[]}
+{"variant":"versión-incompatible","text":"Dictamen del servidor\n\nEvalúa las dimensiones declaradas del molde para el escenario activo.\n\nConsultar dictamen\n\nCatálogo AUD-ORIGINAL · Revisión parcial\n\nPapel de prueba · Correcto (PAP-01)","errors":[]}
+{"variant":"503","text":"Dictamen del servidor\n\nEvalúa las dimensiones declaradas del molde para el escenario activo.\n\nConsultar dictamen\n\nEl dictamen no está disponible. Podés seguir usando la validación del navegador.","errors":[]}
+{"variant":"red","text":"Dictamen del servidor\n\nEvalúa las dimensiones declaradas del molde para el escenario activo.\n\nConsultar dictamen\n\nEl dictamen no está disponible. Podés seguir usando la validación del navegador.","errors":[]}
+{"variant":"tardío-escenario","text":"Dictamen del servidor\n\nEvalúa las dimensiones declaradas del molde para el escenario activo.\n\nConsultar dictamen","errors":[]}
+{"variant":"tardío-datos","text":"Dictamen del servidor\n\nEvalúa las dimensiones declaradas del molde para el escenario activo.\n\nConsultar dictamen","errors":[]}
+{"variant":"tardío-molde","text":"Dictamen del servidor\n\nEvalúa las dimensiones declaradas del molde para el escenario activo.\n\nConsultar dictamen","errors":[]}
