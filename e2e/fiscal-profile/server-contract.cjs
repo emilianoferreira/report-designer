@@ -106,7 +106,10 @@ async function main() {
       ['aborto de red', r => r.abort(), 'no está disponible']
     ]) {
       handler = respond;
+      const completed = page.waitForEvent(name === 'aborto de red' ? 'requestfailed' : 'requestfinished',
+        request => new URL(request.url()).pathname === '/api/fiscal/validation');
       await button.click();
+      await completed;
       await expect(server).toContainText(message);
       await expect(rows).toHaveCount(0);
       await localReady();
@@ -128,6 +131,8 @@ async function main() {
     }
     const expired = hold('Expirado');
     await button.click();
+    await expired.started.promise;
+    await expect(server).toContainText('Consultando el dictamen');
     await expect(server).toContainText('no está disponible', { timeout: 15000 });
     expired.release.resolve();
     await expired.done.promise;

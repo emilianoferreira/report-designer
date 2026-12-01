@@ -22,6 +22,7 @@
     "server:install": "cd server && npm install",
     "db:reset": "cd server && npm run db:reset",
     "test:e2e": "cd e2e && npx playwright test",
+    "test:dgi": "node e2e/fiscal-profile/run-integration.mjs",
     "test:e2e:headed": "cd e2e && npx playwright test --headed",
     "test:backend": "cd server && npm run test:e2e",
     "test:migration": "node e2e/stage8/run.mjs",
