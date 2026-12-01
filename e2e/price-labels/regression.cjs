@@ -258,9 +258,11 @@ const assert = require('node:assert/strict');
     await page.getByRole('button',{name:'Guardar',exact:true}).click();
     await page.getByRole('button',{name:'Guardar borrador como copia',exact:true}).waitFor();
     assert.equal(await name.inputValue(),'Mi borrador');
+    const copyResponse = page.waitForResponse(r => r.request().method() === 'POST' &&
+      new URL(r.url()).pathname === '/api/templates');
     await page.getByRole('button',{name:'Guardar borrador como copia',exact:true}).click();
-    await page.waitForFunction(() => document.querySelector('button.primary:not(:disabled):not([aria-disabled=true])'));
-    assert.equal(await name.inputValue(),'Mi borrador (copia)');
+    assert.ok((await copyResponse).ok());
+    await expect(name).toHaveValue('Mi borrador (copia)');
     assert.equal(creations,beforeConflictCreations+2);
     row = {...row, version:row.version+1, nombre:'Versión remota'};
     await page.getByRole('button',{name:'Guardar',exact:true}).click();

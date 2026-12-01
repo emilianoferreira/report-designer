@@ -29,7 +29,7 @@
 
 ## Etapa 4. Pruebas y regresiones
 
-**Estado de R-08.** La suite integrada pasó con Chrome 158.0.8127.37 y MySQL 8.4.13, incluidas dos ejecuciones de las carreras de respuesta y de la medición de PDF. R-06 queda pendiente. [Resultados y reproducción de R-08](ETAPA_4_R08.md)
+**Estado de la Etapa 4.** Cierre de R-08 aprobado. R-06 completado en Chrome 158.0.8127.37 sobre Windows con ambos recorridos de H-06 y la suite de compatibilidad aprobados desde una compilación nueva. [Resultados de R-08](ETAPA_4_R08.md) · [Resultados de R-06](ETAPA_4_R06.md)
 
 **R-08 · protección del alcance fiscal.** Incorporar a las pruebas de integración los casos nuevos de T-PDF, T-API, T-VIG y T-MUT. Mantener T-MY como prueba primaria de persistencia y T-PAR, T-HIST, T-PRINT y T-FIX como barreras de regresión. Posibles archivos: `e2e/report-guided-a4.mjs`, `report-guided-ticket.mjs`, suites existentes de sesión, política y salida preparada. Aceptación: una corrida completa reproducible en la versión de Chromium registrada, más repetición independiente de las carreras y PDF. No se exige desplegar otra base para corregir la tipografía.
 
