@@ -23,6 +23,8 @@
 
 ## Etapa 3. Coherencia funcional y experiencia de usuario
 
+**Estado de ejecución.** R-07 implementado y probado en el navegador para ambas recetas. Queda pendiente la sesión con una persona ajena a DGI para registrar comprensión y ayuda por tarea. [Pruebas y pendientes de la Etapa 3](ETAPA_3_R07.md)
+
 **R-07 · oportunidad acotada.** En el panel lateral y la vista previa, hacer que un usuario pueda responder tres preguntas: qué bloquea esta salida, qué dato del escenario falta y qué tiene que revisar en el soporte físico. Reusar grupos, filtros y selección. Acortar etiquetas que hoy quiebran palabras en las tarjetas. Dependencias: R-01 a R-04 y vocabulario normativo validado. Aceptación: un usuario ajeno a DGI crea las dos recetas con la guía disponible, provoca y resuelve un QR ausente, reconoce un servidor indisponible y puede señalar al menos una condición pendiente antes de imprimir. Registrar resultado por tarea y si hizo falta ayuda. Sin extender el objetivo a toda la aplicación.
 
 ## Etapa 4. Pruebas y regresiones

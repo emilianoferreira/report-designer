@@ -29,11 +29,12 @@
   @if (!pending() && feedback(); as result) {
     <ul class="counts" aria-label="Resumen de controles">
       <li><strong>{{ counts().verified }}</strong> Correctos</li>
-      <li><strong>{{ counts().violations }}</strong> Incumplimientos</li>
-      <li><strong>{{ counts().warnings }}</strong> Advertencias y riesgos</li>
+      <li><strong>{{ counts().violations }}</strong> Fallos</li>
+      <li><strong>{{ counts().warnings }}</strong> Avisos</li>
       <li><strong>{{ counts().pending }}</strong> Pendientes</li>
     </ul>
     <p class="scope">Solo este escenario y la salida del navegador. {{ result.message }}</p>
+    <app-validation-feedback [feedback]="result" [coverageOnly]="true" />
     <details class="server-validation">
       <summary>Dictamen del servidor</summary>
       <p>Evalúa las dimensiones declaradas del molde para el escenario activo.</p>
@@ -90,9 +91,6 @@
         <button type="button" (click)="applyLayout()">Aplicar distribución</button>
         <button type="button" (click)="layoutReview.set(undefined)">Cancelar ajuste</button>
       </section>
-    }
-    @if (result.receiverCoverage?.length) {
-      <app-validation-feedback [feedback]="result" [coverageOnly]="true" />
     }
 
     @for (group of groups(); track group.key) {

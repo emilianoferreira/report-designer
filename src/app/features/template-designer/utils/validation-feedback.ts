@@ -1,4 +1,4 @@
-import { CFE_TYPES, ValidationContext } from '../../../core/models/fiscal.model';
+import { CFE_TYPES, FiscalField, FISCAL_ROLE_LABELS, ValidationContext } from '../../../core/models/fiscal.model';
 import { RuleResult } from './static-fiscal-rules';
 import { ReceiverPageCoverage } from './fiscal-field-evidence';
 import { RECEIVER_OMISSION_RULE } from './receiver-omissions';
@@ -29,6 +29,9 @@ export interface ValidationFeedback {
   typeLabel: string;
   matrixVersion?: string;
   blockingCount: number;
+  blockers: string[];
+  scenarioInputs: string[];
+  physicalReview: boolean;
   groups: FeedbackGroup[];
   projection?: FiscalResultProjection;
   receiverCoverage?: ReceiverPageCoverage[];
@@ -89,7 +92,30 @@ export function buildValidationFeedback(context: ValidationContext,
       else if (finding.status === 'pass') group.verified++;
     }
   }
-  return { state: decision.state, typeLabel, matrixVersion: report.obligationMatrix?.version, projection,
+  const scenarioInputs = new Set<string>();
+  const addMissing = (field: FiscalField, label: string) => {
+    const fact = context.facts[field];
+    const invalid = context.diagnostics.some(item => item.field === field && item.kind === 'invalid-data');
+    if (fact.state === 'unknown' && !invalid) scenarioInputs.add(label);
+  };
+  const cfe = context.facts.isCfe;
+  const activeCfe = !!projection && cfe.state === 'known' && cfe.value;
+  if (projection) addMissing('isCfe', 'Si el comprobante es un CFE');
+  if (activeCfe) {
+    addMissing('cfeType', 'Tipo de CFE');
+    addMissing('series', 'Serie del comprobante');
+    addMissing('number', 'Número del comprobante');
+    addMissing('issueDate', 'Fecha de emisión');
+    addMissing('issuerName', 'Razón social del emisor');
+    addMissing('issuerRut', 'RUT del emisor');
+    addMissing('issuerAddress', 'Domicilio fiscal del emisor');
+    addMissing('signatureHash', 'Hash de la firma para verificar el sello');
+    for (const row of report.receiverObligations?.fields ?? []) {
+      if (row.field && row.applicability === 'required') addMissing(row.field, FISCAL_ROLE_LABELS[row.role]);
+    }
+  }
+  return { blockers: decision.failures.map(printFailureLabel), scenarioInputs: [...scenarioInputs], physicalReview: activeCfe,
+    state: decision.state, typeLabel, matrixVersion: report.obligationMatrix?.version, projection,
     receiverCoverage: decision.state === 'refresh' ? undefined : report.receiverCoverage,
     receiverMode: decision.state !== 'refresh' && report.receiverObligations ? receiverModes[report.receiverObligations.branch] : undefined,
     blockingCount: decision.failures.length, groups: decision.state === 'refresh' ? [] : groups.filter(group => group.findings.length),
