@@ -29,7 +29,7 @@ describe('Normative result projection', () => {
     expect(projection.fieldRequirements).toBe(report.fieldRequirements);
     const paper = projection.findings.find(row => row.finding.ruleId === 'PAP-01');
     expect(paper).toEqual(jasmine.objectContaining({ scope: 'structure', status: 'verified', confirmed: false }));
-    expect(paper?.reference).toEqual({ url: CFE_FORMAT_SOURCE, locator: 'p. 79', edition: '25.2' });
+    expect(paper?.reference).toEqual({ url: CFE_FORMAT_SOURCE + '#page=79', locator: 'p. 79', edition: '25.2' });
     expect(projection.findings.find(row => row.finding.ruleId === 'PAP-02')?.status).toBe('not-applicable');
     expect(projection.findings.find(row => row.finding.ruleId === 'QR-01')?.status).toBe('pending');
   });

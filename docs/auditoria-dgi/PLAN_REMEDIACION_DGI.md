@@ -13,6 +13,8 @@
 
 ## Etapa 2. Precisar dos obligaciones verificables
 
+**Estado de ejecución.** R-03, R-04 y R-05 completados en los dos perfiles guiados. Se conservaron los resultados de las mutaciones, los PDF de 25 artículos y la comparación de la política con la base de la Etapa 1. [Cierre de la Etapa 2](CIERRE_ETAPA_2.md)
+
 | ID | Trabajo y dependencias | Se acepta cuando |
 |---|---|---|
 | R-03 · H-03 · P1 | En `rendered-fiscal-rules.ts`, catálogo y `paginate-fiscal-print.ts` distinguir la leyenda de los seis caracteres del hash y de la geometría del sello. Respetar las abreviaturas admitidas. Acordar cómo representar una variante que precise revisión. | T-MUT cubre leyenda completa, abreviatura acordada, variante dudosa, texto ausente, hash incorrecto y un A4 de 25 artículos. T-MULTI debe conservar leyenda y hash en las dos hojas y mantener los demás datos del pie sólo en la última. La ausencia confirmada en papel en blanco no puede producir una comprobación completa favorable. Una abreviatura válida no genera bloqueo indebido. |

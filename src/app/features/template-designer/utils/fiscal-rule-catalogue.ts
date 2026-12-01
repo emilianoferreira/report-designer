@@ -4,6 +4,15 @@ import { supportsFiscalBrowserRules } from './fiscal-context';
 import { receiverRequirements } from './receiver-requirements';
 
 export const CFE_FORMAT_SOURCE = paper.source;
+export const BODY_REFERENCE = 'p. 83, Cuerpo del comprobante';
+export const NOTES_REFERENCE = BODY_REFERENCE + ' · Datos de referencia: zona F, pp. 65–69';
+const ADJUSTMENTS_REFERENCE = BODY_REFERENCE + ' · Datos: totales (A), detalle (B) y descuentos o recargos globales (D, pp. 60–63)';
+
+/** Printed page numbers in edition 25.2 coincide with the PDF viewer's one-based pages. */
+export function fiscalReferenceUrl(source: string, locator: string): string {
+  const page = /^pp?\. (\d+)/.exec(locator)?.[1];
+  return source === CFE_FORMAT_SOURCE && page ? source + '#page=' + page : source;
+}
 export interface FiscalFieldRequirement {
   id: string;
   roles: FiscalRole[];
@@ -58,14 +67,14 @@ export const FISCAL_FIELD_REQUIREMENTS: readonly FiscalFieldRequirement[] = [
     const operation = known(c, 'operationType');
     return operation === 'services' ? 'optional' : operation === 'goods' ? 'required' : 'pending';
   }),
-  requirement('REF-01.notes', ['reference.type', 'reference.series', 'reference.number'], 'Información de referencia, zona F; p. 83', 'Notas requieren referencia; la identificación y razón dependen de referencia global', ['references'], c => {
+  requirement('REF-01.notes', ['reference.type', 'reference.series', 'reference.number'], NOTES_REFERENCE, 'Notas requieren referencia; la identificación y razón dependen de referencia global', ['references'], c => {
     if (![102, 103, 112, 113].includes(known(c, 'cfeType') as number)) return 'pending';
     const refs = known(c, 'references');
     return Array.isArray(refs) && refs.length > 0 && refs.every(r => r.global === false) ? 'required' : 'pending';
   }),
   requirement('QR-01.symbol', ['security.qr'], 'p. 84, Sello digital', 'Todos los CFE soportados', [], () => 'required'),
   requirement('PIE-02.cae', ['footer.cae', 'footer.cae-range', 'footer.cae-expiry'], 'p. 84, CAE', 'Todos los CFE soportados', [], () => 'required'),
-  requirement('ADE-02.mandatory', ['adenda.mandatory'], 'pp. 74 y 85, Adenda', 'Depende de constancias sectoriales y ubicaciones expresamente previstas', ['sector', 'professionalSecrecy'], () => 'pending')
+  requirement('ADE-02.mandatory', ['adenda.mandatory'], 'p. 85, Adenda impresa · Datos: zona J, p. 74', 'Depende de constancias sectoriales y ubicaciones expresamente previstas', ['sector', 'professionalSecrecy'], () => 'pending')
 ];
 
 /** The agreed catalogue remains visible even where static evidence cannot decide.
@@ -91,22 +100,22 @@ const deferredControls: Array<[string, string, string, string]> = [
   ['REG-04', 'Leyenda monotributo social MIDES', 'p. 81', 'Requiere régimen y leyenda efectiva.'],
   ['REG-05', 'Recuadro y ubicación del régimen', 'p. 81', 'Requiere recuadro impreso de 40 × 10 mm, ubicación y caracteres de 3 mm.'],
   ['REG-06', 'Menciones de IVA mínimo y excepciones', 'p. 83', 'Requiere conocer las excepciones de la operación y su contenido.'],
-  ['REG-07', 'Menciones de IVA en monotributo', 'p. 83', 'Requiere régimen y contenido efectivo.'],
+  ['REG-07', 'Menciones de IVA en monotributo', 'Cita específica de monotributo pendiente de cotejo', 'La mención de IVA mínimo en p. 83 no resuelve las excepciones de este régimen.'],
   ['CON-01', 'Fecha de emisión', 'p. 83', 'Requiere fecha del documento y contenido efectivo.'],
   ['CON-02', 'Detalle de bienes y servicios', 'p. 83', 'Los servicios pueden omitir cantidad y precio unitario; requiere detalle efectivo.'],
   ['CON-03', 'Totales e IVA por tasa', 'p. 83', 'Requiere importes, tasas y excepciones por tipo y régimen.'],
   ['CON-04', 'Moneda y total a pagar', 'p. 83', 'Si total y total a pagar coinciden puede imprimirse un solo importe; requiere datos efectivos.'],
-  ['REF-01', 'Necesidad de referencias', 'pp. 65 y 82', 'Requiere tipo y operación: notas, cobranza propia y otros supuestos condicionados.'],
-  ['REF-02', 'Referencia global y razón', 'p. 65', 'Requiere razón cuando no pueden identificarse documentos; no sustituye el límite de referencias.'],
+  ['REF-01', 'Necesidad de referencias', NOTES_REFERENCE, 'Requiere tipo y operación: notas, cobranza propia y otros supuestos condicionados.'],
+  ['REF-02', 'Referencia global y razón', NOTES_REFERENCE, 'Requiere razón cuando no pueden identificarse documentos; no sustituye el límite de referencias.'],
   ['QR-01', 'QR de consulta', 'p. 84', 'Un rol o un elemento QR no prueba la presencia de un símbolo válido impreso.'],
   ['QR-02', 'Dimensiones y margen del QR', 'p. 84', 'Requiere medir símbolo y margen por separado; no interpolar entre los extremos normativos.'],
   ['QR-03', 'Contenido del QR', 'p. 84', 'Requiere tipo, importe aplicable, fecha de firma y hash completo; no derivarlos del código de seguridad.'],
-  ['QR-04', 'Código de seguridad', 'p. 84', 'Requiere los seis primeros caracteres del hash y su impresión debajo del QR.'],
+  ['QR-04', 'Leyenda y código de seguridad', 'p. 84, Sello digital', 'Verificar la leyenda completa o abreviada y los seis primeros caracteres del hash debajo del QR.'],
   ['PIE-01', 'Ingreso y sitio de verificación', 'p. 84', 'Requiere ingreso o resolución aplicable y sitio según el tipo CFE.'],
   ['PIE-02', 'CAE, rango y vencimiento', 'p. 84', 'Requiere datos efectivos, recuadro y ubicación del vencimiento.'],
   ['PIE-03', 'Leyenda de IVA', 'p. 84', 'Requiere conocer su aplicabilidad e impresión.'],
   ['ADE-01', 'Separación de ADENDA', 'p. 85', 'Requiere contenido, rótulo y separación impresa; se admiten las alternativas del catálogo.'],
-  ['ADE-02', 'Constancias obligatorias', 'pp. 74 y 85', 'Requiere conocer las constancias y ubicaciones especiales de la operación.'],
+  ['ADE-02', 'Constancias obligatorias', 'p. 85, Adenda impresa · Datos: zona J, p. 74', 'Requiere conocer las constancias y ubicaciones especiales de la operación.'],
   ['EXC-01', 'Secreto profesional', 'pp. 82 y 85', 'Requiere declaración y tratamiento de la identificación en adenda.'],
   ['EXT-01', 'Papel, gramaje y resolución', 'p. 79', 'Verificación externa del papel e impresora.'],
   ['EXT-02', 'Papel térmico y disponibilidad web', 'p. 79', 'Verificación externa según tipo CFE y plazo aplicable.'],
@@ -135,7 +144,7 @@ const references = [
   'F.1, F.2 y F.10 no son universalmente obligatorios en la impresión',
   'Conservar y asociar todas las referencias informadas sin mezclar ni recortar'
 ];
-for (const [prefix, titles, ref] of [['CON-05', adjustments, 'pp. 44–61 y 82'], ['REF-03', references, 'p. 65']] as const) {
+for (const [prefix, titles, ref] of [['CON-05', adjustments, ADJUSTMENTS_REFERENCE], ['REF-03', references, NOTES_REFERENCE]] as const) {
   titles.forEach((title, i) => deferredControls.push([`${prefix}.${String(i + 1).padStart(2, '0')}`, title, ref,
     'Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde.']));
 }
@@ -171,7 +180,7 @@ export function fiscalRuleGroup(ruleId: string): FiscalRuleGroup {
 const printedPages = new Map<string, string>([
   ['PAP-01', paper.reference],
   ['PAP-02', paper.reference],
-  ...FISCAL_DEFERRED_CONTROLS.filter(([id]) => !id.startsWith('REF-') && !id.startsWith('CON-05.'))
+  ...FISCAL_DEFERRED_CONTROLS
     .map(([id, , reference]): [string, string] => [id, reference])
 ]);
 

@@ -1,5 +1,7 @@
 # Matriz normativa DGI
 
+**Actualización del inventario tras la Etapa 2.** Para H-03 a H-05 se cotejó el Formato CFE **25.2**, páginas impresas 80 (multipágina), 81 (identificación), 83 (cuerpo, ajustes y referencias), 84 (sello y CAE) y 85 (adenda). La zona D de datos ocupa las pp. 60–63 y la zona F las pp. 65–69. Las citas específicas de regímenes y excepciones sectoriales sin cotejar siguen pendientes. Las tablas siguientes conservan la observación inicial de auditoría. [Estado actual de ID-01, QR-04 y localizadores POS](CIERRE_ETAPA_2.md)
+
 **Ámbito.** Representación impresa de CFE uruguayos con salida de navegador en el PR #12. Referencias de página corresponden a la numeración impresa de Formato CFE 25.2. Se consultó el portal oficial y la Resolución 798/012 consolidada, incluido su numeral 14 y sus notas modificativas. Se guardaron copias para reproducir el cotejo. La fecha de edición del formato y la vigencia de una obligación concreta pueden diferir. [Portal DGI](https://www.efactura.dgi.gub.uy/principal/ampliacion_de_contenido/documentos-de-interes) · [Formato CFE 25.2](https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es) · [Resolución consolidada](https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012)
 
 ## Criterios contrastados con la fuente

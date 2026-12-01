@@ -1,3 +1,4 @@
+import { fiscalReferenceUrl } from '../../utils/fiscal-rule-catalogue';
 import { measureRenderSurface } from '../../utils/measure-render-surface';
 import { inject } from '@angular/core';
 import { REPORT_SCENARIOS, ScenarioMode, ValidationSessionService } from '../../services/validation-session.service';
@@ -69,6 +70,7 @@ export class PreviewComponent implements OnInit, OnDestroy {
   renderedReport?: RenderedFiscalReport;
   feedback?: ValidationFeedback;
   reportPending = true;
+  readonly fiscalReferenceUrl = fiscalReferenceUrl;
   readonly isContentFinding = isContentValidationFinding;
   printing = false;
   printMessage = '';

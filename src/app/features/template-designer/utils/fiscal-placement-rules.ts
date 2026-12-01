@@ -59,7 +59,7 @@ export function evaluateFiscalPlacement(template: ReportTemplate, context: Valid
         if (a.elementId === b.elementId || textOf(a) === textOf(b)) continue;
         const above = b.bounds.y + b.bounds.height < a.bounds.y - 0.05;
         if (above) add(`${rule}-${i}-${j}`, 'Orden interno de identificación', number, 'fail',
-          `El dato ${orderedRoles[j]} está completamente por encima de ${orderedRoles[i]}, con valores y roles verificados.`, [a, b], 'p. 80, Identificación del emisor y del comprobante');
+          `El dato ${orderedRoles[j]} está completamente por encima de ${orderedRoles[i]}, con valores y roles verificados.`, [a, b], 'p. 81, Identificación del emisor y del comprobante');
       }
     }
     const qr = roles('security.qr', number).filter(c => c.kind === 'graphic');
@@ -71,12 +71,12 @@ export function evaluateFiscalPlacement(template: ReportTemplate, context: Valid
       if (codeElement?.textContent?.trim() === context.facts.signatureHash.value.slice(0, 6)) {
         const below = code[0].bounds.y >= qr[0].bounds.y + qr[0].bounds.height - 0.05;
         add('POS-QR-CODE', 'Código debajo del QR', number, below ? 'pass' : 'fail',
-          `Código en y=${pxToMm(code[0].bounds.y).toFixed(2)} mm; debe verse debajo del QR identificado.`, [...qr, ...code], 'p. 83, Sello digital');
+          `Código en y=${pxToMm(code[0].bounds.y).toFixed(2)} mm; debe verse debajo del QR identificado.`, [...qr, ...code], 'p. 84, Sello digital');
       }
     }
     const cae = roles('footer.cae', number), range = roles('footer.cae-range', number);
     if (cae.length === 1 && range.length === 1 && range[0].bounds.y + range[0].bounds.height < cae[0].bounds.y - 0.05) {
-      add('POS-CAE-RANGE', 'Rango del CAE', number, 'pending', 'El rango identificado está por encima del CAE; confirmar asociación y contenido antes de declarar incumplimiento.', [...cae, ...range], 'p. 83, Serie y número inicial y final del CAE');
+      add('POS-CAE-RANGE', 'Rango del CAE', number, 'pending', 'El rango identificado está por encima del CAE; confirmar asociación y contenido antes de declarar incumplimiento.', [...cae, ...range], 'p. 84, Serie y número inicial y final del CAE');
     }
     if (pages.length > 1) {
       const identityRoles: FiscalRole[] = ['issuer.name', 'issuer.rut', 'recipient.name', 'recipient.document', 'document.type', 'document.series', 'document.number'];
@@ -85,12 +85,12 @@ export function evaluateFiscalPlacement(template: ReportTemplate, context: Valid
       const numbered = label?.textContent?.trim() === `Página ${number} de ${pages.length}`;
       // Repetition is not a full content certificate. Missing roles can conceal valid composites or preprinted data.
       add('POS-MULTIPAGE', 'Identificación y numeración por hoja', number, 'pending',
-        `${numbered ? 'Numeración coherente.' : 'No se pudo confirmar la numeración.'} ${identityRoles.every(role => roles(role, number).length > 0) ? 'Se identificaron roles de cabecera y receptor.' : 'Identificación repetida incompleta o no verificable.'} Falta verificar valores, excepciones y sello completo.`, identity, 'p. 79, Impresión en varias hojas');
+        `${numbered ? 'Numeración coherente.' : 'No se pudo confirmar la numeración.'} ${identityRoles.every(role => roles(role, number).length > 0) ? 'Se identificaron roles de cabecera y receptor.' : 'Identificación repetida incompleta o no verificable.'} Falta verificar valores, excepciones y sello completo.`, identity, 'p. 80, Impresión en varias hojas');
       if (number < pages.length) {
         const footer = (['footer.cae', 'footer.cae-range', 'footer.cae-expiry', 'footer.issuer-start', 'footer.verification', 'footer.iva-legend'] as FiscalRole[])
           .flatMap(role => roles(role, number));
         if (footer.length) add('POS-LAST-FOOTER', 'Datos del pie en hoja intermedia', number, 'pending',
-          'Hay roles de pie fuera de la última hoja. Confirmar contenido y asociación fiscal antes de declarar incumplimiento.', footer, 'p. 79, Impresión en varias hojas');
+          'Hay roles de pie fuera de la última hoja. Confirmar contenido y asociación fiscal antes de declarar incumplimiento.', footer, 'p. 80, Impresión en varias hojas');
       }
     }
     const frames = layout.content.filter(c => c.page === number && c.kind === 'decoration' && c.roles.includes('adenda.boundary'));
@@ -99,11 +99,11 @@ export function evaluateFiscalPlacement(template: ReportTemplate, context: Valid
     if (adenda.length && template.compliance?.adendaPlacement === 'after-cfe' && fiscal.length) {
       const misplaced = adenda.filter(a => fiscal.some(f => a.bounds.y + a.bounds.height < f.bounds.y - 0.05));
       if (misplaced.length) add('POS-ADENDA-AFTER', 'Orden de adenda después del CFE', number, 'pending',
-        'La alternativa declarada es después del CFE, pero hay adenda por encima de datos fiscales. Comprobar si corresponde la alternativa dentro del cuerpo antes de declarar incumplimiento.', [...misplaced, ...fiscal], 'p. 84, Adenda');
+        'La alternativa declarada es después del CFE, pero hay adenda por encima de datos fiscales. Comprobar si corresponde la alternativa dentro del cuerpo antes de declarar incumplimiento.', [...misplaced, ...fiscal], 'p. 85, Adenda');
     }
     if (adenda.length && template.compliance?.adendaPlacement === 'separate-page' && fiscal.length) {
       add('POS-ADENDA-SEPARATE', 'Hoja separada de adenda', number, 'pending',
-        'La alternativa declarada es hoja separada; esta hoja contiene adenda y datos fiscales. Revisar las otras alternativas admitidas.', [...adenda, ...fiscal], 'p. 84, Adenda');
+        'La alternativa declarada es hoja separada; esta hoja contiene adenda y datos fiscales. Revisar las otras alternativas admitidas.', [...adenda, ...fiscal], 'p. 85, Adenda');
     }
     if (template.compliance?.adendaPlacement === 'within-body') {
       const boundary = frames.filter(usable);
@@ -127,17 +127,17 @@ export function evaluateFiscalPlacement(template: ReportTemplate, context: Valid
           const review = secrecy.state === 'conflict' || (secrecy.state === 'known' && secrecy.value);
           if (close.length) add('POS-ADENDA-MARGIN', 'Separación de adenda en el cuerpo', number, review ? 'pending' : 'fail',
             'Se midió tinta de datos fiscales a menos de 5 mm del recuadro de adenda identificado.' +
-              (review ? ' Falta resolver la ubicación alternativa de la identificación del receptor.' : ''), [frame, ...close], 'p. 84, Adenda');
+              (review ? ' Falta resolver la ubicación alternativa de la identificación del receptor.' : ''), [frame, ...close], 'p. 85, Adenda');
         }
       }
     }
   }
   if (paginationPending || template.sections.pageHeader || template.sections.pageFooter || template.sections.detail.groupBy) {
-    add('POS-PAGINATION', 'Paginación no verificable', 1, 'pending', paginationPending ?? 'La estructura repetida o agrupada requiere revisión.', [], 'p. 79, Impresión en varias hojas');
+    add('POS-PAGINATION', 'Paginación no verificable', 1, 'pending', paginationPending ?? 'La estructura repetida o agrupada requiere revisión.', [], 'p. 80, Impresión en varias hojas');
   }
   add('POS-DISTRIBUTION', 'Distribución y alternativas', 1, 'pending',
-    'No se imponen porcentajes de página para ángulos o sectores. La distribución alternativa secuencial y sus condiciones requieren confirmar la organización del comprobante.', [], 'pp. 79–83, Orden de información y bloques');
+    'No se imponen porcentajes de página para ángulos o sectores. La distribución alternativa secuencial y sus condiciones requieren confirmar la organización del comprobante.', [], 'pp. 80–84, Orden de información y bloques');
   if (layout.content.some(c => c.zones.includes('adenda'))) add('POS-ADENDA', 'Adenda independiente del pie fiscal', 1, 'pending',
-    'Se identificó adenda. Confirmar delimitación y modo: hoja separada, después del CFE o dentro del cuerpo con separación de 5 mm. El rol no determina cuál alternativa se utiliza.', [], 'p. 84, Adenda');
+    'Se identificó adenda. Confirmar delimitación y modo: hoja separada, después del CFE o dentro del cuerpo con separación de 5 mm. El rol no determina cuál alternativa se utiliza.', [], 'p. 85, Adenda');
   return results;
 }

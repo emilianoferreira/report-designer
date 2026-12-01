@@ -1,4 +1,4 @@
-import { CFE_FORMAT_SOURCE, fiscalPrintReference, fiscalRuleGroup, FiscalRuleGroup } from './fiscal-rule-catalogue';
+import { CFE_FORMAT_SOURCE, fiscalReferenceUrl, fiscalPrintReference, fiscalRuleGroup, FiscalRuleGroup } from './fiscal-rule-catalogue';
 import { confirmedPrintFailures, PrintReport } from './print-validation-policy';
 import type { RuleResult, StaticFiscalReport } from './static-fiscal-rules';
 
@@ -52,8 +52,9 @@ export function projectFiscalResults(report: FiscalProjectionReport): FiscalResu
         ? 'structure' : 'rendered-browser';
       const confirmed = confirmedFailures.has(finding);
       const usesCfeFormat = finding.source === CFE_FORMAT_SOURCE;
+      const locator = usesCfeFormat ? fiscalPrintReference(finding.ruleId, finding.reference) : finding.reference;
       const reference = finding.category === 'normative' && finding.source && finding.reference
-        ? { url: finding.source, locator: usesCfeFormat ? fiscalPrintReference(finding.ruleId, finding.reference) : finding.reference,
+        ? { url: fiscalReferenceUrl(finding.source, locator), locator,
           edition: usesCfeFormat ? '25.2' as const : undefined }
         : undefined;
       return {
