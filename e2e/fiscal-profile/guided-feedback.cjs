@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fixture = require('../stage0/fixtures/report-a4.json');
 
 async function main() {
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const manual = process.argv.includes('--manual');
+  const browser = await chromium.launch({ channel: 'chrome', headless: !manual });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const rows = [];
@@ -32,6 +33,12 @@ async function main() {
       const asset = /^[\w.-]+\.(?:js|css|ico|png|svg)$/.test(filename) ? filename : 'index.html';
       return route.fulfill({ path: 'dist/zureo-report-designer/browser/' + asset });
     });
+    if (manual) {
+      await page.goto('http://guide.test/templates');
+      console.log('Sesión R-07 lista. Los moldes son sintéticos y se descartan al cerrar Chrome.');
+      await page.waitForEvent('close', { timeout: 0 });
+      return;
+    }
     for (const [recipe, type] of [['dgi-a4', 111], ['dgi-ticket-80', 101]]) {
       await page.goto('http://guide.test/templates');
       await page.getByRole('button', { name: '+ Nuevo molde', exact: true }).click();

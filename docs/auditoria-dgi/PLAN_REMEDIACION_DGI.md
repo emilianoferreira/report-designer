@@ -37,7 +37,7 @@
 
 ## Etapa 5. Demostración y cierre
 
-**Estado de R-09.** Corrida digital integral confirmada el 2 de diciembre de 2026 para e-Factura A4 y e-Ticket de 80 mm, con TLS verificado en MySQL y los PDF medidos a partir de los moldes recuperados. Las puertas de representación física y uso quedan abiertas por H-01 y R-07, respectivamente. [Informe, diagnóstico TLS y evidencias](ETAPA_5_R09.md)
+**Estado de R-09.** Cierre digital aprobado el 2 de diciembre de 2026 para e-Factura A4 y e-Ticket de 80 mm, con TLS verificado en MySQL y los PDF medidos a partir de los moldes recuperados. Las dos pruebas pendientes tienen protocolos y hojas de registro preparados. [Informe y evidencias de R-09](ETAPA_5_R09.md) · [Prueba con usuario de R-07](PRUEBA_USUARIO_R07.md) · [Ensayo físico de H-01](ENSAYO_FISICO_H01.md)
 
 **R-09 · salida operativa.** Demostrar en MySQL los dos casos guía con alta, edición, guardado, reapertura, modificación rápida, comprobación parcial del servidor, recuperación ante error y PDF. Conservar los PDF medidos, la comparación con el SHA auditado y la versión de la fuente. Dependencias: R-01 a R-05 y regresiones fiscales. Responsable funcional y revisor técnico validan alcance y limitaciones; responsable de impresión registra dispositivos, DPI y escala.
 
