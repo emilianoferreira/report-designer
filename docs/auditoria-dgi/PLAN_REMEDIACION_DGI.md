@@ -37,6 +37,8 @@
 
 ## Etapa 5. Demostración y cierre
 
+**Estado de R-09.** Demostración digital registrada para e-Factura A4 y e-Ticket de 80 mm, con los PDF medidos a partir de los moldes recuperados de MySQL. Las puertas de representación física y uso quedan abiertas por H-01 y R-07, respectivamente. [Informe, comparación y evidencias](ETAPA_5_R09.md)
+
 **R-09 · salida operativa.** Demostrar en MySQL los dos casos guía con alta, edición, guardado, reapertura, modificación rápida, comprobación parcial del servidor, recuperación ante error y PDF. Conservar los PDF medidos, la comparación con el SHA auditado y la versión de la fuente. Dependencias: R-01 a R-05 y regresiones fiscales. Responsable funcional y revisor técnico validan alcance y limitaciones; responsable de impresión registra dispositivos, DPI y escala.
 
 | Puerta | Evidencia mínima para declararla cerrada |

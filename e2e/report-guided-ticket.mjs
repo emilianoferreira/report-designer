@@ -4,6 +4,7 @@ import { expect } from '@playwright/test';
 
 export async function checkGuidedETicket80(page, origin) {
   await page.goto(origin + '/templates');
+  await expect(page.getByText('Cargando moldes…', { exact: true })).toBeHidden();
   await page.getByRole('button', { name: '+ Nuevo molde', exact: true }).click();
   const start = page.locator('#report-start');
   await start.selectOption('dgi-ticket-80');
@@ -59,4 +60,5 @@ export async function checkGuidedETicket80(page, origin) {
   await page.getByTitle('Rehacer (Ctrl+Y)', { exact: true }).click();
   await expect(correction).toHaveCount(0);
   await page.goto(origin + '/templates');
+  return mold.id;
 }

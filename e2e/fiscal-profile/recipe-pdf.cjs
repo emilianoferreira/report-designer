@@ -1,4 +1,4 @@
-// Run from the repository root: node e2e/fiscal-profile/recipe-pdf.cjs <output-directory>
+// Run from the repository root: node e2e/fiscal-profile/recipe-pdf.cjs <output-directory> [persisted-templates-directory]
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -20,8 +20,8 @@ async function main() {
       import { prepareBrowserPrint } from './utils/prepare-browser-print';
       import { decideBrowserPrint } from './utils/print-validation-policy';
 
-      window.prepare = async ({ roll, long }) => {
-        const template = createReportStartingPoint(roll ? 'dgi-ticket-80' : 'dgi-a4');
+      window.prepare = async ({ roll, long, savedTemplate }) => {
+        const template = savedTemplate ?? createReportStartingPoint(roll ? 'dgi-ticket-80' : 'dgi-a4');
         const data = (roll ? sampleETicket80 : sampleEFacturaA4)(long ? 25 : 1);
         if (long) {
           Object.assign(data.fiscal, {
@@ -84,7 +84,10 @@ async function main() {
       const name = (roll ? 'ticket-80' : 'a4') + (long ? '-largo' : '-corto');
       const page = await browser.newPage();
       await page.addScriptTag({ content: bundle.outputFiles[0].text });
-      const result = await page.evaluate(options => window.prepare(options), { roll, long });
+      const persisted = process.argv[3];
+      const savedTemplate = persisted ? JSON.parse(fs.readFileSync(
+        path.join(persisted, (roll ? 'ticket-80' : 'a4') + '.template.json'), 'utf8')) : undefined;
+      const result = await page.evaluate(options => window.prepare(options), { roll, long, savedTemplate });
       assert.deepEqual(result.failures, []);
       assert.equal(result.ready, true);
       assert.equal(result.paginationPending, undefined);

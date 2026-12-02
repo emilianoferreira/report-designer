@@ -10,6 +10,7 @@ export async function checkGuidedEFacturaA4(page, origin) {
     candidate.request().method() === method && new URL(candidate.url()).pathname.endsWith(suffix));
 
   await page.goto(origin + '/templates');
+  await expect(page.getByText('Cargando moldes…', { exact: true })).toBeHidden();
   await page.getByRole('button', { name: '+ Nuevo molde', exact: true }).click();
   const startingPoint = page.locator('#report-start');
   await expect(startingPoint).toHaveValue('dgi-a4');
@@ -138,6 +139,7 @@ export async function checkGuidedEFacturaA4(page, origin) {
   assert.equal((await pending).status(), 200);
   await checkReportSaveConflict(page, origin, guided);
   await page.goto(origin + '/templates');
+  return copy.id;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
