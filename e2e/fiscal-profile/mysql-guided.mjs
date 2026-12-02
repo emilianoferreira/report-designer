@@ -78,7 +78,7 @@ async function demonstratePersistedRecipe(page, origin, id, paper) {
 }
 
 if (output) await mkdir(output, { recursive: true });
-const report = await runMySql({ verify: async ({ urls, users, directory }) => {
+const report = await runMySql({ wslLoopback: Boolean(output), verify: async ({ urls, users, directory }) => {
   await checkFiscalServer(urls[1], users.viewer);
   await checkBrowser({ root: process.cwd(), url: urls[1], user: users.multi, company: B, directory,
     exercise: async ({ page, origin }) => {

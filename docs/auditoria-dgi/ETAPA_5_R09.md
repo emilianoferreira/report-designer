@@ -10,11 +10,19 @@ En ambos perfiles se inyectó un HTTP 503 del dictamen. La validación local sig
 
 En corridas preliminares se observaron HTTP 500 durante la autenticación de solicitudes al perder una conexión TLS con MySQL en Windows/WSL. Las trazas registraron Winsock 10053 y un fin de flujo prematuro. Probar conexiones nuevas sin pool también produjo errores de lectura, por lo que se conservó la configuración habitual. En otra corrida el alta devolvió HTTP 201 y el navegador volvió al catálogo después de iniciarla con la lista aún en carga. El runner ahora espera el fin de la carga antes de pulsar «Nuevo molde». El comportamiento de un alta durante la carga y la causa de la pérdida de la conexión quedan pendientes de investigación.
 
-La corrida que produjo los moldes de los PDF completó ambos perfiles y terminó con código distinto de cero por un HTTP 500 en el listado de moldes durante la comprobación de sesión posterior. La corrida de confirmación completó A4 y encontró el mismo error de lectura al guardar el ticket. El arnés retiró los contenedores y sus volúmenes. Estos resultados acreditan los recorridos observados y las salidas conservadas. La repetición integral sin errores de transporte queda sin confirmar.
+La corrida del 1 de diciembre que produjo los moldes de los PDF completó ambos perfiles y terminó con código distinto de cero por un HTTP 500 en el listado de moldes durante la comprobación de sesión posterior. La siguiente completó A4 y encontró el mismo error de lectura al guardar el ticket. El arnés retiró los contenedores y sus volúmenes. [Registro inicial](evidencia/etapa-5/ejecucion.txt)
+
+## Diagnóstico y confirmación del 2 de diciembre
+
+Los errores aparecieron en endpoints distintos y las trazas los localizaron al leer la conexión MySQL, incluida la selección de la base al abrirla. La prueba con el pool desactivado también falló. El entorno Windows usaba la publicación automática del puerto de Docker por WSL2 en modo NAT.
+
+En la demostración sobre Windows, el arnés abre ahora un puerto efímero en `127.0.0.1` y transporta los bytes por la entrada y salida de un proceso WSL hasta el puerto MySQL, también publicado sólo en loopback. `MySql.Data` sigue negociando TLS con MySQL, con `SslMode=VerifyCA`, la CA del contenedor y transporte seguro obligatorio en el servidor. Se mantuvieron la imagen MySQL 8.4.13 fijada por digest y la configuración habitual del pool. La aplicación y su configuración de despliegue quedan fuera del cambio. El resultado aísla la diferencia al camino de transporte ensayado. La causa interna de los cortes en el reenvío original queda sin determinar.
+
+Dos ejecuciones del arnés MySQL con bases nuevas completaron los recorridos de ambos perfiles, los controles posteriores de sesión, la restauración del respaldo aislado y la limpieza de sus contenedores. Ambas verificaron que una CA incorrecta hiciera fallar el chequeo de disponibilidad. La segunda empezó con una compilación de Angular, la API y el provisionador, y también pasó la exportación y medición de PDF, T-API/T-VIG, las 32 mutaciones y T-DOC/T-MULTI. Todos los comandos de esa corrida terminaron con código 0. [Confirmación integral](evidencia/etapa-5/confirmacion-2026-12-02.txt)
 
 ## Reproducción
 
-Requisitos y compilación inicial según [la suite integrada de R-08](ETAPA_4_R08.md). Ejecutar desde la raíz con Chrome y las bibliotecas Python indicadas allí.
+Requisitos y compilación inicial según [la suite integrada de R-08](ETAPA_4_R08.md). Ejecutar desde la raíz con Chrome y las bibliotecas Python indicadas allí. En Windows, el modo de demostración requiere también `python3` en la misma distribución WSL que ejecuta Docker.
 
 ```sh
 node e2e/fiscal-profile/mysql-guided.mjs tmp/dgi-r09
@@ -28,6 +36,8 @@ python e2e/fiscal-profile/check-seal-pdf.py tmp/dgi-r09
 ## Comparación con la auditoría
 
 Chrome 158.0.8127.37 exportó con el tamaño CSS del papel a escala 1. Se inspeccionaron las cinco páginas rasterizadas y se registraron 192 mediciones de campo a 576 DPI en total, incluidas las repeticiones en distintas hojas. Hubo un QR por página, se conservaron los 25 artículos de cada caso largo y el vencimiento quedó en la última hoja. Las medidas coinciden con la Etapa 4. El mínimo individual fue **3,087 mm** en el grupo de 3 mm y **2,073 mm** en el de 2 mm. [Mediciones](evidencia/etapa-5/tinta.tsv)
+
+Los cuatro PDF generados el 2 de diciembre coinciden con los archivados en todas las páginas rasterizadas a 144 DPI. Las 192 mediciones coinciden byte a byte con la tabla archivada. [Comparación de confirmación](evidencia/etapa-5/confirmacion-2026-12-02.txt)
 
 | Rótulo completo | Auditoría, mm | Demostración, mm |
 |---|---:|---:|
@@ -46,7 +56,7 @@ Chrome 158.0.8127.37 exportó con el tamaño CSS del papel a escala 1. Se inspec
 | Contrato y vigencia | T-API y T-VIG pasaron. Cinco informes válidos, 22 incompatibles rechazados, cero filas favorables de esos informes, validación local ante fallo y respuesta A descartada después de B. |
 | Representación inicial | Verificación digital aprobada para las muestras conservadas. H-01 físico pendiente para los dos soportes. |
 | Omisiones | Pasaron las 32 mutaciones. Quitar sólo la leyenda o sólo la razón social en papel en blanco bloquea con QR-04 o ID-01, respectivamente. Los controles de abreviatura, equivalencia y preimpreso conservan sus estados esperados. En el A4 de 25 artículos se imprime la leyenda en ambas hojas. |
-| Operación e integridad | R-08 aprobó T-MY, T-HIST, T-PAR, T-PRINT y T-FIX. R-09 demostró edición rápida, persistencia y recuperación en ambos perfiles. La repetición integral de R-09 queda sin confirmar por los HTTP 500 descritos arriba. |
+| Operación e integridad | R-08 aprobó T-MY, T-HIST, T-PAR, T-PRINT y T-FIX. La repetición integral de R-09 del 2 de diciembre confirmó edición rápida, persistencia, recuperación y sesión en ambos perfiles. |
 | Uso y trazabilidad | R-06 aprobado. T-DOC verificó los localizadores del Formato 25.2. La prueba de R-07 con una persona ajena a DGI sigue pendiente. |
 
 [Resultados de la demostración](evidencia/etapa-5/ejecucion.txt) · [Regresión integrada de R-08](ETAPA_4_R08.md) · [Resultados de R-06](ETAPA_4_R06.md)
