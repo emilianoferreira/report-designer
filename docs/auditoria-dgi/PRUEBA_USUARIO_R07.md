@@ -1,6 +1,6 @@
 # Prueba con usuario · R-07
 
-**Estado.** Preparada el 2 de diciembre de 2026. Pendiente de ejecución con una persona ajena a DGI.
+**Estado.** Preparada el 2 de diciembre de 2026. Se informó que la sesión se realizó. El registro de los resultados y de la ayuda por tarea sigue pendiente.
 
 ## Preparación para quien modera
 

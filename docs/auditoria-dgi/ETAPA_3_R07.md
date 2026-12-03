@@ -21,12 +21,14 @@ Se compiló con `npm.cmd run build` y se ejercitó la aplicación compilada con 
 
 ## Aceptación con usuario
 
+Se informó que la sesión se realizó. Quedan pendientes los resultados y la ayuda recibida por tarea. La aceptación con usuario sigue abierta hasta contar con ese registro.
+
 Entregar la guía existente y un entorno de prueba con el servidor de dictámenes temporalmente indisponible. Pedir las siguientes tareas sin indicar qué controles usar. En cada fila registrar si la persona completó la tarea y qué ayuda recibió, incluida la ausencia de ayuda si la completó sola.
 
 | Tarea | Resultado de la persona | Ayuda recibida |
 |---|---|---|
-| Crear una e-Factura A4 desde la guía | Pendiente | Sin observar |
-| Crear un e-Ticket de 80 mm desde la guía | Pendiente | Sin observar |
-| Quitar el QR, explicar el bloqueo y recuperar el sello | Pendiente | Sin observar |
-| Consultar el servidor y explicar qué evaluación sigue disponible | Pendiente | Sin observar |
-| Señalar una condición pendiente de verificar en papel antes de imprimir | Pendiente | Sin observar |
+| Crear una e-Factura A4 desde la guía | Pendiente de registrar | Sin registrar |
+| Crear un e-Ticket de 80 mm desde la guía | Pendiente de registrar | Sin registrar |
+| Quitar el QR, explicar el bloqueo y recuperar el sello | Pendiente de registrar | Sin registrar |
+| Consultar el servidor y explicar qué evaluación sigue disponible | Pendiente de registrar | Sin registrar |
+| Señalar una condición pendiente de verificar en papel antes de imprimir | Pendiente de registrar | Sin registrar |

@@ -57,7 +57,7 @@ Los cuatro PDF generados el 2 de diciembre coinciden con los archivados en todas
 | Representación inicial | Verificación digital aprobada para las muestras conservadas. H-01 físico pendiente para los dos soportes. |
 | Omisiones | Pasaron las 32 mutaciones. Quitar sólo la leyenda o sólo la razón social en papel en blanco bloquea con QR-04 o ID-01, respectivamente. Los controles de abreviatura, equivalencia y preimpreso conservan sus estados esperados. En el A4 de 25 artículos se imprime la leyenda en ambas hojas. |
 | Operación e integridad | R-08 aprobó T-MY, T-HIST, T-PAR, T-PRINT y T-FIX. La repetición integral de R-09 del 2 de diciembre confirmó edición rápida, persistencia, recuperación y sesión en ambos perfiles. |
-| Uso y trazabilidad | R-06 aprobado. T-DOC verificó los localizadores del Formato 25.2. La prueba de R-07 con una persona ajena a DGI sigue pendiente. |
+| Uso y trazabilidad | R-06 aprobado. T-DOC verificó los localizadores del Formato 25.2. Se informó que la sesión de R-07 se realizó. El registro de resultados y la aceptación siguen pendientes. |
 
 [Resultados de la demostración](evidencia/etapa-5/ejecucion.txt) · [Regresión integrada de R-08](ETAPA_4_R08.md) · [Resultados de R-06](ETAPA_4_R06.md)
 
