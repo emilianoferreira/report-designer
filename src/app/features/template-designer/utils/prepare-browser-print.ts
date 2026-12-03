@@ -5,16 +5,19 @@ import { paginateFiscalPrint } from './paginate-fiscal-print';
 import { inspectFiscalPrint, RenderedFiscalReport } from './rendered-fiscal-rules';
 import { pxToMm } from './coordinate-utils';
 
-export interface PreparedBrowserPrint {
+interface PreparedPrintLayout {
   resourcesReady: boolean;
   pages: number;
   paginationPending?: string;
+}
+
+export interface PreparedBrowserPrint extends PreparedPrintLayout {
   report: RenderedFiscalReport;
 }
 
-/** Common preparation for the designer and the actual print iframe. No cross-document result reuse. */
-export async function prepareBrowserPrint(doc: Document, template: ReportTemplate, context: ValidationContext,
-  evidence: RenderEvidence, isCurrent: () => boolean, timeoutMs = 5000): Promise<PreparedBrowserPrint | undefined> {
+/** Resource and page preparation shared with the transient canvas during gestures. */
+export async function preparePrintLayout(doc: Document, template: ReportTemplate, evidence: RenderEvidence,
+  isCurrent: () => boolean, timeoutMs = 5000): Promise<PreparedPrintLayout | undefined> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const resources = Promise.all([doc.fonts.ready, ...Array.from(doc.images).map(async image => {
@@ -46,7 +49,15 @@ export async function prepareBrowserPrint(doc: Document, template: ReportTemplat
       }
     }
     if (!isCurrent()) return undefined;
-    return { resourcesReady: ready, pages: pagination.pages, paginationPending: pagination.pending,
-      report: inspectFiscalPrint(template, context, doc, evidence, ready, pagination.pending) };
+    return { resourcesReady: ready, pages: pagination.pages, paginationPending: pagination.pending };
   } finally { if (timer) clearTimeout(timer); }
+}
+
+/** Measure the current prepared document for the normative panel or printing. */
+export async function prepareBrowserPrint(doc: Document, template: ReportTemplate, context: ValidationContext,
+  evidence: RenderEvidence, isCurrent: () => boolean, timeoutMs = 5000): Promise<PreparedBrowserPrint | undefined> {
+  const layout = await preparePrintLayout(doc, template, evidence, isCurrent, timeoutMs);
+  if (!layout || !isCurrent()) return undefined;
+  return { ...layout,
+    report: inspectFiscalPrint(template, context, doc, evidence, layout.resourcesReady, layout.paginationPending) };
 }

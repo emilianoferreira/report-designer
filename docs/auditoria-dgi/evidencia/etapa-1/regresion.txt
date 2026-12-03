@@ -1,0 +1,94 @@
+[angular-base]
+Chrome Headless 158.0.0.0 (Windows 10) Rendered layout and painted content detects overlap when the same opaque border box is fully visible FAILED
+	Expected false to be true.
+	    at UserContext.apply (src/app/features/template-designer/utils/rendered-layout-inspector.spec.ts:58:99)
+TOTAL: 1 FAILED, 627 SUCCESS
+
+[angular-final]
+Chrome Headless 158.0.0.0 (Windows 10) Rendered layout and painted content detects overlap when the same opaque border box is fully visible FAILED
+	Expected false to be true.
+	    at UserContext.apply (src/app/features/template-designer/utils/rendered-layout-inspector.spec.ts:58:99)
+TOTAL: 1 FAILED, 627 SUCCESS
+
+[build-final]
+Application bundle generation complete. [15.382 seconds]
+▲ [WARNING] Module 'jsbarcode' used by 'src/app/features/price-label-designer/data/label-calibration.ts' is not ESM
+▲ [WARNING] Module 'qrcode' used by 'src/app/features/template-designer/services/html-renderer.service.ts' is not ESM
+
+[fiscal-final]
+Fiscal browser regression passed: round trip, scoped print gate, overlap/clip, JSON, Zureo export and multipage PDF.
+
+[feedback-final]
+Content feedback regression passed: receiver/amount/reference gate, pending allowance, selection, fresh DOM inspection and independent Zureo export.
+
+[geometry-final]
+PASS: canvas/preview DOM geometry, known coordinates, margins, zoom and read-only opening. [
+  {
+    paper: 'a4',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'a5',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'ticket-58',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 17,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'ticket-80',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 17,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'custom',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'historical-a4',
+    anchor: [ 42.5, 48.171875, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'historical-ticket-80',
+    anchor: [ 16.046875, 21.71875, 264.5625, 37.78125 ],
+    pages: 1,
+    measuredNodes: 12,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'fiscal-pages',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 3,
+    measuredNodes: 42,
+    tolerancePx: 0.25
+  }
+]
+
+[prepared-final]
+PASS: print, download and clipboard HTML match; PDF verified for 210 mm.
+PASS: short, long and unbroken descriptions fit 58 mm tickets.
+PASS: print, download and clipboard HTML match; PDF verified for 58 mm.
+PASS: short, long and unbroken descriptions fit 80 mm tickets.
+PASS: print, download and clipboard HTML match; PDF verified for 80 mm.
+PASS: grouped A4 blocks print, download and copy while pagination is pending.
+PASS: slow and failed image blocks stale HTML; retry uses the latest scenario.
+
+[blocks-final]
+PASS generated content, clipping, printable bounds, zero/one/five articles, pagination and PDF.

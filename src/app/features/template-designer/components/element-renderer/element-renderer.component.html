@@ -6,11 +6,17 @@
   [class.selected]="selected"
   [class.overlay-only]="overlayOnly"
   [attr.data-validation]="(validation?.report$ | async) ? validation?.affected(element.id) : null"
-  [style.outline]="(validation?.report$ | async) && validation?.affected(element.id) ? (validation?.affected(element.id) === 'error' ? '2px solid #b52e36' : '2px dashed #bb8700') : null"
+  [style.outline]="showFinding && (validation?.report$ | async) && validation?.affected(element.id) ? (validation?.affected(element.id) === 'error' ? '2px solid #b52e36' : '2px dashed #bb8700') : null"
   [class.locked]="element.locked"
   [class.dragging]="isDragging"
   (mousedown)="onMouseDown($event)"
 >
+  @if (hasRequiredRole || showOverlap) {
+    <span class="dgi-element-guide" aria-hidden="true">
+      @if (hasRequiredRole) { Obligatorio }
+      @if (showOverlap) { Superposición }
+    </span>
+  }
   <!-- Selection handles (resize) -->
   @if (selected && !element.locked) {
     <div class="resize-handle nw" (mousedown)="onHandleMouseDown($event, 'nw')"></div>

@@ -1,0 +1,6 @@
+a4-sin-emisor.pdf leyenda= True emisor= ['Artículo de ejemplo 1', 'Comercial Ejemplo', 'Empresa receptora de ejemplo S.A.', 'Fecha emisor']
+a4-sin-leyenda.pdf leyenda= False emisor= ['Artículo de ejemplo 1', 'Empresa emisora de ejemplo S.A.', 'Comercial Ejemplo', 'Empresa receptora de ejemplo S.A.', 'Fecha emisor']
+a4.pdf leyenda= True emisor= ['Artículo de ejemplo 1', 'Empresa emisora de ejemplo S.A.', 'Comercial Ejemplo', 'Empresa receptora de ejemplo S.A.', 'Fecha emisor']
+ticket-80-sin-emisor.pdf leyenda= True emisor= ['(ART-1) Artículo de ejemplo 1', 'Comercial Ejemplo', 'Fecha emisor', 'https://ejemplo.invalid']
+ticket-80-sin-leyenda.pdf leyenda= False emisor= ['(ART-1) Artículo de ejemplo 1', 'Empresa emisora de ejemplo S.A.', 'Comercial Ejemplo', 'Fecha emisor', 'https://ejemplo.invalid']
+ticket-80.pdf leyenda= True emisor= ['(ART-1) Artículo de ejemplo 1', 'Empresa emisora de ejemplo S.A.', 'Comercial Ejemplo', 'Fecha emisor', 'https://ejemplo.invalid']

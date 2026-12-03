@@ -1,0 +1,709 @@
+[
+  {
+    "page": 0,
+    "name": "Razón social del emisor",
+    "role": "issuer.name",
+    "value": "Distribuidora de materiales y suministros del Uruguay S.A.",
+    "rect": [
+      14.16796875,
+      14.16796875,
+      212.58984375,
+      59.51953125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Nombre comercial",
+    "role": "issuer.trade-name",
+    "value": "Comercial Ejemplo",
+    "rect": [
+      14.16796875,
+      62.35546875,
+      212.58984375,
+      93.52734375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Domicilio fiscal",
+    "role": "issuer.address",
+    "value": "Avenida de los Eucaliptos 1234, local de expedición, Montevideo",
+    "rect": [
+      14.16796875,
+      96.36328125,
+      212.58984375,
+      141.71484375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "RUT del emisor",
+    "role": "issuer.rut",
+    "value": "211234560012",
+    "rect": [
+      14.16796875,
+      144.55078125,
+      212.58984375,
+      167.2265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "e-Ticket",
+    "role": "document.type",
+    "value": "e-Ticket",
+    "rect": [
+      14.16796875,
+      167.23828125,
+      212.58984375,
+      189.9140625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Serie",
+    "value": "Serie",
+    "rect": [
+      14.16796875,
+      189.9140625,
+      82.1953125,
+      212.58984375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Serie",
+    "role": "document.series",
+    "value": "ABC",
+    "rect": [
+      85.03125,
+      189.9140625,
+      212.58984375,
+      212.58984375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Número",
+    "value": "Número",
+    "rect": [
+      14.16796875,
+      212.58984375,
+      82.1953125,
+      235.265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Número",
+    "role": "document.number",
+    "value": "9876543",
+    "rect": [
+      85.03125,
+      212.58984375,
+      212.58984375,
+      235.265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Pago",
+    "value": "Pago",
+    "rect": [
+      14.16796875,
+      235.265625,
+      82.1953125,
+      257.94140625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Forma de pago",
+    "role": "document.payment",
+    "value": "Crédito",
+    "rect": [
+      85.03125,
+      235.265625,
+      212.58984375,
+      257.94140625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "CONSUMO FINAL",
+    "role": "recipient.label",
+    "value": "CONSUMO FINAL",
+    "rect": [
+      22.6640625,
+      266.44921875,
+      192.73828125,
+      289.125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Documento del receptor",
+    "role": "recipient.document",
+    "value": "12345678",
+    "rect": [
+      14.16796875,
+      300.45703125,
+      136.0546875,
+      317.4609375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "País del documento",
+    "role": "recipient.country",
+    "value": "UY",
+    "rect": [
+      138.890625,
+      300.45703125,
+      212.58984375,
+      317.4609375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha de emisión",
+    "value": "Fecha de emisión",
+    "rect": [
+      14.16796875,
+      325.96875,
+      110.54296875,
+      342.97265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha de emisión",
+    "role": "document.date",
+    "value": "2026-11-20",
+    "rect": [
+      113.37890625,
+      325.96875,
+      212.58984375,
+      342.97265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-1) Artículo de ejemplo 1",
+    "rect": [
+      14.16796875,
+      373.39453125,
+      212.6015625,
+      388.3359375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-2) Artículo de ejemplo 2",
+    "rect": [
+      14.16796875,
+      410.02734375,
+      212.6015625,
+      424.96875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-3) Artículo de ejemplo 3",
+    "rect": [
+      14.16796875,
+      446.66015625,
+      212.6015625,
+      461.6015625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-4) Artículo de ejemplo 4",
+    "rect": [
+      14.16796875,
+      483.29296875,
+      212.6015625,
+      498.234375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-5) Artículo de ejemplo 5",
+    "rect": [
+      14.16796875,
+      519.92578125,
+      212.6015625,
+      534.8671875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-6) Artículo de ejemplo 6",
+    "rect": [
+      14.16796875,
+      556.55859375,
+      212.6015625,
+      571.5
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-7) Artículo de ejemplo 7",
+    "rect": [
+      14.16796875,
+      593.19140625,
+      212.6015625,
+      608.1328125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-8) Artículo de ejemplo 8",
+    "rect": [
+      14.16796875,
+      629.82421875,
+      212.6015625,
+      644.765625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-9) Artículo de ejemplo 9",
+    "rect": [
+      14.16796875,
+      666.45703125,
+      212.6015625,
+      681.3984375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-10) Artículo de ejemplo 10",
+    "rect": [
+      14.16796875,
+      703.08984375,
+      212.6015625,
+      718.03125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-11) Artículo de ejemplo 11",
+    "rect": [
+      14.16796875,
+      739.72265625,
+      212.6015625,
+      754.6640625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-12) Artículo de ejemplo 12",
+    "rect": [
+      14.16796875,
+      776.35546875,
+      212.6015625,
+      791.296875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-13) Material de uso industrial con especificación de modelo y presentación extendida",
+    "rect": [
+      14.16796875,
+      812.98828125,
+      212.6015625,
+      857.8125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-14) Artículo de ejemplo 14",
+    "rect": [
+      14.16796875,
+      879.50390625,
+      212.6015625,
+      894.4453125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-15) Artículo de ejemplo 15",
+    "rect": [
+      14.16796875,
+      916.13671875,
+      212.6015625,
+      931.078125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-16) Artículo de ejemplo 16",
+    "rect": [
+      14.16796875,
+      952.76953125,
+      212.6015625,
+      967.7109375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-17) Artículo de ejemplo 17",
+    "rect": [
+      14.16796875,
+      989.40234375,
+      212.6015625,
+      1004.34375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-18) Artículo de ejemplo 18",
+    "rect": [
+      14.16796875,
+      1026.03515625,
+      212.6015625,
+      1040.9765625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-19) Artículo de ejemplo 19",
+    "rect": [
+      14.16796875,
+      1062.66796875,
+      212.6015625,
+      1077.609375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-20) Artículo de ejemplo 20",
+    "rect": [
+      14.16796875,
+      1099.30078125,
+      212.6015625,
+      1114.2421875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-21) Artículo de ejemplo 21",
+    "rect": [
+      14.16796875,
+      1135.93359375,
+      212.6015625,
+      1150.875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-22) Artículo de ejemplo 22",
+    "rect": [
+      14.16796875,
+      1172.56640625,
+      212.6015625,
+      1187.5078125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-23) Artículo de ejemplo 23",
+    "rect": [
+      14.16796875,
+      1209.19921875,
+      212.6015625,
+      1224.140625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-24) Artículo de ejemplo 24",
+    "rect": [
+      14.16796875,
+      1245.83203125,
+      212.6015625,
+      1260.7734375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-25) Artículo de ejemplo 25",
+    "rect": [
+      14.16796875,
+      1282.46484375,
+      212.6015625,
+      1297.40625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Moneda",
+    "value": "Moneda",
+    "rect": [
+      14.16796875,
+      1316.09765625,
+      113.37890625,
+      1333.1015625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Moneda",
+    "role": "totals.currency",
+    "value": "UYU",
+    "rect": [
+      116.21484375,
+      1316.09765625,
+      212.58984375,
+      1333.1015625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Total",
+    "value": "Total",
+    "rect": [
+      14.16796875,
+      1335.9375,
+      113.37890625,
+      1352.94140625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Total",
+    "role": "totals.amount",
+    "value": "3050.00",
+    "rect": [
+      116.21484375,
+      1335.9375,
+      212.58984375,
+      1352.94140625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Total a pagar",
+    "value": "Total a pagar",
+    "rect": [
+      14.16796875,
+      1355.77734375,
+      113.37890625,
+      1372.78125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Total a pagar",
+    "role": "totals.payable",
+    "value": "3050.00",
+    "rect": [
+      116.21484375,
+      1355.77734375,
+      212.58984375,
+      1372.78125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Código de seguridad",
+    "value": "Código de seguridad",
+    "rect": [
+      14.16796875,
+      1497.50390625,
+      133.21875,
+      1514.5078125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Código de seguridad",
+    "role": "security.code",
+    "value": "AAAAAA",
+    "rect": [
+      136.0546875,
+      1497.50390625,
+      212.58984375,
+      1514.5078125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha emisor",
+    "value": "Fecha emisor",
+    "rect": [
+      14.16796875,
+      1517.35546875,
+      113.37890625,
+      1534.359375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha emisor",
+    "role": "footer.issuer-start",
+    "value": "2020-01-01",
+    "rect": [
+      116.21484375,
+      1517.35546875,
+      212.58984375,
+      1534.359375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Puede verificar comprobante en",
+    "value": "Puede verificar comprobante en",
+    "rect": [
+      14.16796875,
+      1537.1953125,
+      212.58984375,
+      1554.19921875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Sitio de verificación",
+    "role": "footer.verification",
+    "value": "https://ejemplo.invalid",
+    "rect": [
+      14.16796875,
+      1557.03515625,
+      212.58984375,
+      1574.0390625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "CAE",
+    "value": "CAE",
+    "rect": [
+      14.16796875,
+      1576.875,
+      82.1953125,
+      1593.87890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Número de CAE",
+    "role": "footer.cae",
+    "value": "90000000001",
+    "rect": [
+      85.03125,
+      1576.875,
+      212.58984375,
+      1593.87890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Rango",
+    "value": "Rango",
+    "rect": [
+      14.16796875,
+      1596.7265625,
+      82.1953125,
+      1613.73046875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Inicio del CAE",
+    "role": "footer.cae-range",
+    "value": "1",
+    "rect": [
+      85.03125,
+      1596.7265625,
+      141.71484375,
+      1613.73046875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fin del CAE",
+    "role": "footer.cae-range",
+    "value": "1000",
+    "rect": [
+      144.55078125,
+      1596.7265625,
+      212.578125,
+      1613.73046875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha de vencimiento",
+    "value": "Fecha de vencimiento",
+    "rect": [
+      22.6640625,
+      1625.0625,
+      204.0703125,
+      1647.73828125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Vencimiento del CAE",
+    "role": "footer.cae-expiry",
+    "value": "2027-11-20",
+    "rect": [
+      22.6640625,
+      1650.57421875,
+      204.0703125,
+      1673.25
+    ]
+  }
+]

@@ -32,14 +32,30 @@ describe('Rendered layout and painted content', () => {
     page.append(cover);
   }
   afterEach(() => frame?.remove());
-  it('does not count background and borders twice for a subthreshold ink intersection', () => {
+  function borderedCover(clipped: boolean) {
     const doc = documentFor(`<div class="page">${text('a')}</div>`);
-    const initial = inspectRenderedLayout(doc, evidence, { resourcesReady: true });
-    const ink = initial.content.find(c => c.kind === 'text')!.ink[0];
-    const cover = doc.createElement('div'); cover.dataset['renderElement'] = 'cover';
-    cover.style.cssText = `position:absolute;left:${ink.x}px;top:${ink.y}px;width:1px;height:1px;background:white;border:.5px solid white;z-index:3`;
-    doc.querySelector('.page')!.append(cover);
-    expect(detectContentConflicts(inspectRenderedLayout(doc, evidence, { resourcesReady: true })).filter(c => c.status === 'fail')).toEqual([]);
+    const ink = inspectRenderedLayout(doc, evidence, { resourcesReady: true }).content.find(c => c.kind === 'text')!.ink[0];
+    const holder = doc.createElement('div');
+    holder.style.cssText = `position:absolute;left:${ink.x}px;top:${ink.y}px;width:1px;height:1px;overflow:${clipped ? 'hidden' : 'visible'}`;
+    const cover = doc.createElement('div');
+    cover.dataset['renderElement'] = 'cover';
+    cover.style.cssText = 'position:absolute;left:0;top:0;width:2px;height:2px;background:white;border:1px solid white;z-index:3';
+    holder.append(cover);
+    doc.querySelector('.page')!.append(holder);
+    return { ink, layout: inspectRenderedLayout(doc, evidence, { resourcesReady: true }) };
+  }
+  it('counts the visible background and border as one primitive below the overlap threshold', () => {
+    const { ink, layout } = borderedCover(true);
+    const cover = layout.content.find(item => item.elementId === 'cover')!;
+    expect(cover.certainty).toBe('measured');
+    expect(cover.ink).toEqual([{ x: ink.x, y: ink.y, width: 1, height: 1 }]);
+    expect(detectContentConflicts(layout).filter(c => c.kind === 'overlap')).toEqual([]);
+  });
+  it('detects overlap when the same opaque border box is fully visible', () => {
+    const { ink, layout } = borderedCover(false);
+    const cover = layout.content.find(item => item.elementId === 'cover')!;
+    expect(cover.ink).toEqual([{ x: ink.x, y: ink.y, width: 2, height: 2 }]);
+    expect(detectContentConflicts(layout).some(c => c.kind === 'overlap' && c.status === 'fail')).toBeTrue();
   });
   it('finds ink clipped by a zero-height element', () => {
     const layout = inspect(`<div class="page">${text('a', 'MMMM', 'height:0;overflow:hidden;')}</div>`);

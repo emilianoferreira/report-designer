@@ -1,4 +1,4 @@
-import { ChangeDetectorRef } from '@angular/core';
+import { ChangeDetectorRef, ElementRef } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -6,6 +6,7 @@ import { ActivatedRoute, ActivatedRouteSnapshot, CanActivateFn, Router, RouterSt
 import { routes } from '../../../../app.routes';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { createDefaultTemplate } from '../../data/default-template';
+import { ValidationSessionService } from '../../services/validation-session.service';
 import { SelectionService } from '../../services/selection.service';
 import { TemplateStateService } from '../../services/template-state.service';
 import { TemplateStorageService } from '../../services/template-storage.service';
@@ -22,10 +23,10 @@ describe('DesignerPageComponent report saves', () => {
   let page: DesignerPageComponent;
 
   function openPage() {
-    const component = new DesignerPageComponent(TestBed.inject(AuthService), state,
+    const component = TestBed.runInInjectionContext(() => new DesignerPageComponent(TestBed.inject(AuthService), state,
       TestBed.inject(SelectionService), storage,
       { snapshot: { paramMap: convertToParamMap({ id: row.id }) } } as ActivatedRoute,
-      TestBed.inject(Router), jasmine.createSpyObj<ChangeDetectorRef>('cdr', ['markForCheck']));
+      TestBed.inject(Router), jasmine.createSpyObj<ChangeDetectorRef>('cdr', ['markForCheck'])));
     component.ngOnInit();
     return component;
   }
@@ -36,6 +37,8 @@ describe('DesignerPageComponent report saves', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(),
+      { provide: ValidationSessionService, useValue: jasmine.createSpyObj('validationSession', ['select']) },
+      { provide: ElementRef, useValue: new ElementRef(document.createElement('div')) },
       { provide: AuthService, useValue: { leavingSession: false, session: { role: 'editor' } } }] });
     http = TestBed.inject(HttpTestingController);
     storage = TestBed.inject(TemplateStorageService);

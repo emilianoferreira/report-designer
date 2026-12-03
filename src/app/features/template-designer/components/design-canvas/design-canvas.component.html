@@ -104,6 +104,17 @@
     </div>
   </div>
 
+  <details class="dgi-guide-controls">
+    <summary>Guías del lienzo</summary>
+    <label><input type="checkbox" [(ngModel)]="showZones" /> Zonas de composición</label>
+    <label><input type="checkbox" [(ngModel)]="showPrintBounds" /> Límites y márgenes del molde</label>
+    <label><input type="checkbox" [(ngModel)]="showRequiredRoles" /> Roles obligatorios</label>
+    <label><input type="checkbox" [(ngModel)]="showFindings" /> Hallazgos</label>
+    <label><input type="checkbox" [(ngModel)]="showOverlaps" /> Superposiciones</label>
+    <label><input type="checkbox" [(ngModel)]="showAlignmentGuides" /> Guías de alineación</label>
+    @if (showZones) { <p>Las zonas muestran la composición del molde. Sus bordes son guías de edición.</p> }
+  </details>
+
   @if (surfaceReady && !dragState && !(validation?.pending$ | async)) {
     <div class="surface-inspection" data-surface-inspection>
       @if (validation?.pagination$ | async; as pagination) {
@@ -124,20 +135,22 @@
           }
         </div>
       </details>
-      <details [open]="observations.warnings.length > 0">
-        <summary>Recortes y límites imprimibles ({{ observations.warnings.length }})</summary>
-        <div class="observation-list">
-          @for (warning of observations.warnings; track warning.key) {
-            <button type="button" data-warning-inspect [attr.data-warning-element]="warning.elementId"
-              (click)="inspectObservation(warning)">
-              {{ warning.label }} · Hoja {{ warning.page }}
-              @if (warning.outside) { · Fuera del área imprimible }
-              @if (warning.clipped) { · Contenido recortado }
-              @if (warning.uncertainClip) { · Revisar posible recorte }
-            </button>
-          }
-        </div>
-      </details>
+      @if (showFindings) {
+        <details [open]="observations.warnings.length > 0">
+          <summary>Recortes y límites imprimibles ({{ observations.warnings.length }})</summary>
+          <div class="observation-list">
+            @for (warning of observations.warnings; track warning.key) {
+              <button type="button" data-warning-inspect [attr.data-warning-element]="warning.elementId"
+                (click)="inspectObservation(warning)">
+                {{ warning.label }} · Hoja {{ warning.page }}
+                @if (warning.outside) { · Fuera del área imprimible }
+                @if (warning.clipped) { · Contenido recortado }
+                @if (warning.uncertainClip) { · Revisar posible recorte }
+              </button>
+            }
+          </div>
+        </details>
+      }
       @if (inspected; as item) {
         <p data-inspected-content>{{ item.label }} · Hoja {{ item.page }}
           @if (item.generated) { · Generado automáticamente }
@@ -210,16 +223,18 @@
         }
 
         @if (surfaceReady && !dragState && !(validation?.pending$ | async)) {
-          @for (page of observations.pages; track page.page) {
-            <div class="sheet-boundary" [attr.data-sheet-boundary]="page.page"
-              [style.left.px]="page.x" [style.top.px]="page.y"
-              [style.width.px]="page.width" [style.height.px]="page.height"></div>
-            <div class="margin-indicator"
-              [attr.data-printable-page]="page.page"
-              [style.left.px]="page.x + mmToPx(template.page.margins.left)"
-              [style.top.px]="page.y + mmToPx(template.page.margins.top)"
-              [style.width.px]="page.width - mmToPx(template.page.margins.left + template.page.margins.right)"
-              [style.height.px]="page.height - mmToPx(template.page.margins.top + template.page.margins.bottom)"></div>
+          @if (showPrintBounds) {
+            @for (page of observations.pages; track page.page) {
+              <div class="sheet-boundary" [attr.data-sheet-boundary]="page.page"
+                [style.left.px]="page.x" [style.top.px]="page.y"
+                [style.width.px]="page.width" [style.height.px]="page.height"></div>
+              <div class="margin-indicator"
+                [attr.data-printable-page]="page.page"
+                [style.left.px]="page.x + mmToPx(template.page.margins.left)"
+                [style.top.px]="page.y + mmToPx(template.page.margins.top)"
+                [style.width.px]="page.width - mmToPx(template.page.margins.left + template.page.margins.right)"
+                [style.height.px]="page.height - mmToPx(template.page.margins.top + template.page.margins.bottom)"></div>
+            }
           }
           @if (showGenerated) {
             @for (block of visibleBlocks; track block.key) {
@@ -230,23 +245,27 @@
               </div>
             }
           }
-          @for (warning of observations.warnings; track warning.key) {
-            <div class="warning-outline" [attr.data-warning-outline]="warning.key"
-              [attr.data-warning-element]="warning.elementId"
-              [style.left.px]="warning.x" [style.top.px]="warning.y"
-              [style.width.px]="warning.width" [style.height.px]="warning.height"></div>
+          @if (showFindings) {
+            @for (warning of observations.warnings; track warning.key) {
+              <div class="warning-outline" [attr.data-warning-outline]="warning.key"
+                [attr.data-warning-element]="warning.elementId"
+                [style.left.px]="warning.x" [style.top.px]="warning.y"
+                [style.width.px]="warning.width" [style.height.px]="warning.height"></div>
+            }
           }
         }
 
         <!-- Smart snap lines (ephemeral during element drag) -->
-        @for (line of activeSnapLines; track $index) {
-          <div
-            class="smart-guide-line"
-            [class.horizontal]="line.orientation === 'horizontal'"
-            [class.vertical]="line.orientation === 'vertical'"
-            [style.top.px]="line.orientation === 'horizontal' ? mmToPx(line.position) : 0"
-            [style.left.px]="line.orientation === 'vertical' ? mmToPx(line.position) : 0"
-          ></div>
+        @if (showAlignmentGuides) {
+          @for (line of activeSnapLines; track $index) {
+            <div
+              class="smart-guide-line"
+              [class.horizontal]="line.orientation === 'horizontal'"
+              [class.vertical]="line.orientation === 'vertical'"
+              [style.top.px]="line.orientation === 'horizontal' ? mmToPx(line.position) : 0"
+              [style.left.px]="line.orientation === 'vertical' ? mmToPx(line.position) : 0"
+            ></div>
+          }
         }
 
         <!-- ─── Sections ─── -->
@@ -262,6 +281,9 @@
             (dragover)="onDragOver($event)"
             (drop)="onDrop($event, $any(sectionKey))"
           >
+            @if (showZones && !comparing) {
+              <div class="dgi-zone" aria-hidden="true"></div>
+            }
             <!-- Section label -->
             <div
               class="section-label"
@@ -279,6 +301,9 @@
                 <app-element-renderer
                   [element]="element"
                   [overlayOnly]="surfaceReady"
+                  [showFinding]="showFindings && !comparing"
+                  [requiredRoles]="showRequiredRoles && !comparing ? requiredRoles() : undefined"
+                  [showOverlap]="showOverlaps && !comparing && overlaps().has(sectionKey + ':' + element.id)"
                   [selected]="isElementSelected(element.id)"
                   [sectionKey]="$any(sectionKey)"
                   [dragTransform]="getElementTransform(element.id)"

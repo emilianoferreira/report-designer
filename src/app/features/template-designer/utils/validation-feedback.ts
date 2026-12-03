@@ -1,9 +1,10 @@
-import { CFE_TYPES, ValidationContext } from '../../../core/models/fiscal.model';
+import { CFE_TYPES, FiscalField, FISCAL_ROLE_LABELS, ValidationContext } from '../../../core/models/fiscal.model';
 import { RuleResult } from './static-fiscal-rules';
 import { ReceiverPageCoverage } from './fiscal-field-evidence';
 import { RECEIVER_OMISSION_RULE } from './receiver-omissions';
 import type { ReceiverRequirements } from './receiver-requirements';
-import { confirmedPrintFailures, decideBrowserPrint, isContentValidationFinding, PrintReport } from './print-validation-policy';
+import { decideBrowserPrint, isContentValidationFinding } from './print-validation-policy';
+import { FiscalProjectionReport, FiscalResultProjection, projectFiscalResults } from './fiscal-result-projection';
 
 export interface FeedbackFinding {
   finding: RuleResult;
@@ -28,7 +29,11 @@ export interface ValidationFeedback {
   typeLabel: string;
   matrixVersion?: string;
   blockingCount: number;
+  blockers: string[];
+  scenarioInputs: string[];
+  physicalReview: boolean;
   groups: FeedbackGroup[];
+  projection?: FiscalResultProjection;
   receiverCoverage?: ReceiverPageCoverage[];
   receiverMode?: string;
 }
@@ -56,7 +61,7 @@ export function printFailureLabel(finding: RuleResult): string {
 
 /** Presentation only. Each consumer supplies the freshness of its own artifact, never another iframe's report. */
 export function buildValidationFeedback(context: ValidationContext,
-  report: PrintReport & { obligationMatrix?: { version: string }; receiverCoverage?: ReceiverPageCoverage[];
+  report: FiscalProjectionReport & { receiverCoverage?: ReceiverPageCoverage[];
     receiverObligations?: ReceiverRequirements },
   artifactSnapshot: string, currentSnapshot: string): ValidationFeedback {
   const decision = decideBrowserPrint(context, report, artifactSnapshot, currentSnapshot);
@@ -67,11 +72,14 @@ export function buildValidationFeedback(context: ValidationContext,
     { key: 'amounts', title: 'Importes, moneda y signos', findings: [], confirmed: 0, pending: 0, verified: 0 },
     { key: 'references', title: 'Referencias', findings: [], confirmed: 0, pending: 0, verified: 0 }
   ];
-  if (decision.state !== 'refresh') {
-    const confirmed = new Set(confirmedPrintFailures(report)), blocking = new Set(decision.failures);
-    for (const finding of report.results.filter(finding => finding.output === 'browser' && isContentValidationFinding(finding))) {
-      const group = groups.find(group => group.key === (finding.ruleId.startsWith('REC-') ? 'receiver' : finding.ruleId.startsWith('AMT-') ? 'amounts' : 'references'))!;
-      const isConfirmed = confirmed.has(finding), isBlocking = blocking.has(finding);
+  const projection = decision.state === 'refresh' ? undefined : projectFiscalResults(report);
+  if (projection) {
+    const blocking = new Set(decision.failures);
+    for (const { finding, group: groupKey, confirmed: isConfirmed } of projection.findings) {
+      if (!isContentValidationFinding(finding)) continue;
+      const group = groups.find(group => group.key === groupKey);
+      if (!group) continue;
+      const isBlocking = blocking.has(finding);
       const confirmation = finding.ruleId === RECEIVER_OMISSION_RULE ? 'Omisión confirmada' : 'Confirmado';
       const label = isConfirmed ? `${confirmation} · ${isBlocking ? 'bloquea impresión del navegador' : 'no activa bloqueo fiscal'}` :
         finding.status === 'pass' ? finding.category === 'technical' ? 'Dato del origen verificado' : 'Verificado en este escenario' :
@@ -84,7 +92,30 @@ export function buildValidationFeedback(context: ValidationContext,
       else if (finding.status === 'pass') group.verified++;
     }
   }
-  return { state: decision.state, typeLabel, matrixVersion: report.obligationMatrix?.version,
+  const scenarioInputs = new Set<string>();
+  const addMissing = (field: FiscalField, label: string) => {
+    const fact = context.facts[field];
+    const invalid = context.diagnostics.some(item => item.field === field && item.kind === 'invalid-data');
+    if (fact.state === 'unknown' && !invalid) scenarioInputs.add(label);
+  };
+  const cfe = context.facts.isCfe;
+  const activeCfe = !!projection && cfe.state === 'known' && cfe.value;
+  if (projection) addMissing('isCfe', 'Si el comprobante es un CFE');
+  if (activeCfe) {
+    addMissing('cfeType', 'Tipo de CFE');
+    addMissing('series', 'Serie del comprobante');
+    addMissing('number', 'Número del comprobante');
+    addMissing('issueDate', 'Fecha de emisión');
+    addMissing('issuerName', 'Razón social del emisor');
+    addMissing('issuerRut', 'RUT del emisor');
+    addMissing('issuerAddress', 'Domicilio fiscal del emisor');
+    addMissing('signatureHash', 'Hash de la firma para verificar el sello');
+    for (const row of report.receiverObligations?.fields ?? []) {
+      if (row.field && row.applicability === 'required') addMissing(row.field, FISCAL_ROLE_LABELS[row.role]);
+    }
+  }
+  return { blockers: decision.failures.map(printFailureLabel), scenarioInputs: [...scenarioInputs], physicalReview: activeCfe,
+    state: decision.state, typeLabel, matrixVersion: report.obligationMatrix?.version, projection,
     receiverCoverage: decision.state === 'refresh' ? undefined : report.receiverCoverage,
     receiverMode: decision.state !== 'refresh' && report.receiverObligations ? receiverModes[report.receiverObligations.branch] : undefined,
     blockingCount: decision.failures.length, groups: decision.state === 'refresh' ? [] : groups.filter(group => group.findings.length),

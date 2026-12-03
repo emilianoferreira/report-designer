@@ -351,6 +351,10 @@ ${footerHtml}
       padding-top: 3px;
     }`;
 
+    if (opts.resolveData && template.metadata.fiscalOrigin?.recipeVersion === 1) {
+      css += '\n    .detail-table td, .element-datafield { overflow-wrap: anywhere; }';
+    }
+
     if (opts.printSurface) {
       css += `
     .page { margin: 0; min-height: 0; box-shadow: none; }

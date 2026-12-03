@@ -461,8 +461,20 @@ const fs = require('node:fs');
    await expect(priceList).toHaveValue('a');
    await tabTo(search);
    await page.keyboard.type('Articulo');
+   await expect(search).toHaveValue('Articulo');
+   await expect(page.getByRole('button', { name: 'Buscar', exact: true })).toBeEnabled();
+   const catalogResponse = page.waitForResponse(response => {
+     const url = new URL(response.url());
+     return url.pathname === '/api/label-print/articles' &&
+       url.searchParams.get('query') === 'Articulo' && url.searchParams.get('priceListId') === 'a';
+   });
    await page.keyboard.press('Enter');
+   const response = await catalogResponse;
+   assert.equal(response.status(), 200);
    const add = page.getByRole('button', { name: 'Agregar CODE1', exact: true });
+   const items = (await response.json()).items.map(item => item.article.code);
+   console.log('H-06 búsqueda', { width, query: await search.inputValue(), list: await priceList.inputValue(),
+     focus: await page.evaluate(() => document.activeElement.getAttribute('name')), items });
    await tabTo(add);
    await page.keyboard.press('Enter');
    await expect(page.getByRole('button', { name: 'Agregado CODE1', exact: true })).toBeFocused();

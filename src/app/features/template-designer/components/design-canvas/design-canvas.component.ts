@@ -1,7 +1,9 @@
+import { computed } from '@angular/core';
+import type { ValidationFeedback } from '../../utils/validation-feedback';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { DesignerObservation, DesignerSurface, inspectDesignerSurface } from '../../utils/inspect-designer-surface';
 import { HtmlRendererService } from '../../services/html-renderer.service';
-import { prepareBrowserPrint } from '../../utils/prepare-browser-print';
-import { buildValidationContext } from '../../utils/fiscal-context';
+import { preparePrintLayout } from '../../utils/prepare-browser-print';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { measureRenderSurface } from '../../utils/measure-render-surface';
 import { inject } from '@angular/core';
@@ -25,7 +27,7 @@ import {
   HostListener
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Subject, takeUntil } from 'rxjs';
+import { of, Subject, takeUntil } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 import {
   ReportTemplate,
@@ -119,6 +121,19 @@ export class DesignCanvasComponent implements OnInit, OnDestroy, AfterViewInit {
   surfaceReady = false;
   comparing = false;
   showGenerated = true;
+  showZones = false;
+  showPrintBounds = true;
+  showRequiredRoles = false;
+  showFindings = true;
+  showOverlaps = false;
+  showAlignmentGuides = true;
+  private readonly fiscalFeedback = toSignal<ValidationFeedback | undefined>(this.validation?.feedback$ ?? of(undefined));
+  readonly requiredRoles = computed(() => new Set(this.fiscalFeedback()?.projection?.obligations
+    ?.filter(cell => cell.obligation === 'required' && cell.id.startsWith('field:')).map(cell => cell.id.slice(6))));
+  readonly overlaps = computed(() => new Set(this.fiscalFeedback()?.projection?.findings
+    .filter(row => row.finding.ruleId === 'TEC-OVERLAP')
+    .flatMap(row => row.finding.elements.map(element => element.section + ':' + element.id))));
+
   observations: DesignerSurface = { pages: [], blocks: [], warnings: [] };
   inspected?: DesignerObservation;
 
@@ -950,8 +965,7 @@ export class DesignCanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     try {
       const doc = frame.contentDocument!;
       doc.open(); doc.write(artifact.html); doc.close();
-      const prepared = await prepareBrowserPrint(doc, draft, buildValidationContext(draft.compliance, data),
-        artifact.evidence, () => version === this.draftVersion && this.dragState === state);
+      const prepared = await preparePrintLayout(doc, draft, artifact.evidence, () => version === this.draftVersion && this.dragState === state);
       const visible = this.renderFrame?.nativeElement.contentDocument;
       if (!prepared || !visible || version !== this.draftVersion) return;
       visible.open(); visible.write('<!DOCTYPE html>\n' + doc.documentElement.outerHTML); visible.close();

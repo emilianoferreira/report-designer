@@ -279,3 +279,16 @@
 }
 
 .overlay-only > .element-content { visibility: hidden; }
+
+.dgi-element-guide {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  padding: 1px 3px;
+  background: #fff;
+  color: #283b57;
+  border: 1px solid currentColor;
+  font: 11px Arial, sans-serif;
+  pointer-events: none;
+}

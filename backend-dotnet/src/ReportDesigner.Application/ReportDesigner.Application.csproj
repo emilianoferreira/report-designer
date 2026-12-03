@@ -2,4 +2,7 @@
   <ItemGroup>
     <ProjectReference Include="../ReportDesigner.Domain/ReportDesigner.Domain.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../../contracts/fiscal-paper.json" LogicalName="fiscal-paper.json" />
+  </ItemGroup>
 </Project>

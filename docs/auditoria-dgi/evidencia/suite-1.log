@@ -1,0 +1,42 @@
+
+> zureo-report-designer@0.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files   | Names                          |  Raw size | Estimated transfer size
+chunk-NE3AHUDR.js     | -                              | 236.71 kB |                64.17 kB
+chunk-MHYOV3YV.js     | -                              |  84.34 kB |                21.66 kB
+chunk-P2H6U7VZ.js     | -                              |  83.53 kB |                19.48 kB
+polyfills-FFHMD2TL.js | polyfills                      |  34.52 kB |                11.28 kB
+main-SQAEOBGP.js      | main                           |   4.50 kB |                 1.84 kB
+styles-YYI4BPE7.css   | styles                         | 530 bytes |               530 bytes
+
+                      | Initial total                  | 444.13 kB |               118.96 kB
+
+Lazy chunk files      | Names                          |  Raw size | Estimated transfer size
+chunk-YZBTYMU7.js     | designer-page-component        | 398.60 kB |                95.38 kB
+chunk-KHOGLFNP.js     | price-label-designer-component | 100.51 kB |                22.19 kB
+chunk-PKZXYS6S.js     | -                              |  67.42 kB |                11.32 kB
+chunk-XHF3L5HV.js     | label-print-page-component     |  29.73 kB |                 8.46 kB
+chunk-ZGQWE4UY.js     | -                              |  29.32 kB |                 9.24 kB
+chunk-H423N73L.js     | template-list-component        |  28.70 kB |                 7.33 kB
+chunk-XT4OVRFE.js     | -                              |   9.91 kB |                 3.61 kB
+chunk-CYPNSWEN.js     | login-component                |   2.10 kB |               937 bytes
+
+Application bundle generation complete. [10.704 seconds]
+
+▲ [WARNING] Module 'jsbarcode' used by 'src/app/features/price-label-designer/data/label-calibration.ts' is not ESM
+
+  CommonJS or AMD dependencies can cause optimization bailouts.
+  For more information see: https://angular.dev/tools/cli/build#configuring-commonjs-dependencies
+
+
+▲ [WARNING] Module 'qrcode' used by 'src/app/features/template-designer/services/html-renderer.service.ts' is not ESM
+
+  CommonJS or AMD dependencies can cause optimization bailouts.
+  For more information see: https://angular.dev/tools/cli/build#configuring-commonjs-dependencies
+
+
+Output location: /workspace/report-designer/dist/zureo-report-designer
+

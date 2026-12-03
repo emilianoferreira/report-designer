@@ -60,7 +60,7 @@
   </div>
   @if (viewMode === 'render' && pageCount > 0) {
     <nav class="renderer-context" aria-label="Páginas del comprobante">
-      <span role="status">Página {{ currentPage }} de {{ pageCount }}</span>
+      <span role="status" tabindex="-1" #pageStatus>Página {{ currentPage }} de {{ pageCount }}</span>
       @if (pageCount > 1) {
         <button class="toolbar-btn" (click)="showPage(currentPage - 1)" [disabled]="currentPage === 1">Página anterior</button>
         <button class="toolbar-btn" (click)="showPage(currentPage + 1)" [disabled]="currentPage === pageCount">Página siguiente</button>
@@ -90,7 +90,7 @@
           <p><strong>{{ result.id }} · {{ result.title }} · {{ ruleLabels[result.status] }}</strong><br>
             @if (result.category === 'technical') { <span>Diagnóstico técnico · </span> }
             {{ result.message }} {{ result.action }}
-            @if (result.source) { <a [href]="result.source" target="_blank" rel="noopener noreferrer">{{ result.reference }}</a> }
+            @if (result.source) { <a [href]="fiscalReferenceUrl(result.source, result.reference)" target="_blank" rel="noopener noreferrer">{{ result.reference }}</a> }
             @for (element of result.elements; track $index) {
               <button type="button" (click)="locateFinding(element)">Ir al elemento</button>
             }
@@ -104,7 +104,7 @@
         <summary>Controles pendientes</summary>
         @for (result of report.results; track $index) {
           @if (!isContentFinding(result) && result.status === 'pending') { <p>{{ result.id }} · {{ result.title }} · {{ result.message }}
-            @if (result.source) { <a [href]="result.source" target="_blank" rel="noopener noreferrer">{{ result.reference }}</a> }
+            @if (result.source) { <a [href]="fiscalReferenceUrl(result.source, result.reference)" target="_blank" rel="noopener noreferrer">{{ result.reference }}</a> }
           </p>
             @if (result.category === 'normative') {
               <app-fiscal-advice [ruleId]="result.id" [status]="result.status" />

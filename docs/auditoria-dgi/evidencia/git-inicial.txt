@@ -1,0 +1,4 @@
+## codex/dgi-normative-design
+36019d8249b55b98af5e7ba026d5ba7b9cf27a39
+667dadf2d3b85a00f258be2e28afeae181b4336a	refs/heads/main
+36019d8249b55b98af5e7ba026d5ba7b9cf27a39	refs/pull/12/head

@@ -1,0 +1,193 @@
+archivo	página	campo	texto	mínimo mm	tinta del texto mm	menor letra/dígito mm
+a4-corto	1	Razón social del emisor	Empresa emisora de ejemplo S.A.	2	3.792	2.161
+a4-corto	1	Nombre comercial	Comercial Ejemplo	2	3.792	2.161
+a4-corto	1	Domicilio fiscal del emisor	Av. 18 de Julio 1234, Montevideo	2	3.484	2.117
+a4-corto	1	RUT del emisor	211234560012	3	4.41	4.277
+a4-corto	1	e-Factura	e-Factura	3	4.366	3.175
+a4-corto	1	Serie	Serie	3	4.454	3.175
+a4-corto	1	Serie del comprobante	A	3	4.277	4.277
+a4-corto	1	Número	Número	3	4.41	3.175
+a4-corto	1	Número del comprobante	16	3	4.41	4.322
+a4-corto	1	Pago	Pago	3	5.556	3.263
+a4-corto	1	Forma de pago	Contado	3	4.454	3.175
+a4-corto	1	RUC COMPRADOR	RUC COMPRADOR	3	4.454	4.277
+a4-corto	1	RUT del receptor	219876540012	3	4.41	4.233
+a4-corto	1	Razón social del receptor	Empresa receptora de ejemplo S.A.	2	3.792	2.161
+a4-corto	1	Domicilio del receptor	Colonia 567, Montevideo	2	3.528	2.117
+a4-corto	1	Fecha de emisión	Fecha de emisión	2	2.955	2.161
+a4-corto	1	Descripción de artículo	Artículo de ejemplo 1	2	3.792	2.161
+a4-corto	1	Moneda	Moneda	2	2.955	2.161
+a4-corto	1	Moneda	UYU	2	2.558	2.514
+a4-corto	1	Neto gravado	Neto gravado	2	3.792	2.073
+a4-corto	1	Tributo	IVA tasa básica	2	2.955	2.205
+a4-corto	1	Total	Total	2	2.955	2.205
+a4-corto	1	Total a pagar	Total a pagar	2	3.792	2.117
+a4-corto	1	Total a pagar	122.00	2	2.558	2.514
+a4-corto	1	Código de seguridad	Código de seguridad	2	3.836	2.117
+a4-corto	1	Código de seguridad	AAAAAA	2	2.514	2.514
+a4-corto	1	Fecha emisor	Fecha emisor	2	2.955	2.117
+a4-corto	1	Puede verificar comprobante en www.dgi.gub.uy	Puede verificar comprobante en www.dgi.gub.uy	2	3.836	2.073
+a4-corto	1	Número de CAE	Número de CAE	2	2.999	2.117
+a4-corto	1	Número de CAE	90000000001	2	2.558	2.514
+a4-corto	1	Rango autorizado	Rango autorizado	2	3.792	2.073
+a4-corto	1	Fecha de vencimiento	Fecha de vencimiento	3	4.366	3.087
+a4-corto	1	Vencimiento del CAE	20/11/2027	3	4.454	4.233
+a4-largo	1	Razón social del emisor	Comercializadora e importadora de materiales industriales y suministros especializados del Uruguay S.A.	2	9.084	2.117
+a4-largo	1	Nombre comercial	Comercial Ejemplo	2	3.792	2.161
+a4-largo	1	Domicilio fiscal del emisor	Avenida de los Eucaliptos 1234, local de expedición, Montevideo	2	8.246	2.117
+a4-largo	1	RUT del emisor	211234560012	3	4.41	4.277
+a4-largo	1	e-Factura	e-Factura	3	4.366	3.175
+a4-largo	1	Serie	Serie	3	4.454	3.175
+a4-largo	1	Serie del comprobante	ABC	3	4.454	4.277
+a4-largo	1	Número	Número	3	4.41	3.175
+a4-largo	1	Número del comprobante	9876543	3	4.41	4.233
+a4-largo	1	Pago	Pago	3	5.556	3.263
+a4-largo	1	Forma de pago	Crédito	3	4.454	3.175
+a4-largo	1	RUC COMPRADOR	RUC COMPRADOR	3	4.454	4.277
+a4-largo	1	RUT del receptor	219876540012	3	4.41	4.233
+a4-largo	1	Razón social del receptor	Cooperativa de distribuidores y proveedores de materiales del litoral S.A.	2	8.29	2.117
+a4-largo	1	Domicilio del receptor	Ruta Interbalnearia kilómetro 32, entrada por avenida de los Eucaliptos, edificio de logística, departamento de expedición	2	9.084	2.117
+a4-largo	1	Fecha de emisión	Fecha de emisión	2	2.955	2.161
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 1	2	3.792	2.161
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 2	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 3	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 4	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 5	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 6	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 7	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 8	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 9	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 10	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 11	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 12	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Material de uso industrial con especificación de modelo y presentación extendida	2	8.555	2.073
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 14	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 15	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 16	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 17	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 18	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 19	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 20	2	3.792	2.117
+a4-largo	1	Descripción de artículo	Artículo de ejemplo 21	2	3.792	2.117
+a4-largo	1	Código de seguridad	Código de seguridad	2	3.792	2.161
+a4-largo	1	Código de seguridad	AAAAAA	2	2.558	2.558
+a4-largo	2	Razón social del emisor	Comercializadora e importadora de materiales industriales y suministros especializados del Uruguay S.A.	2	9.084	2.117
+a4-largo	2	Nombre comercial	Comercial Ejemplo	2	3.792	2.161
+a4-largo	2	Domicilio fiscal del emisor	Avenida de los Eucaliptos 1234, local de expedición, Montevideo	2	8.246	2.117
+a4-largo	2	RUT del emisor	211234560012	3	4.41	4.277
+a4-largo	2	e-Factura	e-Factura	3	4.366	3.175
+a4-largo	2	Serie	Serie	3	4.454	3.175
+a4-largo	2	Serie del comprobante	ABC	3	4.454	4.277
+a4-largo	2	Número	Número	3	4.41	3.175
+a4-largo	2	Número del comprobante	9876543	3	4.41	4.233
+a4-largo	2	Pago	Pago	3	5.556	3.263
+a4-largo	2	Forma de pago	Crédito	3	4.454	3.175
+a4-largo	2	RUC COMPRADOR	RUC COMPRADOR	3	4.454	4.277
+a4-largo	2	RUT del receptor	219876540012	3	4.41	4.233
+a4-largo	2	Razón social del receptor	Cooperativa de distribuidores y proveedores de materiales del litoral S.A.	2	8.29	2.117
+a4-largo	2	Domicilio del receptor	Ruta Interbalnearia kilómetro 32, entrada por avenida de los Eucaliptos, edificio de logística, departamento de expedición	2	9.084	2.117
+a4-largo	2	Fecha de emisión	Fecha de emisión	2	2.955	2.161
+a4-largo	2	Descripción de artículo	Artículo de ejemplo 22	2	3.792	2.161
+a4-largo	2	Descripción de artículo	Artículo de ejemplo 23	2	3.792	2.117
+a4-largo	2	Descripción de artículo	Artículo de ejemplo 24	2	3.792	2.117
+a4-largo	2	Descripción de artículo	Artículo de ejemplo 25	2	3.792	2.117
+a4-largo	2	Moneda	Moneda	2	2.955	2.161
+a4-largo	2	Moneda	UYU	2	2.558	2.514
+a4-largo	2	Neto gravado	Neto gravado	2	3.792	2.073
+a4-largo	2	Tributo	IVA tasa básica	2	2.955	2.161
+a4-largo	2	Total	Total	2	2.955	2.161
+a4-largo	2	Total a pagar	Total a pagar	2	3.792	2.117
+a4-largo	2	Total a pagar	3050.00	2	2.558	2.514
+a4-largo	2	Código de seguridad	Código de seguridad	2	3.836	2.117
+a4-largo	2	Código de seguridad	AAAAAA	2	2.514	2.514
+a4-largo	2	Fecha emisor	Fecha emisor	2	2.955	2.117
+a4-largo	2	Puede verificar comprobante en www.dgi.gub.uy	Puede verificar comprobante en www.dgi.gub.uy	2	3.836	2.073
+a4-largo	2	Número de CAE	Número de CAE	2	2.999	2.117
+a4-largo	2	Número de CAE	90000000001	2	2.558	2.514
+a4-largo	2	Rango autorizado	Rango autorizado	2	3.748	2.073
+a4-largo	2	Fecha de vencimiento	Fecha de vencimiento	3	4.366	3.087
+a4-largo	2	Vencimiento del CAE	20/11/2027	3	4.454	4.233
+ticket-80-corto	1	Razón social del emisor	Empresa emisora de ejemplo S.A.	2	3.792	2.161
+ticket-80-corto	1	Nombre comercial	Comercial Ejemplo	2	3.792	2.161
+ticket-80-corto	1	Domicilio fiscal	Av. 18 de Julio 1234, Montevideo	2	3.484	2.117
+ticket-80-corto	1	RUT del emisor	211234560012	3	4.41	4.277
+ticket-80-corto	1	e-Ticket	e-Ticket	3	4.366	3.263
+ticket-80-corto	1	Serie	Serie	3	4.454	3.175
+ticket-80-corto	1	Serie	A	3	4.277	4.277
+ticket-80-corto	1	Número	Número	3	4.41	3.175
+ticket-80-corto	1	Número	16	3	4.41	4.322
+ticket-80-corto	1	Pago	Pago	3	5.556	3.263
+ticket-80-corto	1	Forma de pago	Contado	3	4.454	3.175
+ticket-80-corto	1	CONSUMO FINAL	CONSUMO FINAL	3	4.454	4.277
+ticket-80-corto	1	Fecha de emisión	Fecha de emisión	2	2.955	2.161
+ticket-80-corto	1	Descripción de artículo	(ART-1) Artículo de ejemplo 1	2	3.836	2.161
+ticket-80-corto	1	Moneda	Moneda	2	2.955	2.161
+ticket-80-corto	1	Moneda	UYU	2	2.558	2.514
+ticket-80-corto	1	Total	Total	2	2.955	2.205
+ticket-80-corto	1	Total a pagar	Total a pagar	2	3.792	2.161
+ticket-80-corto	1	Total a pagar	122.00	2	2.558	2.514
+ticket-80-corto	1	Código de seguridad	Código de seguridad	2	3.836	2.117
+ticket-80-corto	1	Código de seguridad	AAAAAA	2	2.514	2.514
+ticket-80-corto	1	Fecha emisor	Fecha emisor	2	2.955	2.161
+ticket-80-corto	1	Puede verificar comprobante en	Puede verificar comprobante en	2	3.792	2.073
+ticket-80-corto	1	Sitio de verificación	https://ejemplo.invalid	2	3.836	2.073
+ticket-80-corto	1	CAE	CAE	2	2.602	2.514
+ticket-80-corto	1	Número de CAE	90000000001	2	2.558	2.514
+ticket-80-corto	1	Rango	Rango	2	3.792	2.117
+ticket-80-corto	1	Fecha de vencimiento	Fecha de vencimiento	3	4.366	3.087
+ticket-80-corto	1	Vencimiento del CAE	2027-11-20	3	4.366	4.233
+ticket-80-largo	1	Razón social del emisor	Distribuidora de materiales y suministros del Uruguay S.A.	2	9.04	2.161
+ticket-80-largo	1	Nombre comercial	Comercial Ejemplo	2	3.792	2.161
+ticket-80-largo	1	Domicilio fiscal	Avenida de los Eucaliptos 1234, local de expedición, Montevideo	2	8.996	2.117
+ticket-80-largo	1	RUT del emisor	211234560012	3	4.41	4.277
+ticket-80-largo	1	e-Ticket	e-Ticket	3	4.366	3.263
+ticket-80-largo	1	Serie	Serie	3	4.454	3.175
+ticket-80-largo	1	Serie	ABC	3	4.454	4.277
+ticket-80-largo	1	Número	Número	3	4.41	3.175
+ticket-80-largo	1	Número	9876543	3	4.41	4.233
+ticket-80-largo	1	Pago	Pago	3	5.556	3.263
+ticket-80-largo	1	Forma de pago	Crédito	3	4.454	3.175
+ticket-80-largo	1	CONSUMO FINAL	CONSUMO FINAL	3	4.454	4.277
+ticket-80-largo	1	Documento del receptor	12345678	2	2.558	2.469
+ticket-80-largo	1	País del documento	UY	2	2.558	2.514
+ticket-80-largo	1	Fecha de emisión	Fecha de emisión	2	2.955	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-1) Artículo de ejemplo 1	2	3.792	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-2) Artículo de ejemplo 2	2	3.792	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-3) Artículo de ejemplo 3	2	3.792	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-4) Artículo de ejemplo 4	2	3.792	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-5) Artículo de ejemplo 5	2	3.792	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-6) Artículo de ejemplo 6	2	3.792	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-7) Artículo de ejemplo 7	2	3.792	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-8) Artículo de ejemplo 8	2	3.792	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-9) Artículo de ejemplo 9	2	3.836	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-10) Artículo de ejemplo 10	2	3.836	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-11) Artículo de ejemplo 11	2	3.836	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-12) Artículo de ejemplo 12	2	3.836	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-13) Material de uso industrial con especificación de modelo y presentación extendida	2	14.332	2.117
+ticket-80-largo	1	Descripción de artículo	(ART-14) Artículo de ejemplo 14	2	3.836	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-15) Artículo de ejemplo 15	2	3.836	2.161
+ticket-80-largo	1	Descripción de artículo	(ART-16) Artículo de ejemplo 16	2	3.836	2.117
+ticket-80-largo	1	Descripción de artículo	(ART-17) Artículo de ejemplo 17	2	3.836	2.117
+ticket-80-largo	1	Descripción de artículo	(ART-18) Artículo de ejemplo 18	2	3.836	2.117
+ticket-80-largo	1	Descripción de artículo	(ART-19) Artículo de ejemplo 19	2	3.836	2.117
+ticket-80-largo	1	Descripción de artículo	(ART-20) Artículo de ejemplo 20	2	3.836	2.117
+ticket-80-largo	1	Descripción de artículo	(ART-21) Artículo de ejemplo 21	2	3.836	2.117
+ticket-80-largo	1	Descripción de artículo	(ART-22) Artículo de ejemplo 22	2	3.836	2.117
+ticket-80-largo	1	Descripción de artículo	(ART-23) Artículo de ejemplo 23	2	3.836	2.117
+ticket-80-largo	1	Descripción de artículo	(ART-24) Artículo de ejemplo 24	2	3.836	2.117
+ticket-80-largo	1	Descripción de artículo	(ART-25) Artículo de ejemplo 25	2	3.836	2.117
+ticket-80-largo	1	Moneda	Moneda	2	2.955	2.117
+ticket-80-largo	1	Moneda	UYU	2	2.558	2.514
+ticket-80-largo	1	Total	Total	2	2.955	2.161
+ticket-80-largo	1	Total a pagar	Total a pagar	2	3.792	2.117
+ticket-80-largo	1	Total a pagar	3050.00	2	2.558	2.514
+ticket-80-largo	1	Código de seguridad	Código de seguridad	2	3.836	2.117
+ticket-80-largo	1	Código de seguridad	AAAAAA	2	2.514	2.514
+ticket-80-largo	1	Fecha emisor	Fecha emisor	2	2.955	2.117
+ticket-80-largo	1	Puede verificar comprobante en	Puede verificar comprobante en	2	3.792	2.073
+ticket-80-largo	1	Sitio de verificación	https://ejemplo.invalid	2	3.836	2.073
+ticket-80-largo	1	CAE	CAE	2	2.602	2.514
+ticket-80-largo	1	Número de CAE	90000000001	2	2.558	2.514
+ticket-80-largo	1	Rango	Rango	2	3.792	2.117
+ticket-80-largo	1	Fecha de vencimiento	Fecha de vencimiento	3	4.366	3.087
+ticket-80-largo	1	Vencimiento del CAE	2027-11-20	3	4.366	4.233

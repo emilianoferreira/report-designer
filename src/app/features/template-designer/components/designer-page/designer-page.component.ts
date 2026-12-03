@@ -6,7 +6,7 @@ import { DesignValidationComponent } from '../design-validation/design-validatio
  * This is the root component for the template designer feature.
  * Now integrated with mold persistence — loads mold by route :id, saves back to storage.
  */
-import { Component, ChangeDetectionStrategy, ChangeDetectorRef, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, OnInit, OnDestroy, HostListener, afterNextRender, ElementRef, inject, Injector, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -22,6 +22,7 @@ import { TemplateMold } from '../../../../core/models/template.model';
 import { HasUnsavedChanges } from '../../guards/unsaved-changes.guard';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { FiscalProfileComponent } from '../fiscal-profile/fiscal-profile.component';
+import type { RuleResult } from '../../utils/static-fiscal-rules';
 import { StaticFiscalResultsComponent } from '../static-fiscal-results/static-fiscal-results.component';
 
 type ViewMode = 'design' | 'preview' | 'fiscal' | 'results';
@@ -86,6 +87,10 @@ export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChang
 
   private templateSub!: Subscription;
   private initialTemplateJson = '';
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private readonly validationSession = inject(ValidationSessionService);
+  @ViewChild(DesignValidationComponent) private validationPanel?: DesignValidationComponent;
 
   constructor(
     private auth: AuthService,
@@ -124,12 +129,17 @@ export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChang
   }
 
   private loadMold(mold: TemplateMold): void {
+    const previousId = this.currentMold?.id;
     this.currentMold = mold;
     this.templateName = mold.name;
     this.initialTemplateJson = JSON.stringify(mold.template);
     this.conflict = false;
     this.savedCopyId = undefined;
     this.selection.selectMultiple([], 'header');
+    const profile = mold.template.metadata.fiscalOrigin?.profile;
+    const type = mold.template.compliance?.cfeType;
+    if (mold.id !== previousId && ((profile === 'uy-efactura-a4' && type === 111) ||
+        (profile === 'uy-eticket-80' && type === 101))) this.validationSession.select('fiscal-single');
     this.templateState.setTemplate(mold.template);
     this.templateState.clearHistory();
   }
@@ -262,6 +272,31 @@ export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChang
    */
   setViewMode(mode: ViewMode): void {
     this.viewMode = mode;
+  }
+
+  locateFinding(element: RuleResult['elements'][number]): void {
+    const matches = this.templateState.getElements(element.section).filter(candidate => candidate.id === element.id);
+    if (matches.length !== 1) return;
+    this.selection.select(element.id, element.section);
+    this.openSelectedFinding();
+  }
+
+  openSelectedFinding(): void {
+    const id = this.selection.getPrimarySelected();
+    if (!id) return;
+    this.setViewMode('design');
+    this.rightPanelCollapsed = false;
+    afterNextRender(() => {
+      if (this.viewMode !== 'design' || this.selection.getPrimarySelected() !== id) return;
+      this.host.nativeElement.querySelector(`app-design-canvas [data-element-id="${CSS.escape(id)}"].selected`)
+        ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      this.host.nativeElement.querySelector<HTMLElement>('[data-report-inspector-focus]')?.focus({ preventScroll: true });
+    }, { injector: this.injector });
+  }
+
+  reviewSelection(): void {
+    this.leftPanelCollapsed = false;
+    afterNextRender(() => this.validationPanel?.focusSelected(), { injector: this.injector });
   }
 
   // Note: JSON / HTML export was moved to PreviewComponent to centralize
