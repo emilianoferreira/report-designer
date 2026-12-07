@@ -17,11 +17,13 @@
       <button
         class="tab"
         [class.active]="activeTab === 'general'"
+        [attr.aria-pressed]="activeTab === 'general'"
         (click)="setTab('general')"
       >General</button>
       <button
         class="tab"
         [class.active]="activeTab === 'style'"
+        [attr.aria-pressed]="activeTab === 'style'"
         (click)="setTab('style')"
       >Estilo</button>
     </div>
@@ -188,11 +190,12 @@
     <div class="panel-header">
       <span class="element-type-badge" tabindex="-1" data-report-inspector-focus>{{ elementTypeLabel }} · {{ name }}</span>
       <div class="panel-actions">
-        <button class="action-btn" (click)="duplicateElement()" title="Duplicar">⧉</button>
-        <button class="action-btn" (click)="toggleLock()" [title]="locked ? 'Desbloquear' : 'Bloquear'">
+        <button class="action-btn" (click)="duplicateElement()" title="Duplicar" aria-label="Duplicar elemento">⧉</button>
+        <button class="action-btn" (click)="toggleLock()" [title]="locked ? 'Desbloquear' : 'Bloquear'"
+          [attr.aria-label]="locked ? 'Desbloquear elemento' : 'Bloquear elemento'">
           {{ locked ? '🔒' : '🔓' }}
         </button>
-        <button class="action-btn danger" (click)="deleteElement()" title="Eliminar">✕</button>
+        <button class="action-btn danger" (click)="deleteElement()" title="Eliminar" aria-label="Eliminar elemento">✕</button>
       </div>
     </div>
 
@@ -203,16 +206,19 @@
       <button
         class="tab"
         [class.active]="activeTab === 'general'"
+        [attr.aria-pressed]="activeTab === 'general'"
         (click)="setTab('general')"
       >General</button>
       <button
         class="tab"
         [class.active]="activeTab === 'style'"
+        [attr.aria-pressed]="activeTab === 'style'"
         (click)="setTab('style')"
       >Estilo</button>
       <button
         class="tab"
         [class.active]="activeTab === 'data'"
+        [attr.aria-pressed]="activeTab === 'data'"
         (click)="setTab('data')"
       >Datos</button>
     </div>
@@ -679,9 +685,8 @@
   } @else {
     <!-- No selection -->
     <div class="no-selection">
-      <div class="no-selection-icon">⊡</div>
       <p>Seleccioná un elemento en el lienzo para ver sus propiedades.</p>
-      <p class="hint">Arrastrá herramientas desde el panel izquierdo al lienzo.</p>
+      <p>Arrastrá herramientas desde el panel izquierdo al lienzo.</p>
     </div>
   }
 </div>

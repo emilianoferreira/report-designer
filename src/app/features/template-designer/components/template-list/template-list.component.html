@@ -5,7 +5,7 @@
   <header class="list-header">
     <div class="header-left">
       <span class="app-logo">Diseñador</span>
-      <span class="header-separator">|</span>
+      <span class="header-separator" aria-hidden="true"></span>
       <h1 class="page-title">{{ isLabelCatalog ? 'Moldes de etiquetas' : 'Moldes de reportes' }}</h1>
     </div>
     <div class="header-right">
@@ -23,102 +23,113 @@
   </header>
 
   <!-- Content -->
-  <div class="list-content">
-    <nav class="catalog-actions" aria-label="Catálogos de moldes">
-      <a class="btn-secondary" routerLink="/templates" [attr.aria-current]="isLabelCatalog ? null : 'page'">Reportes</a>
-      <a class="btn-secondary" routerLink="/templates/labels" [attr.aria-current]="isLabelCatalog ? 'page' : null">Etiquetas</a>
-      @if (isLabelCatalog && canEdit) {
-        <details>
-          <summary class="btn-secondary">Calibración</summary>
-          <div class="catalog-actions" role="group" aria-label="Moldes de calibración">
-            @for (calibration of calibrations; track calibration.id) {
-              <a class="btn-secondary" routerLink="/price-labels/new" [queryParams]="{ calibration: calibration.id }">{{ calibration.name }}</a>
-            }
-          </div>
-        </details>
+  <main class="list-content">
+    <div class="catalog-body">
+      <div class="catalog-toolbar">
+        <nav class="catalog-navigation" aria-label="Catálogos de moldes">
+          <a class="catalog-link" routerLink="/templates" [attr.aria-current]="isLabelCatalog ? null : 'page'">Reportes</a>
+          <a class="catalog-link" routerLink="/templates/labels" [attr.aria-current]="isLabelCatalog ? 'page' : null">Etiquetas</a>
+        </nav>
+        @if (isLabelCatalog && canEdit) {
+          <details class="calibration">
+            <summary class="btn-secondary">Calibración</summary>
+            <div class="calibration-options" role="group" aria-label="Moldes de calibración">
+              @for (calibration of calibrations; track calibration.id) {
+                <a class="btn-secondary" routerLink="/price-labels/new" [queryParams]="{ calibration: calibration.id }">{{ calibration.name }}</a>
+              }
+            </div>
+          </details>
+        }
+      </div>
+      @let loadError = (isLabelCatalog ? labelStorage.error$ : storage.error$) | async;
+      @if (catalogError && !showForm) { <p class="catalog-state error" role="alert">{{ catalogError }}</p> }
+      @if (labelActionError) { <p class="catalog-state error" role="alert">{{ labelActionError }}</p> }
+      @if (loading) {
+        <p class="catalog-state loading" role="status">Cargando moldes…</p>
+      } @else if (loadError) {
+        <div class="catalog-state error" role="alert">
+          <p>{{ loadError }}</p>
+          <button class="btn-secondary" (click)="retryCatalog()">Reintentar carga</button>
+        </div>
+      } @else if (!visibleReports.length && !visibleLabels.length) {
+        <div class="catalog-state empty-state">
+          <h2 class="empty-title">No hay moldes guardados en este catálogo</h2>
+        </div>
       }
-    </nav>
-    @let loadError = (isLabelCatalog ? labelStorage.error$ : storage.error$) | async;
-    @if (catalogError && !showForm) { <p role="alert">{{ catalogError }}</p> }
-    @if (labelActionError) { <p role="alert">{{ labelActionError }}</p> }
-    @if (loading) {
-      <p role="status">Cargando moldes…</p>
-    } @else if (loadError) {
-      <div role="alert">
-        <p>{{ loadError }}</p>
-        <button class="btn-secondary" (click)="retryCatalog()">Reintentar carga</button>
-      </div>
-    } @else if (!visibleReports.length && !visibleLabels.length) {
-      <div class="empty-state">
-        <h2 class="empty-title">No hay moldes guardados en este catálogo</h2>
-      </div>
-    }
-    @if (visibleReports.length || visibleLabels.length) {
-      <div class="mold-grid">
-        @for (mold of visibleReports; track mold.id) {
-          <div class="mold-card" (dblclick)="openDesigner(mold)">
-            <div class="card-header">
-              <span class="card-doctype">{{ getDocTypeLabel(mold.documentType) }}</span>
-              @if (canEdit) { <div class="card-menu">
-                <button class="card-action" title="Editar metadatos" aria-label="Editar metadatos del reporte" (click)="openEditForm(mold); $event.stopPropagation()">
-                  ✏️
-                </button>
-                <button class="card-action" title="Duplicar" aria-label="Duplicar reporte" [disabled]="catalogPending" (click)="duplicateMold(mold); $event.stopPropagation()">
-                  📋
-                </button>
-                <button class="card-action delete" title="Eliminar" aria-label="Eliminar reporte" (click)="requestDelete(mold); $event.stopPropagation()">
-                  🗑️
-                </button>
-              </div> }
-            </div>
-            <h3 class="card-name">{{ mold.name }}</h3>
-            @if (mold.template.page; as page) {
-              <p class="card-description">{{ reportPaperSummary(page) }}</p>
-            }
-            @if (mold.description) {
-              <p class="card-description">{{ mold.description }}</p>
-            }
-            <div class="card-footer">
-              <span class="card-date">Modificado: {{ formatDate(mold.updatedAt) }}</span>
-              <button class="btn-open" (click)="openDesigner(mold)">
-                {{ canEdit ? 'Editar' : 'Abrir' }}
-              </button>
-            </div>
-          </div>
-        }
-        @for (label of visibleLabels; track label.id) {
-          <article class="mold-card">
-            <div class="card-header">
-              <span class="card-doctype">Etiqueta</span>
-              @if (canEdit) {
-                <div class="card-menu">
-                  <button class="card-action" title="Duplicar" aria-label="Duplicar etiqueta"
-                    [disabled]="labelActionPending" (click)="duplicateLabel(label)">📋</button>
-                  <button class="card-action delete" title="Eliminar" aria-label="Eliminar etiqueta"
-                    [disabled]="labelActionPending" (click)="requestLabelDelete(label)">🗑️</button>
-                </div>
+      @if (visibleReports.length || visibleLabels.length) {
+        <div class="mold-grid">
+          @for (mold of visibleReports; track mold.id) {
+            <article class="mold-card report-card" (dblclick)="openDesigner(mold)">
+              <div class="card-header">
+                <span class="card-doctype">{{ getDocTypeLabel(mold.documentType) }}</span>
+                @if (canEdit) { <div class="card-menu">
+                  <button class="card-action" title="Editar metadatos" aria-label="Editar metadatos del reporte" (click)="openEditForm(mold); $event.stopPropagation()">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <path d="m3 10 7.7-7.7 3 3L6 13l-4 1zM9.5 3.5l3 3"/>
+                    </svg>
+                  </button>
+                  <button class="card-action" title="Duplicar" aria-label="Duplicar reporte" [disabled]="catalogPending" (click)="duplicateMold(mold); $event.stopPropagation()">
+                    <ng-container *ngTemplateOutlet="duplicateIcon" />
+                  </button>
+                  <button #deleteReportButton class="card-action delete" title="Eliminar" aria-label="Eliminar reporte"
+                    (click)="requestDelete(mold, deleteReportButton); $event.stopPropagation()">
+                    <ng-container *ngTemplateOutlet="deleteIcon" />
+                  </button>
+                </div> }
+              </div>
+              <h2 class="card-name">{{ mold.name }}</h2>
+              @if (mold.template.page; as page) {
+                <p class="card-description">{{ reportPaperSummary(page) }}</p>
               }
-            </div>
-            <h3 class="card-name">{{ label.name }}</h3>
-            @if (label.label; as size) {
-              <p class="card-description">{{ size.width }} × {{ size.height }} mm · {{ labelSupports(label) }}</p>
-            }
-            @if (labelStorage.updatedAt(label.id); as modified) {
-              <p class="card-date">Modificado: {{ formatDate(modified) }}</p>
-            }
-            <div class="card-footer catalog-actions">
-              @if (label.calibration) {
-                <a class="btn-open" [routerLink]="['/price-labels', label.id, 'edit']">Vista previa</a>
-              } @else {
-                <a class="btn-open" [routerLink]="['/price-labels', label.id, 'edit']">{{ canEdit ? 'Editar' : 'Abrir' }}</a>
-                <a class="btn-secondary" routerLink="/price-labels/print" [queryParams]="{ templateId: label.id }">Preparar impresión</a>
+              @if (mold.description) {
+                <p class="card-description">{{ mold.description }}</p>
               }
-            </div>
-          </article>
-        }
-      </div>
-    }
-  </div>
+              <p class="card-date">Modificado: {{ formatDate(mold.updatedAt) }}</p>
+              <div class="card-footer">
+                <button class="btn-open" (click)="openDesigner(mold)">
+                  {{ canEdit ? 'Editar' : 'Abrir' }}
+                </button>
+              </div>
+            </article>
+          }
+          @for (label of visibleLabels; track label.id) {
+            <article class="mold-card">
+              <div class="card-header">
+                <span class="card-doctype">Etiqueta</span>
+                @if (canEdit) {
+                  <div class="card-menu">
+                    <button class="card-action" title="Duplicar" aria-label="Duplicar etiqueta"
+                      [disabled]="labelActionPending" (click)="duplicateLabel(label)">
+                      <ng-container *ngTemplateOutlet="duplicateIcon" />
+                    </button>
+                    <button #deleteLabelButton class="card-action delete" title="Eliminar" aria-label="Eliminar etiqueta"
+                      [disabled]="labelActionPending" (click)="requestLabelDelete(label, deleteLabelButton)">
+                      <ng-container *ngTemplateOutlet="deleteIcon" />
+                    </button>
+                  </div>
+                }
+              </div>
+              <h2 class="card-name">{{ label.name }}</h2>
+              @if (label.label; as size) {
+                <p class="card-description">{{ size.width }} × {{ size.height }} mm · {{ labelSupports(label) }}</p>
+              }
+              @if (labelStorage.updatedAt(label.id); as modified) {
+                <p class="card-date">Modificado: {{ formatDate(modified) }}</p>
+              }
+              <div class="card-footer">
+                @if (label.calibration) {
+                  <a class="btn-open" [routerLink]="['/price-labels', label.id, 'edit']">Vista previa</a>
+                } @else {
+                  <a class="btn-open" [routerLink]="['/price-labels', label.id, 'edit']">{{ canEdit ? 'Editar' : 'Abrir' }}</a>
+                  <a class="btn-secondary" routerLink="/price-labels/print" [queryParams]="{ templateId: label.id }">Preparar impresión</a>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </main>
 
   <!-- Mold Form Modal -->
   @if (showForm) {
@@ -150,3 +161,15 @@
     </div>
   }
 </div>
+
+<ng-template #duplicateIcon>
+  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+    <rect x="5" y="5" width="8.5" height="8.5" rx="1"/>
+    <path d="M3 10V3a.5.5 0 0 1 .5-.5H10"/>
+  </svg>
+</ng-template>
+<ng-template #deleteIcon>
+  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+    <path d="M2.5 4.5h11M6 4.5v-2h4v2m2 0-.7 9h-6.6l-.7-9M6.7 7v4m2.6-4v4"/>
+  </svg>
+</ng-template>

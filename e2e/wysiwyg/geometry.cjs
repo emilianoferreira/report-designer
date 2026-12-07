@@ -51,6 +51,7 @@ async function geometry(frame) {
           contentType:asset.endsWith('.js')?'application/javascript':asset.endsWith('.css')?'text/css':'text/html'});
       });
       await page.goto('http://review.test/designer/geometry');
+      await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
       await page.locator('app-design-validation').getByLabel('Escenario de validación', {exact:true}).selectOption(paper === 'fiscal-pages' ? 'fiscal-multi' : 'multi');
       const canvas = page.frameLocator('iframe[title="Lienzo con datos"]');
       await expect(canvas.locator(dynamicHeight ? '.ticket-item' : '.detail-table tbody tr')).toHaveCount(5);

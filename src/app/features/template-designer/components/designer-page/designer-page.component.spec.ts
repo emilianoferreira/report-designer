@@ -4,6 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, ActivatedRouteSnapshot, CanActivateFn, Router, RouterStateSnapshot, convertToParamMap } from '@angular/router';
 import { routes } from '../../../../app.routes';
+import { of } from 'rxjs';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { createDefaultTemplate } from '../../data/default-template';
 import { ValidationSessionService } from '../../services/validation-session.service';
@@ -37,7 +38,9 @@ describe('DesignerPageComponent report saves', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(),
-      { provide: ValidationSessionService, useValue: jasmine.createSpyObj('validationSession', ['select']) },
+      { provide: ValidationSessionService, useValue: jasmine.createSpyObj('validationSession', ['select'], {
+        feedback$: of(undefined), pending$: of(false), failed$: of(false)
+      }) },
       { provide: ElementRef, useValue: new ElementRef(document.createElement('div')) },
       { provide: AuthService, useValue: { leavingSession: false, session: { role: 'editor' } } }] });
     http = TestBed.inject(HttpTestingController);

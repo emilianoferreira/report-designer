@@ -6,7 +6,8 @@ import { DesignValidationComponent } from '../design-validation/design-validatio
  * This is the root component for the template designer feature.
  * Now integrated with mold persistence — loads mold by route :id, saves back to storage.
  */
-import { Component, ChangeDetectionStrategy, ChangeDetectorRef, OnInit, OnDestroy, HostListener, afterNextRender, ElementRef, inject, Injector, ViewChild } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, OnInit, OnDestroy, HostListener, afterNextRender, computed, ElementRef, inject, Injector, ViewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -66,10 +67,10 @@ export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChang
 
   /** Panel collapse state */
   leftPanelCollapsed = false;
+  leftPanelView: 'tools' | 'dgi' = 'tools';
   rightPanelCollapsed = false;
 
   /** Help modal */
-  showHelp = false;
   helpSection = 'intro';
 
   helpSections = [
@@ -90,6 +91,20 @@ export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChang
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
   private readonly validationSession = inject(ValidationSessionService);
+  private readonly fiscalFeedback = toSignal(this.validationSession.feedback$);
+  private readonly fiscalPending = toSignal(this.validationSession.pending$);
+  private readonly fiscalFailed = toSignal(this.validationSession.failed$);
+  readonly fiscalViolations = computed(() => this.fiscalFeedback()?.projection?.findings
+    .filter(row => row.status === 'normative-failure').length ?? 0);
+  readonly fiscalStatus = computed(() => {
+    const violations = this.fiscalViolations();
+    if (violations) return violations === 1 ? '1 incumplimiento' : `${violations} incumplimientos`;
+    if (this.fiscalFailed()) return 'Evaluación no disponible';
+    if (this.fiscalPending()) return 'Evaluando…';
+    const findings = this.fiscalFeedback()?.projection?.findings;
+    return !findings?.length || findings.some(row => row.status === 'pending' || row.status === 'technical-risk')
+      ? 'Revisión pendiente' : 'Sin incumplimientos detectados';
+  });
   @ViewChild(DesignValidationComponent) private validationPanel?: DesignValidationComponent;
 
   constructor(
@@ -250,13 +265,9 @@ export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChang
 
   // ─── View Mode ───
 
-  toggleHelp(): void {
-    this.showHelp = !this.showHelp;
-    if (this.showHelp) this.helpSection = 'intro';
-  }
-
-  closeHelp(): void {
-    this.showHelp = false;
+  openHelp(dialog: HTMLDialogElement): void {
+    this.helpSection = 'intro';
+    dialog.showModal();
   }
 
   toggleLeftPanel(): void {
@@ -294,9 +305,20 @@ export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChang
     }, { injector: this.injector });
   }
 
-  reviewSelection(): void {
+  openValidation(selectedOnly = false): void {
+    this.setViewMode('design');
     this.leftPanelCollapsed = false;
-    afterNextRender(() => this.validationPanel?.focusSelected(), { injector: this.injector });
+    this.leftPanelView = 'dgi';
+    afterNextRender(() => {
+      if (this.viewMode !== 'design' || this.leftPanelCollapsed || this.leftPanelView !== 'dgi') return;
+      if (selectedOnly) this.validationPanel?.focusSelected();
+      else if (this.fiscalViolations()) this.validationPanel?.focusViolations();
+      else this.validationPanel?.focusHeading();
+    }, { injector: this.injector });
+  }
+
+  reviewSelection(): void {
+    this.openValidation(true);
   }
 
   // Note: JSON / HTML export was moved to PreviewComponent to centralize

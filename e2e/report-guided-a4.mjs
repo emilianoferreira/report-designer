@@ -33,6 +33,7 @@ export async function checkGuidedEFacturaA4(page, origin) {
   await expect(scenario).toHaveValue('fiscal-single');
   await expect(page.getByRole('button', { name: 'Guardar', exact: true })).toBeDisabled();
   await page.reload();
+  await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
   await expect(scenario).toHaveValue('fiscal-single');
   const panel = page.locator('app-design-validation');
   await expect(panel).toContainText('Actualizado');

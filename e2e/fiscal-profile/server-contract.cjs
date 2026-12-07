@@ -56,6 +56,7 @@ async function main() {
       template.page.width = mode === 'violations' ? 20 : mode === 'roll' ? 80 : 210;
       if (mode === 'roll') Object.assign(template.compliance, { medium: 'roll', cfeType: 101 });
       await page.goto('http://contract.test/designer/contract');
+      await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
       await importData(mode === 'pending' ? {} : mode === 'excluded' ? { isCFE: false } :
         { fiscal: { ...fiscal, cfeType: template.compliance.cfeType } });
       await open();

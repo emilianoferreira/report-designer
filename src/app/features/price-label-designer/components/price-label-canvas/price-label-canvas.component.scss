@@ -14,42 +14,39 @@
 }
 
 .canvas-toolbar {
-  height: 44px;
-  min-height: 44px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 0 12px;
-  background: #ffffff;
-  border-bottom: 1px solid #d9dee3;
+  gap: var(--designer-space-2);
+  padding: var(--designer-space-1) var(--designer-space-3);
+  background: var(--designer-surface);
+  border-bottom: 1px solid var(--designer-border);
 }
 
 .toolbar-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--designer-space-1);
 }
 
 .toolbar-btn {
-  width: 30px;
-  height: 28px;
-  border: 1px solid #c9d1d9;
-  border-radius: 5px;
-  background: #fff;
-  color: #424242;
-  font-weight: 700;
-  cursor: pointer;
+  @include theme.action;
+  @include theme.secondary-action;
+  min-height: var(--designer-control-compact);
+  padding-inline: 6px;
+  white-space: nowrap;
 
-  &:hover {
-    background: #f3f6f8;
+  &.active {
+    color: var(--designer-brand-dark);
+    background: var(--designer-tint);
+    border-color: var(--designer-brand);
   }
 }
 
-.zoom-label,
-.toolbar-readout {
-  font-size: 12px;
-  color: #455a64;
+.zoom-label {
+  font-size: var(--designer-font-meta);
+  font-variant-numeric: tabular-nums;
+  color: var(--designer-muted);
 }
 
 .canvas-scroll {
@@ -157,10 +154,6 @@
 .label-surface { margin: 0 auto; }
 .barcode-content { display: block; }
 
-.canvas-toolbar { height: auto; flex-wrap: wrap; padding: 8px 12px; justify-content: flex-start; gap: 8px; }
-.precision-controls .toolbar-btn { width: auto; padding: 0 7px; font-size: 11px; }
-.toolbar-btn.active { color: var(--designer-brand); background: var(--designer-tint); border-color: #ba68c8; }
-.toolbar-readout { margin-left: auto; }
 .measurement-frame { position: relative; flex-shrink: 0; margin: 0 auto; align-self: flex-start; }
 .measurement-frame.with-rulers { padding: 22px 0 0 22px; }
 .ruler { position: absolute; background: #f7f7f7; color: #616161; font-size: 9px; pointer-events: none; overflow: hidden; }

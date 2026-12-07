@@ -52,6 +52,7 @@ const assert = require('node:assert/strict');
       professionalSecrecy: false, receiverSectorException: false, exportOperation: false, currency: 'UYU', totalAmount: '100', totalPayable: '100',
       references: [{ global: false, cfeType: 111, cfeTypeName: 'e-Factura', series: 'A', number: '123' }], referencesComplete: true } };
     await page.goto('http://feedback.test/designer/content-feedback');
+    await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
     const panel = page.locator('app-design-validation');
     await panel.locator('input[type=file]').setInputFiles({ name: 'content.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)) });
     await expect(panel.getByRole('status')).toContainText('Actualizado', { timeout: 15000 });
