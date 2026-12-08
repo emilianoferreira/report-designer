@@ -235,6 +235,7 @@ const assert = require('node:assert/strict');
     check.sections.header.elements = [overlapA, overlapB];
     row.template_json.template = check;
     await page.reload();
+    await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
     const panel = page.locator('app-design-validation');
     await panel.getByLabel('Escenario de validación', { exact: true }).selectOption('fiscal-single');
     await expect(panel).toContainText('Contenido superpuesto', { timeout: 15000 });

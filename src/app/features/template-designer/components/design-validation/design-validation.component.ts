@@ -157,10 +157,20 @@ export class DesignValidationComponent {
     this.session.select(mode);
   }
 
+  focusHeading(): void {
+    this.heading()?.nativeElement.focus();
+  }
+
+  focusViolations(): void {
+    this.selectedOnly.set(false);
+    this.filter.set('violations');
+    this.focusHeading();
+  }
+
   focusSelected(): void {
     this.selectedOnly.set(true);
     this.filter.set('all');
-    this.heading()?.nativeElement.focus();
+    this.focusHeading();
   }
 
   locate(row: ProjectedFiscalFinding, element: RuleResult['elements'][number]): void {

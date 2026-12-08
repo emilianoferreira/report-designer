@@ -40,6 +40,7 @@ const near = (actual, expected, tolerance=.25) => assert.ok(Math.abs(actual-expe
         }).observe(document, { childList: true, subtree: true });
       });
       await page.goto('http://review.test/designer/interaction');
+      await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
       await page.locator('app-design-validation').getByLabel('Escenario de validación',{exact:true}).selectOption('multi');
       const canvas=page.frameLocator('iframe[title="Lienzo con datos"]');
       const hit=id=>page.locator('[data-element-id="'+id+'"]');

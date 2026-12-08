@@ -1089,15 +1089,8 @@ export class DesignCanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     e.stopPropagation();
 
     const el = this.scrollArea.nativeElement;
-    const rect = el.getBoundingClientRect();
-
-    // Cursor position relative to the scroll container viewport
-    const cursorX = e.clientX - rect.left;
-    const cursorY = e.clientY - rect.top;
-
-    // Cursor position in the content (accounting for current scroll + zoom)
-    const contentX = (el.scrollLeft + cursorX);
-    const contentY = (el.scrollTop + cursorY);
+    const sheet = this.canvasPage.nativeElement;
+    const before = sheet.getBoundingClientRect();
 
     // Calculate new zoom
     const oldZoom = this.zoom;
@@ -1114,11 +1107,12 @@ export class DesignCanvasComponent implements OnInit, OnDestroy, AfterViewInit {
     this.zoom = newZoom;
     this.cdr.markForCheck();
 
-    // Adjust scroll so the point under the cursor stays in the same viewport position
-    // After zoom, the content point that was at contentX,contentY is now at contentX*scale, contentY*scale
+    // The sheet origin can move when it fits the centered workspace.
     requestAnimationFrame(() => {
-      el.scrollLeft = contentX * scale - cursorX;
-      el.scrollTop = contentY * scale - cursorY;
+      if (!sheet.isConnected) return;
+      const after = sheet.getBoundingClientRect();
+      el.scrollLeft += after.left + (e.clientX - before.left) * scale - e.clientX;
+      el.scrollTop += after.top + (e.clientY - before.top) * scale - e.clientY;
     });
   }
 

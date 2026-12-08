@@ -46,6 +46,7 @@ async function demonstratePersistedRecipe(page, origin, id, paper) {
   await page.reload();
   await expect(height).toHaveValue(String(initial));
 
+  await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
   const panel = page.locator('app-design-validation');
   const server = panel.locator('.server-validation');
   await server.locator('summary').click();

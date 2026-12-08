@@ -20,6 +20,7 @@ export async function checkGuidedETicket80(page, origin) {
   assert.equal(mold.template_json.template.metadata.fiscalOrigin.profile, 'uy-eticket-80');
   await expect(page).toHaveURL(origin + '/designer/' + mold.id);
   await page.reload();
+  await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
   await expect(page.getByLabel('Escenario de validación', { exact: true })).toHaveValue('fiscal-single');
   await expect(page.locator('app-design-validation')).toContainText('Sin fallos que bloqueen la impresión');
   await page.getByRole('button', { name: 'Vista Previa', exact: true }).click();

@@ -4,9 +4,9 @@
   <div class="preview-toolbar">
     <div class="toolbar-row">
       <div class="toolbar-group">
-        <button class="toolbar-btn" (click)="zoomOut()">−</button>
+        <button class="toolbar-btn" (click)="zoomOut()" aria-label="Alejar la vista previa">−</button>
         <span class="zoom-label">{{ (zoom * 100) | number:'1.0-0' }}%</span>
-        <button class="toolbar-btn" (click)="zoomIn()">+</button>
+        <button class="toolbar-btn" (click)="zoomIn()" aria-label="Acercar la vista previa">+</button>
       </div>
 
       <div class="toolbar-group">
@@ -20,24 +20,26 @@
 
       <div class="toolbar-group">
         <span class="toolbar-label">Vista:</span>
-        <button class="toolbar-btn" [class.active]="viewMode === 'render'" (click)="setViewMode('render')">Render</button>
-        <button class="toolbar-btn" [class.active]="viewMode === 'html'"   (click)="setViewMode('html')">HTML</button>
-        <button class="toolbar-btn" [class.active]="viewMode === 'json'"   (click)="setViewMode('json')">JSON</button>
+        <button class="toolbar-btn" [class.active]="viewMode === 'render'" [attr.aria-pressed]="viewMode === 'render'" (click)="setViewMode('render')">Render</button>
+        <button class="toolbar-btn" [class.active]="viewMode === 'html'" [attr.aria-pressed]="viewMode === 'html'" (click)="setViewMode('html')">HTML</button>
+        <button class="toolbar-btn" [class.active]="viewMode === 'json'" [attr.aria-pressed]="viewMode === 'json'" (click)="setViewMode('json')">JSON</button>
       </div>
 
       <details class="output-options">
         <summary class="toolbar-btn">Descargar o copiar</summary>
-        <div class="toolbar-group">
-          <span class="toolbar-label">Descargar</span>
-          <button class="toolbar-btn" (click)="exportHtmlRendered()" [disabled]="!outputReady" title="Descargar HTML con datos resueltos">HTML render</button>
-          <button class="toolbar-btn" (click)="exportHtmlTemplate()" title="Exportar directivas. Los controles del navegador no validan la salida ejecutada por Zureo.">HTML z-code</button>
-          <button class="toolbar-btn" (click)="exportJson()" title="Descargar la definición del template como JSON">JSON</button>
-        </div>
-        <div class="toolbar-group">
-          <span class="toolbar-label">Copiar</span>
-          <button class="toolbar-btn" (click)="copyHtmlRendered()" [disabled]="!outputReady" title="Copiar HTML con datos resueltos al portapapeles">HTML render</button>
-          <button class="toolbar-btn" (click)="copyHtmlTemplate()" title="Copiar HTML z-code al portapapeles">HTML z-code</button>
-          <button class="toolbar-btn" (click)="copyJson()" title="Copiar la definición del template (JSON) al portapapeles">JSON</button>
+        <div class="output-menu">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Descargar</span>
+            <button class="toolbar-btn" (click)="exportHtmlRendered()" [disabled]="!outputReady" title="Descargar HTML con datos resueltos">HTML render</button>
+            <button class="toolbar-btn" (click)="exportHtmlTemplate()" title="Exportar directivas. Los controles del navegador no validan la salida ejecutada por Zureo.">HTML z-code</button>
+            <button class="toolbar-btn" (click)="exportJson()" title="Descargar la definición del template como JSON">JSON</button>
+          </div>
+          <div class="toolbar-group">
+            <span class="toolbar-label">Copiar</span>
+            <button class="toolbar-btn" (click)="copyHtmlRendered()" [disabled]="!outputReady" title="Copiar HTML con datos resueltos al portapapeles">HTML render</button>
+            <button class="toolbar-btn" (click)="copyHtmlTemplate()" title="Copiar HTML z-code al portapapeles">HTML z-code</button>
+            <button class="toolbar-btn" (click)="copyJson()" title="Copiar la definición del template (JSON) al portapapeles">JSON</button>
+          </div>
         </div>
       </details>
       @if (copyStatus !== 'idle') {
@@ -46,6 +48,8 @@
           {{ copyStatusMessage }}
         </span>
       }
+      <button class="toolbar-btn primary" (click)="printPreview()" [disabled]="printing || !!paginationPending"
+        aria-describedby="report-output-summary">Imprimir prueba</button>
     </div>
   </div>
   <div class="print-summary">
@@ -55,90 +59,99 @@
       {{ draft ? 'Borrador con cambios sin guardar' : 'Versión guardada' }} · {{ paperSummary }}
       @if (outputReady) { · {{ pageCount }} {{ pageCount === 1 ? 'página' : 'páginas' }} }
     </p>
-    <button class="toolbar-btn primary" (click)="printPreview()" [disabled]="printing || !!paginationPending"
-      aria-describedby="report-output-summary">Imprimir prueba</button>
+    @if (viewMode === 'render' && pageCount > 0) {
+      <nav class="page-navigation" aria-label="Páginas del comprobante">
+        <span role="status" tabindex="-1" #pageStatus>Página {{ currentPage }} de {{ pageCount }}</span>
+        @if (pageCount > 1) {
+          <button class="toolbar-btn" (click)="showPage(currentPage - 1)" [disabled]="currentPage === 1">Página anterior</button>
+          <button class="toolbar-btn" (click)="showPage(currentPage + 1)" [disabled]="currentPage === pageCount">Página siguiente</button>
+        }
+      </nav>
+    }
   </div>
-  @if (viewMode === 'render' && pageCount > 0) {
-    <nav class="renderer-context" aria-label="Páginas del comprobante">
-      <span role="status" tabindex="-1" #pageStatus>Página {{ currentPage }} de {{ pageCount }}</span>
-      @if (pageCount > 1) {
-        <button class="toolbar-btn" (click)="showPage(currentPage - 1)" [disabled]="currentPage === 1">Página anterior</button>
-        <button class="toolbar-btn" (click)="showPage(currentPage + 1)" [disabled]="currentPage === pageCount">Página siguiente</button>
-      }
-    </nav>
-  }
 
-  <!-- Preview content — switches by viewMode -->
-  @if (printMessage) { <p class="renderer-context" role="alert">{{ printMessage }}</p> }
+  @if (printMessage) { <p class="preview-notice error" role="alert">{{ printMessage }}</p> }
   @if (paginationPending) {
-    <p class="renderer-context" role="status">Saltos de página pendientes. {{ paginationPending }}</p>
+    <p class="preview-notice warning" role="status">Saltos de página pendientes. {{ paginationPending }}</p>
   }
-  <p class="renderer-context">El informe corresponde a impresión desde el navegador. La salida de las directivas HTML z-code requiere validación en Zureo.</p>
-  @if (reportPending) { <p class="renderer-context" role="status">Preparando salida de impresión…</p> }
+  @if (reportPending) { <p class="preview-notice" role="status">Preparando salida de impresión…</p> }
   @if (!reportPending && !previewReady) {
     <button class="toolbar-btn" type="button" (click)="renderPreview()">Reintentar preparación</button>
   }
-  @if (renderedReport; as report) {
-    <details #printValidation class="renderer-context">
-      <summary>Validación de impresión · {{ report.status === 'violations' ? 'Hallazgos detectados' : 'Cobertura incompleta' }}</summary>
-      <p>{{ validation?.scenario$?.value === 'json' ? 'Datos JSON importados en memoria.' : 'Escenario de ejemplo.' }} Se evalúa únicamente esta salida.</p>
-      @if (feedback; as currentFeedback) {
-        <app-validation-feedback [feedback]="currentFeedback" mode="preview" (locate)="locateFinding($event)" (preview)="showFindingPage($event)" />
-      }
-      @for (result of report.results; track $index) {
-        @if (!isContentFinding(result) && result.status !== 'pending') {
-          <p><strong>{{ result.id }} · {{ result.title }} · {{ ruleLabels[result.status] }}</strong><br>
-            @if (result.category === 'technical') { <span>Diagnóstico técnico · </span> }
-            {{ result.message }} {{ result.action }}
-            @if (result.source) { <a [href]="fiscalReferenceUrl(result.source, result.reference)" target="_blank" rel="noopener noreferrer">{{ result.reference }}</a> }
-            @for (element of result.elements; track $index) {
-              <button type="button" (click)="locateFinding(element)">Ir al elemento</button>
-            }
-          </p>
-          @if (result.category === 'normative') {
-            <app-fiscal-advice [ruleId]="result.id" [status]="result.status" />
+  <div class="preview-diagnostics" [class.has-blockers]="feedback?.state === 'block'">
+    @if (renderedReport; as report) {
+      <details #printValidation class="renderer-context print-validation" name="report-preview-details">
+        <summary>
+          Validación de impresión ·
+          @if (feedback?.state === 'block') {
+            <strong>Impresión bloqueada ({{ feedback?.blockingCount }})</strong>
+          } @else {
+            {{ report.status === 'violations' ? 'Hallazgos detectados' : 'Cobertura incompleta' }}
           }
+        </summary>
+        <p>{{ validation?.scenario$?.value === 'json' ? 'Datos JSON importados en memoria.' : 'Escenario de ejemplo.' }} Se evalúa únicamente esta salida.</p>
+        @if (feedback; as currentFeedback) {
+          <app-validation-feedback [feedback]="currentFeedback" mode="preview" (locate)="locateFinding($event)" (preview)="showFindingPage($event)" />
         }
-      }
-      <details>
-        <summary>Controles pendientes</summary>
         @for (result of report.results; track $index) {
-          @if (!isContentFinding(result) && result.status === 'pending') { <p>{{ result.id }} · {{ result.title }} · {{ result.message }}
-            @if (result.source) { <a [href]="fiscalReferenceUrl(result.source, result.reference)" target="_blank" rel="noopener noreferrer">{{ result.reference }}</a> }
-          </p>
+          @if (!isContentFinding(result) && result.status !== 'pending') {
+            <p><strong>{{ result.id }} · {{ result.title }} · {{ ruleLabels[result.status] }}</strong><br>
+              @if (result.category === 'technical') { <span>Diagnóstico técnico · </span> }
+              {{ result.message }} {{ result.action }}
+              @if (result.source) { <a [href]="fiscalReferenceUrl(result.source, result.reference)" target="_blank" rel="noopener noreferrer">{{ result.reference }}</a> }
+              @for (element of result.elements; track $index) {
+                <button type="button" (click)="locateFinding(element)">Ir al elemento</button>
+              }
+            </p>
             @if (result.category === 'normative') {
               <app-fiscal-advice [ruleId]="result.id" [status]="result.status" />
             }
           }
         }
-      </details>
-    </details>
-  }
-  @if (renderEvidence; as evidence) {
-    <details class="renderer-context" data-print-preparation>
-      <summary>Preparación de la vista previa · {{ previewReady ? 'carga finalizada' : 'carga pendiente' }}</summary>
-      <p>Observaciones de generación y recursos. No constituyen una evaluación normativa.</p>
-      @for (diagnostic of evidence.diagnostics; track $index) { <p>{{ diagnostic.message }}</p> }
-    </details>
-  }
-  @if (showFiscalContext && fiscalContext; as context) {
-    <details class="fiscal-context">
-      <summary>Contexto fiscal de los datos de ejemplo · sin evaluación normativa</summary>
-      <p>El perfil del molde no completa los datos que faltan en el ejemplo. Estos datos no se guardan en el molde.</p>
-      <ul>
-        @for (field of fiscalContextFields; track field.key) {
-          <li>{{ field.label }}:
-            @switch (context.facts[field.key].state) {
-              @case ('known') { Informado }
-              @case ('unknown') { Desconocido }
-              @case ('conflict') { En conflicto }
+        <details>
+          <summary>Controles pendientes</summary>
+          @for (result of report.results; track $index) {
+            @if (!isContentFinding(result) && result.status === 'pending') { <p>{{ result.id }} · {{ result.title }} · {{ result.message }}
+              @if (result.source) { <a [href]="fiscalReferenceUrl(result.source, result.reference)" target="_blank" rel="noopener noreferrer">{{ result.reference }}</a> }
+            </p>
+              @if (result.category === 'normative') {
+                <app-fiscal-advice [ruleId]="result.id" [status]="result.status" />
+              }
             }
-          </li>
-        }
-      </ul>
-      @for (diagnostic of context.diagnostics; track $index) { <p>{{ diagnostic.message }}</p> }
+          }
+        </details>
+      </details>
+    }
+    @if (renderEvidence; as evidence) {
+      <details class="renderer-context" name="report-preview-details" data-print-preparation>
+        <summary>Preparación de la vista previa · {{ previewReady ? 'carga finalizada' : 'carga pendiente' }}</summary>
+        <p>Observaciones de generación y recursos. No constituyen una evaluación normativa.</p>
+        @for (diagnostic of evidence.diagnostics; track $index) { <p>{{ diagnostic.message }}</p> }
+      </details>
+    }
+    @if (showFiscalContext && fiscalContext; as context) {
+      <details class="fiscal-context" name="report-preview-details">
+        <summary>Contexto fiscal de los datos de ejemplo · sin evaluación normativa</summary>
+        <p>El perfil del molde no completa los datos que faltan en el ejemplo. Estos datos no se guardan en el molde.</p>
+        <ul>
+          @for (field of fiscalContextFields; track field.key) {
+            <li>{{ field.label }}:
+              @switch (context.facts[field.key].state) {
+                @case ('known') { Informado }
+                @case ('unknown') { Desconocido }
+                @case ('conflict') { En conflicto }
+              }
+            </li>
+          }
+        </ul>
+        @for (diagnostic of context.diagnostics; track $index) { <p>{{ diagnostic.message }}</p> }
+      </details>
+    }
+    <details class="output-context" name="report-preview-details">
+      <summary>Alcance de la salida</summary>
+      <p>El informe corresponde a impresión desde el navegador. La salida de las directivas HTML z-code requiere validación en Zureo.</p>
     </details>
-  }
+  </div>
   <div class="preview-body">
     <div
       class="preview-frame-wrapper"
