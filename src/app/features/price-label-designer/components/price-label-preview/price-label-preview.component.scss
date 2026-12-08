@@ -32,7 +32,7 @@
 }
 
 .driver-settings { margin: 8px 12px; font-size: 13px; }
-.output-summary { flex: 1 1 22rem; margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.output-summary { margin: 0; font-size: var(--designer-font-meta); overflow-wrap: anywhere; }
 .output-status:not(:empty) { padding: 4px 12px; }
 .editor-diagnostics { max-height: 12rem; overflow: auto; flex-shrink: 0; padding: 0 12px; }
 
@@ -106,4 +106,112 @@ pre {
 
 .inactive-sheet { position: fixed; left: -100000px; visibility: hidden; pointer-events: none; }
 nav { display:flex; gap:12px; align-items:center; padding:8px; }
-section[aria-label="Diagnóstico del lote"] { max-height:min(170px, 25vh); overflow:auto; padding:8px 16px; flex-shrink:0; }
+
+.editor-preview, .batch-preview {
+  .preview-toolbar, nav {
+    padding: var(--designer-space-1) var(--designer-space-3);
+    background: var(--designer-surface);
+    border-bottom: 1px solid var(--designer-border);
+  }
+
+  .preview-toolbar {
+    min-height: 0;
+    justify-content: flex-start;
+    > .toolbar-group:last-child { margin-inline-start: auto; }
+  }
+
+  nav {
+    min-height: var(--designer-control-default);
+    justify-content: flex-end;
+    color: var(--designer-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .toolbar-group, nav { gap: var(--designer-space-1); flex-wrap: wrap; }
+
+  button {
+    @include theme.action;
+    @include theme.secondary-action;
+    min-height: var(--designer-control-compact);
+    padding-inline: var(--designer-space-2);
+
+    &.active {
+      background: var(--designer-tint);
+      color: var(--designer-brand-dark);
+      border-color: var(--designer-brand);
+    }
+  }
+
+  .print-action {
+    @include theme.filled-action(var(--designer-brand), var(--designer-brand-dark));
+  }
+
+  .preview-body { padding: var(--designer-space-4); }
+}
+
+.batch-preview {
+  .output-summary, .validation-status, .diagnostic-heading {
+    padding: var(--designer-space-2) var(--designer-space-3);
+    background: var(--designer-surface);
+    border-bottom: 1px solid var(--designer-border);
+    color: var(--designer-muted);
+  }
+
+  .validation-status { margin: 0; color: var(--designer-info); }
+
+  .batch-diagnostics {
+    flex-shrink: 0;
+    background: var(--designer-surface);
+    font-size: var(--designer-font-meta);
+  }
+
+  .diagnostic-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--designer-space-1) var(--designer-space-3);
+  }
+
+  h3, h4, .diagnostic-issue p { margin: 0; }
+  h3 { color: var(--designer-text); font-size: var(--designer-font-control); }
+
+  .blocking-summary, .warning-summary {
+    padding: 2px var(--designer-space-2);
+    border-radius: var(--designer-radius-control);
+  }
+
+  .blocking-summary {
+    color: var(--designer-danger);
+    background: var(--designer-danger-tint);
+  }
+
+  .warning-summary {
+    color: var(--designer-warning);
+    background: var(--designer-warning-tint);
+  }
+
+  .diagnostic-list {
+    max-height: min(140px, 20vh);
+    overflow: auto;
+    padding-inline: var(--designer-space-3);
+    border-bottom: 1px solid var(--designer-border);
+    &:focus-visible { @include theme.focus-ring; outline-offset: -2px; }
+  }
+
+  .diagnostic-article {
+    padding-block: var(--designer-space-2);
+    &:not(:last-child) { border-bottom: 1px solid var(--designer-border); }
+  }
+
+  .diagnostic-issue {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--designer-space-1) var(--designer-space-2);
+    margin-top: var(--designer-space-1);
+    overflow-wrap: anywhere;
+
+    p { color: var(--designer-warning); }
+    .issue-error { color: var(--designer-danger); }
+  }
+}

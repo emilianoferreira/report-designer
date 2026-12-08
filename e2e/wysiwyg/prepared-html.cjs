@@ -74,6 +74,7 @@ async function checkTicketDescriptions(page, browser, width) {
   let shortHeight;
   for (const { name, multiline } of cases) {
     await button(page, 'Diseño').click();
+    await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
     await page.locator('app-design-validation input[type="file"]').setInputFiles({
       name: 'ticket-description.json', mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify({ invoice: {}, company: {}, Total: 122, isImpIncluidos: true,
@@ -202,6 +203,7 @@ async function compareOutputs(page, browser, width, view, articles) {
         await expect(page.locator('#report-output-summary')).toContainText('CFE ficticio · 5 artículos');
         await button(page, 'Diseño').click();
         await expect(page.getByLabel('Escenario de validación')).toHaveValue('fiscal-multi');
+        await page.getByRole('button', { name: 'Herramientas', exact: true }).click();
         const height = page.locator('#report-section-height');
         await height.fill('19');
         await height.press('Tab');

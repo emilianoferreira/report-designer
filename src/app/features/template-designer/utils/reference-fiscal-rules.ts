@@ -5,7 +5,7 @@ import { fiscalFieldFact, printedCurrencyCode } from './fiscal-field-evidence';
 import { supportsFiscalBrowserRules } from './fiscal-context';
 import { comparePrintedAmount } from './amount-fiscal-rules';
 import { observePrintedFields, PrintedFieldObservation } from './printed-field-observations';
-import { CFE_FORMAT_SOURCE } from './fiscal-rule-catalogue';
+import { NOTES_REFERENCE, CFE_FORMAT_SOURCE } from './fiscal-rule-catalogue';
 import { RuleResult } from './static-fiscal-rules';
 
 const known = (context: ValidationContext, path: string): unknown => {
@@ -133,7 +133,7 @@ export function evaluateReferencePrint(context: ValidationContext, doc: Document
       id: ruleId, ruleId, findingId: `${ruleId}:${identity}:page:${page ?? 'document'}`, title, status, message, category,
       fieldPath: identity.match(/^references\.\d+(?:\.[A-Za-z]+)?/)?.[0],
       severity: status === 'fail' ? 'error' : 'info', output: 'browser', page, source: category === 'normative' ? CFE_FORMAT_SOURCE : '',
-      reference: 'Zona F y representación impresa: referencias', evidenceIds: contents.map(c => c.instanceId),
+      reference: NOTES_REFERENCE, evidenceIds: contents.map(c => c.instanceId),
       elements: contents.flatMap(c => c.elementId && ['header', 'detail', 'footer'].includes(c.section ?? '') ? [{ id: c.elementId, section: c.section as 'header' | 'detail' | 'footer' }] : []),
       action: 'Revisar cada referencia y su origen; no fusionar documentos ni completar identificaciones por inferencia.' });
   add('REF-NEED', 'need', 'Obligatoriedad de referencias', 'pending', plan.needed === 'required' ?

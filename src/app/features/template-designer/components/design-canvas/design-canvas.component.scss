@@ -1,3 +1,5 @@
+@use '../../../../shared/styles/designer-theme' as theme;
+
 /**
  * Design Canvas Styles
  * A4 page rendering with rulers, grid, sections, and margins
@@ -32,11 +34,11 @@ $margin-color: rgba(255, 0, 0, 0.08);
 .canvas-toolbar {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 6px 12px;
-  background: #fafafa;
-  border-bottom: 1px solid #e0e0e0;
-  min-height: 36px;
+  flex-wrap: wrap;
+  gap: var(--designer-space-2);
+  padding: var(--designer-space-1) var(--designer-space-3);
+  background: var(--designer-surface);
+  border-bottom: 1px solid var(--designer-border);
 }
 
 .toolbar-group {
@@ -46,27 +48,16 @@ $margin-color: rgba(255, 0, 0, 0.08);
 }
 
 .toolbar-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
-  background: #fff;
-  cursor: pointer;
-  font-size: 12px;
-  color: #424242;
-  transition: all 0.15s;
-
-  &:hover {
-    background: #f0f0f0;
-    border-color: #bbb;
-  }
+  @include theme.action;
+  @include theme.secondary-action;
+  min-height: var(--designer-control-compact);
+  padding-inline: 6px;
+  white-space: nowrap;
 
   &.active {
-    background: #F3E5F5;
-    border-color: #4b0534;
-    color: #66164b;
+    background: var(--designer-tint);
+    border-color: var(--designer-brand);
+    color: var(--designer-brand-dark);
   }
 }
 
@@ -82,7 +73,6 @@ $margin-color: rgba(255, 0, 0, 0.08);
   width: 1px;
   height: 20px;
   background: #d0d0d0;
-  margin: 0 4px;
 }
 
 .toolbar-label {
@@ -98,10 +88,11 @@ $margin-color: rgba(255, 0, 0, 0.08);
 
 .toolbar-select {
   padding: 3px 6px;
-  border: 1px solid #d0d0d0;
+  border: 1px solid var(--designer-control-border);
   border-radius: 4px;
   background: #fff;
-  font-size: 11px;
+  font-size: var(--designer-font-meta);
+  min-height: var(--designer-control-compact);
   color: #424242;
   cursor: pointer;
   outline: none;
@@ -114,7 +105,7 @@ $margin-color: rgba(255, 0, 0, 0.08);
 .toolbar-input {
   width: 50px;
   padding: 3px 4px;
-  border: 1px solid #d0d0d0;
+  border: 1px solid var(--designer-control-border);
   border-radius: 4px;
   background: #fff;
   font-size: 11px;
@@ -146,6 +137,10 @@ $margin-color: rgba(255, 0, 0, 0.08);
   min-height: 0;
   background: $canvas-bg;
   position: relative;
+}
+
+.ruler-horizontal, .canvas-body {
+  margin-inline-start: max(0px, calc((100% - var(--canvas-sheet-width) - 80px) / 2));
 }
 
 // ─── Rulers ───
@@ -388,28 +383,53 @@ $margin-color: rgba(255, 0, 0, 0.08);
   .section-area, .grid-overlay, .margin-indicator, .smart-guide-line { display: none; }
 }
 
-.surface-inspection {
-  padding: 8px 12px;
-  max-height: 190px;
-  overflow: auto;
-  flex-shrink: 0;
-  background: #fff;
-  font-size: 12px;
-  border-bottom: 1px solid #ddd;
-  p { margin: 4px 0; }
-  summary { cursor: pointer; padding: 4px 0; }
+.canvas-diagnostics, .surface-inspection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--designer-space-1) var(--designer-space-3);
 }
+
+.canvas-diagnostics {
+  padding: var(--designer-space-1) var(--designer-space-3);
+  flex-shrink: 0;
+  background: var(--designer-surface);
+  border-bottom: 1px solid var(--designer-border);
+  font-size: var(--designer-font-meta);
+
+  p { margin: 0; }
+  details[open] { flex: 1 1 100%; }
+  summary {
+    padding: 5px 4px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .has-findings > summary { color: var(--designer-warning); }
+  details > p { margin: 0 0 var(--designer-space-1); }
+}
+
+.surface-inspection {
+  flex: 1;
+  min-width: 0;
+  > p { padding-block: 5px; }
+}
+
+:is(button, summary, input, select):focus-visible {
+  @include theme.focus-ring;
+}
+
 .observation-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--designer-space-1);
+  max-height: min(9rem, 20vh);
+  overflow: auto;
+  padding: var(--designer-space-1);
   button {
+    @include theme.action;
+    @include theme.secondary-action;
     text-align: left;
-    padding: 4px 8px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    background: #fff;
-    cursor: pointer;
+    min-height: var(--designer-control-compact);
   }
 }
 .sheet-boundary, .generated-outline, .warning-outline {
@@ -437,4 +457,18 @@ $margin-color: rgba(255, 0, 0, 0.08);
 .warning-outline { border: 2px dashed #b75b06; }
 .canvas-page.comparing {
   .sheet-boundary, .generated-outline, .warning-outline { display: none; }
+}
+
+.guide-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--designer-space-2) var(--designer-space-4);
+  padding: var(--designer-space-1);
+  label { display: inline-flex; align-items: center; }
+}
+.dgi-zone {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed #315d9d;
+  pointer-events: none;
 }

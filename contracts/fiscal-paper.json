@@ -1,0 +1,12 @@
+{
+  "catalogueVersion": "stage-0.3",
+  "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+  "reference": "p. 79",
+  "sheet": {
+    "minShortMm": 57,
+    "minLongMm": 150,
+    "maxShortMm": 216,
+    "maxLongMm": 356
+  },
+  "roll": { "minWidthMm": 57 }
+}

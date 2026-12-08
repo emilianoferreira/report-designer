@@ -1,0 +1,7 @@
+36019d8 DGI: incorpora el dictamen estructural en ASP.NET Core
+3e6a6e6 DGI: agrega guías y correcciones de distribución
+6b494ae DGI: agrega el molde base e-Ticket de 80 mm
+2476402 DGI: restaura el sello QR con validación y deshacer
+0d81084 DGI: agrega el molde base guiado de e-Factura A4
+7d3fd93 DGI: integra el asistente reactivo en el diseñador
+016c39a DGI: catálogo, trazabilidad y línea base del asistente

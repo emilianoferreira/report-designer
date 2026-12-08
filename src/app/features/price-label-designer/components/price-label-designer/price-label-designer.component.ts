@@ -232,6 +232,15 @@ export class PriceLabelDesignerComponent implements OnInit, OnDestroy {
     this.viewMode = mode;
   }
 
+  togglePrintSettings(panel: HTMLElement, trigger: HTMLButtonElement): void {
+    this.settingsOpen = !this.settingsOpen || this.rightPanelCollapsed;
+    this.rightPanelCollapsed = false;
+    afterNextRender(() => {
+      const target = this.settingsOpen ? panel : trigger;
+      if (target.isConnected) target.focus({ preventScroll: true });
+    }, { injector: this.injector });
+  }
+
   selectSimulation(index: number): void {
     const simulation = this.simulations[index];
     if (!simulation) return;
@@ -242,6 +251,7 @@ export class PriceLabelDesignerComponent implements OnInit, OnDestroy {
   returnToElement(id: string): void {
     if (!this.canEdit || !this.template.elements.some(element => element.id === id)) return;
     this.selectElement(id);
+    this.settingsOpen = false;
     this.rightPanelCollapsed = false;
     this.setViewMode('design');
     afterNextRender(() => this.canvas?.focusSurface(), { injector: this.injector });

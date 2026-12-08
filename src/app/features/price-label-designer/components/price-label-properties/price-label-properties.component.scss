@@ -9,8 +9,7 @@
 .properties-panel {
   height: 100%;
   overflow-y: auto;
-  background: #ffffff;
-  border-left: 1px solid #e0e0e0;
+  background: var(--designer-surface);
   padding: 0;
 }
 
@@ -20,7 +19,8 @@
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #edf0f2;
+  border-bottom: 1px solid var(--designer-border);
+  background: var(--designer-background);
 
   h2 {
     margin: 6px 0 0 0;
@@ -35,10 +35,9 @@
   padding: 3px 7px;
   border-radius: 5px;
   background: var(--designer-tint);
-  color: var(--designer-brand);
-  font-size: 11px;
+  color: var(--designer-brand-dark);
+  font-size: var(--designer-font-meta);
   font-weight: 700;
-  text-transform: uppercase;
 }
 
 .panel-actions,
@@ -49,7 +48,7 @@
 
 .icon-btn,
 .button-row button {
-  border: 1px solid #c9d1d9;
+  border: 1px solid var(--designer-control-border);
   border-radius: 5px;
   background: #fff;
   color: #424242;
@@ -76,14 +75,13 @@
 
 .panel-section {
   padding: 14px 0;
-  border-bottom: 1px solid #edf0f2;
+  border-bottom: 1px solid var(--designer-border);
 
   h3 {
     margin: 0 0 10px 0;
     font-size: 12px;
     font-weight: 800;
     color: #546e7a;
-    text-transform: uppercase;
   }
 }
 
@@ -94,7 +92,7 @@ label {
   margin-bottom: 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #616161;
+  color: var(--designer-muted);
 }
 
 .binding-advanced {
@@ -111,7 +109,7 @@ input,
 select,
 textarea {
   width: 100%;
-  border: 1px solid #cfd8dc;
+  border: 1px solid var(--designer-control-border);
   border-radius: 5px;
   padding: 7px 8px;
   font: inherit;
@@ -152,18 +150,13 @@ textarea {
 }
 
 .empty-state {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   text-align: center;
-  color: #607d8b;
-  padding: 20px;
+  color: var(--designer-muted);
+  padding: var(--designer-space-6) var(--designer-space-4);
 
   h2 {
     margin: 0 0 8px 0;
-    color: #37474f;
+    color: var(--designer-text);
     font-size: 16px;
   }
 
@@ -176,12 +169,11 @@ textarea {
 
 .panel-header { padding: 12px; align-items: center; }
 .panel-header h2 { font-size: 12px; font-weight: 500; margin: 6px 0 0; overflow-wrap: anywhere; }
-.type-badge { font-size: 10px; }
 .panel-section { padding: 12px; }
-.panel-section h3 { font-size: 10px; font-weight: 600; color: #757575; }
-label { font-size: 11px; font-weight: 500; }
+.panel-section h3 { font-size: var(--designer-font-meta); font-weight: 600; color: var(--designer-muted); }
+label { font-size: var(--designer-font-meta); font-weight: 500; }
 input, select, textarea { padding: 5px 7px; border-radius: 4px; }
-.tabs { display: flex; border-bottom: 1px solid #e0e0e0; }
-.tabs button { flex: 1; padding: 9px 4px; border: 0; border-bottom: 2px solid transparent; background: white; color: #757575; font-size: 12px; }
-.tabs button.active { color: var(--designer-brand); border-bottom-color: var(--designer-brand); background: #faf5f8; }
+.tabs { display: flex; border-bottom: 1px solid var(--designer-border); }
+.tabs button { flex: 1; padding: 8px 4px; border: 0; border-bottom: 2px solid transparent; background: var(--designer-surface); color: var(--designer-muted); font-size: var(--designer-font-meta); }
+.tabs button.active { color: var(--designer-brand-dark); border-bottom-color: var(--designer-brand); font-weight: 600; }
 .icon-btn { width: 28px; height: 28px; padding: 0; font-size: 16px; }

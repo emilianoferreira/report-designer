@@ -35,6 +35,7 @@ export class TemplateListComponent implements OnInit, OnDestroy {
   showForm = false;
   editingMold: TemplateMold | null = null;
   confirmDeleteId: string | null = null;
+  private deleteOpener?: HTMLButtonElement;
   private reportToDelete?: TemplateMold;
   private metadataRevision?: number;
   labelToDelete?: { name: string; revision: number };
@@ -196,7 +197,8 @@ export class TemplateListComponent implements OnInit, OnDestroy {
     }
   }
 
-  requestDelete(mold: TemplateMold): void {
+  requestDelete(mold: TemplateMold, opener?: HTMLButtonElement): void {
+    this.deleteOpener = opener;
     this.labelToDelete = undefined;
     this.reportToDelete = mold;
     this.confirmDeleteId = mold.id;
@@ -214,7 +216,7 @@ export class TemplateListComponent implements OnInit, OnDestroy {
     finally { this.labelActionPending = false; this.cdr.markForCheck(); }
   }
 
-  requestLabelDelete(label: LabelTemplate): void {
+  requestLabelDelete(label: LabelTemplate, opener?: HTMLButtonElement): void {
     if (!this.canEdit || this.labelActionPending) return;
     const revision = this.labelStorage.revision(label.id);
     if (revision === undefined) {
@@ -223,6 +225,7 @@ export class TemplateListComponent implements OnInit, OnDestroy {
     }
     this.labelActionError = '';
     this.reportToDelete = undefined;
+    this.deleteOpener = opener;
     this.labelToDelete = { name: label.name, revision };
     this.confirmDeleteId = label.id;
   }
@@ -270,6 +273,8 @@ export class TemplateListComponent implements OnInit, OnDestroy {
     this.confirmDeleteId = null;
     this.reportToDelete = undefined;
     this.labelToDelete = undefined;
+    if (this.deleteOpener?.isConnected) this.deleteOpener.focus({ preventScroll: true });
+    this.deleteOpener = undefined;
   }
 
   cycleDeleteFocus(event: KeyboardEvent, cancel: HTMLButtonElement, confirm: HTMLButtonElement): void {

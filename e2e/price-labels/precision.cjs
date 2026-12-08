@@ -26,8 +26,15 @@ module.exports = async function precisionTests(page, newTemplate, openSettings) 
     await page.mouse.move(x + dx, y + dy, { steps: 6 });
     if (release) await page.mouse.up();
   }
+  const name = page.locator('.template-name-input');
+  await name.fill('Borrador anterior a Nuevo molde');
+  await name.press('Tab');
+  await expect(button('Deshacer')).toBeEnabled();
   await newTemplate();
+  await expect(name).toHaveValue('Etiqueta chica con codigo de barras');
   await page.waitForFunction(() => document.querySelectorAll('.label-element').length === 4);
+  console.log('H-06 historial', { url: page.url(), name: await name.inputValue(),
+    undoDisabled: await button('Deshacer').isDisabled(), redoDisabled: await button('Rehacer').isDisabled() });
   assert.equal(await button('Deshacer').isDisabled(), true);
   await toggle('Ajustar a grilla', false); await toggle('Ajustar a elementos', false);
   await barcode.click();

@@ -44,6 +44,10 @@
     </div>
 
     <div class="header-right">
+      <button type="button" class="header-btn fiscal-status" [class.has-violations]="fiscalViolations() > 0"
+        (click)="openValidation()">
+        DGI · <span role="status">{{ fiscalStatus() }}</span>
+      </button>
       @if (currentMold) {
         <button
           class="header-btn save-btn"
@@ -56,7 +60,7 @@
           {{ saving ? 'Guardando…' : 'Guardar' }}
         </button>
       }
-      <button class="header-btn info-btn" (click)="toggleHelp()" title="Documentación y ayuda del diseñador">
+      <button #helpTrigger type="button" class="header-btn info-btn" (click)="openHelp(helpDialog)" title="Documentación y ayuda del diseñador">
         Info
       </button>
     </div>
@@ -74,16 +78,18 @@
   }
 
   <!-- ─── Help Modal ─── -->
-  @if (showHelp) {
-    <div class="help-overlay" (click)="closeHelp()">
-      <div class="help-modal" (click)="$event.stopPropagation()">
+  <dialog #helpDialog class="help-modal" aria-labelledby="report-help-title"
+    (click)="$event.target === helpDialog && helpDialog.close()" (close)="helpTrigger.focus()"
+    (keydown)="$event.stopPropagation()">
+      <div class="help-layout">
         <div class="help-sidebar">
-          <h3 class="help-sidebar-title">Documentación</h3>
+          <h2 id="report-help-title" class="help-sidebar-title">Documentación</h2>
           <nav class="help-nav">
             @for (sec of helpSections; track sec.id) {
               <button
                 class="help-nav-item"
                 [class.active]="helpSection === sec.id"
+                  [attr.aria-pressed]="helpSection === sec.id"
                 (click)="helpSection = sec.id"
               >
                 {{ sec.label }}
@@ -92,7 +98,7 @@
           </nav>
         </div>
         <div class="help-content">
-          <button class="help-close" (click)="closeHelp()" title="Cerrar">✕</button>
+          <button type="button" class="help-close" (click)="helpDialog.close()" aria-label="Cerrar ayuda" autofocus>✕</button>
 
           @if (helpSection === 'intro') {
             <h2>Zureo Report Designer</h2>
@@ -289,25 +295,35 @@
           }
         </div>
       </div>
-    </div>
-  }
+  </dialog>
 
   <!-- ─── Main Content ─── -->
   <div class="designer-body">
     @if (viewMode === 'design') {
       <!-- Design mode: Toolbox | Canvas | Properties -->
-      <aside class="panel panel-left" [class.collapsed]="leftPanelCollapsed">
-        @if (!leftPanelCollapsed) {
-          <div class="panel-content">
-            <app-toolbox />
-            <app-design-validation (showPreview)="setViewMode('preview')" />
+      <aside class="panel panel-left" [class.collapsed]="leftPanelCollapsed" aria-label="Herramientas y control DGI">
+        <div class="panel-content" id="report-left-panel" [hidden]="leftPanelCollapsed">
+          <div class="left-panel-modes" role="group" aria-label="Vista del panel izquierdo">
+            <button type="button" [attr.aria-pressed]="leftPanelView === 'tools'" aria-controls="report-tools-view"
+              (click)="leftPanelView = 'tools'">Herramientas</button>
+            <button type="button" [attr.aria-pressed]="leftPanelView === 'dgi'" aria-controls="report-dgi-view"
+              (click)="leftPanelView = 'dgi'">Control DGI</button>
           </div>
-        }
+          <div class="left-panel-view" id="report-tools-view" [hidden]="leftPanelView !== 'tools'">
+            <app-toolbox />
+          </div>
+          <div class="left-panel-view" id="report-dgi-view" [hidden]="leftPanelView !== 'dgi'">
+            <app-design-validation (locateElement)="locateFinding($event)" (showPreview)="setViewMode('preview')" />
+          </div>
+        </div>
         <div class="panel-edge panel-edge-left">
           <button
             class="panel-toggle"
             (click)="toggleLeftPanel()"
-            [title]="leftPanelCollapsed ? 'Mostrar herramientas' : 'Ocultar herramientas'"
+            aria-controls="report-left-panel"
+            [attr.aria-expanded]="!leftPanelCollapsed"
+            [attr.aria-label]="leftPanelCollapsed ? 'Mostrar panel izquierdo' : 'Ocultar panel izquierdo'"
+            [title]="leftPanelCollapsed ? 'Mostrar panel izquierdo' : 'Ocultar panel izquierdo'"
           >
             {{ leftPanelCollapsed ? '▶' : '◀' }}
           </button>
@@ -330,7 +346,7 @@
         </div>
         @if (!rightPanelCollapsed) {
           <div class="panel-content">
-            <app-properties-panel />
+            <app-properties-panel (reviewFiscal)="reviewSelection()" />
           </div>
         }
       </aside>
@@ -341,7 +357,7 @@
     } @else {
       <!-- Preview mode: Full-width preview -->
       <main class="panel panel-full">
-        <app-preview [draft]="isDirty" (showDesign)="setViewMode('design')" />
+        <app-preview [draft]="isDirty" (showDesign)="openSelectedFinding()" />
       </main>
     }
   </div>

@@ -1,0 +1,102 @@
+[Recorridos R-09 con MySQL 8.4.13 y TLS verificado]
+a4 OK: dos cambios, guardado, reapertura, restauración, 503, dictamen parcial real y lectura MySQL
+ticket-80 OK: dos cambios, guardado, reapertura, restauración, 503, dictamen parcial real y lectura MySQL
+La verificación posterior de sesión del arnés obtuvo 500 en GET /api/templates (fin de flujo TLS). El contenedor y los volúmenes se retiraron.
+
+[T-PDF desde los diseños recuperados por API]
+Chromium 158.0.8127.37
+a4-corto 1 pág., QR por página, cero fallos de salida
+a4-largo 2 pág., QR por página, cero fallos de salida
+ticket-80-corto 1 pág., QR por página, cero fallos de salida
+ticket-80-largo 1 pág., QR por página, cero fallos de salida
+SHA-256 de tinta.tsv: 60de1f65df0ff93eef7c7ef6c06410bf0f7277804c75c67bff4dc46f1cc0b491
+
+[T-API/T-VIG]
+Aceptado: excluded
+Aceptado: pending
+Aceptado: violations
+Aceptado: roll
+Aceptado: sheet
+Rechazado: vacío
+Rechazado: lista
+Rechazado: nulo
+Rechazado: versión
+Rechazado: catálogo
+Rechazado: alcance
+Rechazado: sinFilas
+Rechazado: sinCobertura
+Rechazado: duplicado
+Rechazado: reglaAjena
+Rechazado: filaNula
+Rechazado: sinTítulo
+Rechazado: sinMensaje
+Rechazado: sinFuente
+Rechazado: sinReferencia
+Rechazado: categoría
+Rechazado: estadoFila
+Rechazado: coberturaFavorable
+Rechazado: estadoGlobal
+Rechazado: incoherente
+Rechazado: otroSoporte
+Rechazado: noAplicableEnCfe
+Validación local vigente: JSON ilegible
+Validación local vigente: HTTP 503
+Validación local vigente: aborto de red
+Timeout de 10 s; respuesta posterior descartada
+Invalidación visible y en vuelo: datos
+Invalidación visible y en vuelo: escenario
+Invalidación visible y en vuelo: molde
+A liberada después de B; B conserva sus cuatro filas. Cero errores JavaScript.
+
+[T-MUT]
+a4 · original · pass · pass · allow
+a4 · abreviatura · pass · pass · allow
+a4 · variante por revisar · pending · pass · allow
+a4 · leyenda y hash juntos · pass · pass · allow
+a4 · leyenda en preimpreso · pending · pass · allow
+a4 · gráfico no interpretable · pass · pending · allow
+a4 · sin leyenda · fail · pass · block · QR-04
+a4 · hash incorrecto · fail · pass · block · QR-04
+a4 · sin razón social · pass · fail · block · ID-01
+a4 · texto equivalente · pass · pass · allow
+a4 · texto equivalente con rol · pass · pass · allow
+a4 · fórmula equivalente · pass · pass · allow
+a4 · preimpreso · pass · pending · allow
+a4 · sin dato fuente · pass · pending · allow
+a4 · sin nombre comercial · pass · pass · allow
+a4 · 25 artículos · pass/pass · pass/pass · allow
+ticket-80 · original · pass · pass · allow
+ticket-80 · abreviatura · pass · pass · allow
+ticket-80 · variante por revisar · pending · pass · allow
+ticket-80 · leyenda y hash juntos · pass · pass · allow
+ticket-80 · leyenda en preimpreso · pending · pass · allow
+ticket-80 · gráfico no interpretable · pass · pending · allow
+ticket-80 · sin leyenda · fail · pass · block · QR-04
+ticket-80 · hash incorrecto · fail · pass · block · QR-04
+ticket-80 · sin razón social · pass · fail · block · ID-01
+ticket-80 · texto equivalente · pass · pass · allow
+ticket-80 · texto equivalente con rol · pass · pass · allow
+ticket-80 · fórmula equivalente · pass · pass · allow
+ticket-80 · preimpreso · pass · pending · allow
+ticket-80 · sin dato fuente · pass · pending · allow
+ticket-80 · sin nombre comercial · pass · pass · allow
+ticket-80 · 25 artículos · pass · pass · allow
+
+[T-DOC/T-MULTI]
+T-DOC · 25.2 · p. 60 · INFORMACIÓN DE DESCUENTOS O RECARGOS
+T-DOC · 25.2 · p. 65 · INFORMACIÓN DE REFERENCIA
+T-DOC · 25.2 · p. 69 · Tipo moneda
+T-DOC · 25.2 · p. 74 · ANEXO-ADENDA
+T-DOC · 25.2 · p. 80 · Impresión en varias hojas
+T-DOC · 25.2 · p. 81 · IDENTIFICACIÓN DEL EMISOR, IDENTIFICACIÓN DEL COMPROBANTE
+T-DOC · 25.2 · p. 83 · CUERPO DEL COMPROBANTE, Descuentos y/o Recargos, Referencias
+T-DOC · 25.2 · p. 84 · Sello digital, Código de seguridad, forma abreviada
+T-DOC · 25.2 · p. 85 · ADENDA
+T-MULTI · a4 · hoja 1/2 · leyenda y seis caracteres · datos CAE ausentes
+T-MULTI · a4 · hoja 2/2 · leyenda y seis caracteres · datos CAE presentes
+T-MULTI · ticket-80 · hoja 1/1 · leyenda y seis caracteres · datos CAE presentes
+
+[Confirmación independiente de MySQL]
+A4 completó edición, guardado, reapertura y recuperación del dictamen.
+El PUT de diseño del ticket devolvió HTTP 500. La traza de la API indicó MySqlException: Reading from the stream has failed.
+El arnés devolvió código 1 y retiró su contenedor y volúmenes.

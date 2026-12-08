@@ -60,6 +60,7 @@ async function measured(frame) {
       });
       await page.goto('http://review.test/designer/blocks');
       const canvas=page.frameLocator('iframe[title="Lienzo con datos"]');
+      await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
       const selector=page.locator('app-design-validation').getByLabel('Escenario de validación',{exact:true});
       const counts=fiscal?[5]:[0,1,5];
       for(const count of counts) {
@@ -129,6 +130,7 @@ async function measured(frame) {
           await expect(page.getByRole('button',{name:'Guardar',exact:true})).toBeDisabled();
         }
         if(count===0) {
+          await page.locator('[data-surface-inspection] summary').filter({hasText:'Recortes y límites imprimibles'}).click();
           await page.locator('[data-warning-inspect][data-warning-element="clipped"]').click();
           await expect(page.locator('[data-element-id="clipped"]')).toHaveClass(/selected/);
           await expect(page.getByRole('button',{name:'Guardar',exact:true})).toBeDisabled();

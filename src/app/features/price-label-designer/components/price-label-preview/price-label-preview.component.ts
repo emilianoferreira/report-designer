@@ -5,10 +5,15 @@ import { LabelPrintProfileId, LabelTemplate, PriceLabelArticle, PriceLabelCompan
 import { mmToPx } from '../../../template-designer/utils/coordinate-utils';
 import { PriceLabelRendererService } from '../../services/price-label-renderer.service';
 import { LabelPrintLayout, defaultLabelPrintProfile, labelSheetName } from '../../utils/label-layout';
-import { LabelDiagnostic, inspectLabelDocument, summarizeDiagnostics } from '../../utils/label-diagnostics';
+import { LabelDiagnostic, batchDiagnosticMessage, inspectLabelDocument, summarizeDiagnostics } from '../../utils/label-diagnostics';
 import { isThermalCalibration } from '../../data/label-calibration';
 
 type PreviewMode = 'sheet' | 'html' | 'json';
+interface BatchDiagnosticGroup {
+  articleId?: string;
+  title: string;
+  issues: LabelDiagnostic[];
+}
 @Component({
   selector:'app-price-label-preview', standalone:true, imports:[CommonModule,FormsModule],
   templateUrl:'./price-label-preview.component.html', styleUrl:'./price-label-preview.component.scss'
@@ -25,6 +30,8 @@ export class PriceLabelPreviewComponent implements OnChanges, AfterViewInit, OnD
   @Output() diagnosticsChanged=new EventEmitter<LabelDiagnostic[]>(true);
   @Output() elementRequested = new EventEmitter<string>();
   diagnostics:LabelDiagnostic[]=[];
+  batchDiagnosticGroups: BatchDiagnosticGroup[] = [];
+  readonly diagnosticMessage = batchDiagnosticMessage;
   checking=false;
   busy=false;
   outputStatus = '';
@@ -80,6 +87,19 @@ export class PriceLabelPreviewComponent implements OnChanges, AfterViewInit, OnD
   exportJson():void{this.download(this.json,this.safeFileName('json'),'application/json');}
   private publish(issues:LabelDiagnostic[]):void{
     this.diagnostics=summarizeDiagnostics(issues,this.articles,this.copies,this.layout?.capacity ?? 0);
+    if (this.batchMode) {
+      const groups = new Map<string | undefined, BatchDiagnosticGroup>();
+      for (const issue of this.diagnostics) {
+        let group = groups.get(issue.articleId);
+        if (!group) {
+          const title = [issue.articleCode, issue.articleName].filter(Boolean).join(' · ') || 'Molde';
+          group = { articleId: issue.articleId, title, issues: [] };
+          groups.set(issue.articleId, group);
+        }
+        group.issues.push(issue);
+      }
+      this.batchDiagnosticGroups = [...groups.values()];
+    }
     this.diagnosticsChanged.emit(this.diagnostics);
   }
   private render():void{

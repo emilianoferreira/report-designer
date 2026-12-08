@@ -1,0 +1,228 @@
+[T-PAR]
+Same blockers, decisions, pages and stale handling vs 21136e4 for 8 cases.
+a4 known 1 block refresh
+a4 missing 1 allow refresh
+a4 conflict 1 allow refresh
+a4 non-cfe 1 allow refresh
+ticket-80 known 1 block refresh
+ticket-80 missing 1 allow refresh
+ticket-80 conflict 1 allow refresh
+ticket-80 non-cfe 1 allow refresh
+
+[T-HIST]
+PASS: canvas/preview DOM geometry, known coordinates, margins, zoom and read-only opening. [
+  {
+    paper: 'a4',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'a5',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'ticket-58',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 17,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'ticket-80',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 17,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'custom',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'historical-a4',
+    anchor: [ 42.5, 48.171875, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'historical-ticket-80',
+    anchor: [ 16.046875, 21.71875, 264.5625, 37.78125 ],
+    pages: 1,
+    measuredNodes: 12,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'fiscal-pages',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 3,
+    measuredNodes: 42,
+    tolerancePx: 0.25
+  }
+]
+
+[T-PRINT-html]
+PASS: print, download and clipboard HTML match; PDF verified for 210 mm.
+PASS: short, long and unbroken descriptions fit 58 mm tickets.
+PASS: print, download and clipboard HTML match; PDF verified for 58 mm.
+PASS: short, long and unbroken descriptions fit 80 mm tickets.
+PASS: print, download and clipboard HTML match; PDF verified for 80 mm.
+PASS: grouped A4 blocks print, download and copy while pagination is pending.
+PASS: slow and failed image blocks stale HTML; retry uses the latest scenario.
+
+[T-PRINT-pages]
+PASS generated content, clipping, printable bounds, zero/one/five articles, pagination and PDF.
+
+[T-PRINT-policy]
+Fiscal browser regression passed: round trip, scoped print gate, overlap/clip, JSON, Zureo export and multipage PDF.
+
+[T-FIX-session]
+[32mTOTAL: 11 SUCCESS[39m
+
+[T-MUT]
+a4 · original · pass · pass · allow
+a4 · abreviatura · pass · pass · allow
+a4 · variante por revisar · pending · pass · allow
+a4 · leyenda y hash juntos · pass · pass · allow
+a4 · leyenda en preimpreso · pending · pass · allow
+a4 · gráfico no interpretable · pass · pending · allow
+a4 · sin leyenda · fail · pass · block · QR-04
+a4 · hash incorrecto · fail · pass · block · QR-04
+a4 · sin razón social · pass · fail · block · ID-01
+a4 · texto equivalente · pass · pass · allow
+a4 · texto equivalente con rol · pass · pass · allow
+a4 · fórmula equivalente · pass · pass · allow
+a4 · preimpreso · pass · pending · allow
+a4 · sin dato fuente · pass · pending · allow
+a4 · sin nombre comercial · pass · pass · allow
+a4 · 25 artículos · pass/pass · pass/pass · allow
+ticket-80 · original · pass · pass · allow
+ticket-80 · abreviatura · pass · pass · allow
+ticket-80 · variante por revisar · pending · pass · allow
+ticket-80 · leyenda y hash juntos · pass · pass · allow
+ticket-80 · leyenda en preimpreso · pending · pass · allow
+ticket-80 · gráfico no interpretable · pass · pending · allow
+ticket-80 · sin leyenda · fail · pass · block · QR-04
+ticket-80 · hash incorrecto · fail · pass · block · QR-04
+ticket-80 · sin razón social · pass · fail · block · ID-01
+ticket-80 · texto equivalente · pass · pass · allow
+ticket-80 · texto equivalente con rol · pass · pass · allow
+ticket-80 · fórmula equivalente · pass · pass · allow
+ticket-80 · preimpreso · pass · pending · allow
+ticket-80 · sin dato fuente · pass · pending · allow
+ticket-80 · sin nombre comercial · pass · pass · allow
+ticket-80 · 25 artículos · pass · pass · allow
+
+[T-MULTI]
+T-DOC · 25.2 · p. 60 · INFORMACIÓN DE DESCUENTOS O RECARGOS
+T-DOC · 25.2 · p. 65 · INFORMACIÓN DE REFERENCIA
+T-DOC · 25.2 · p. 69 · Tipo moneda
+T-DOC · 25.2 · p. 74 · ANEXO-ADENDA
+T-DOC · 25.2 · p. 80 · Impresión en varias hojas
+T-DOC · 25.2 · p. 81 · IDENTIFICACIÓN DEL EMISOR, IDENTIFICACIÓN DEL COMPROBANTE
+T-DOC · 25.2 · p. 83 · CUERPO DEL COMPROBANTE, Descuentos y/o Recargos, Referencias
+T-DOC · 25.2 · p. 84 · Sello digital, Código de seguridad, forma abreviada
+T-DOC · 25.2 · p. 85 · ADENDA
+T-MULTI · a4 · hoja 1/2 · leyenda y seis caracteres · datos CAE ausentes
+T-MULTI · a4 · hoja 2/2 · leyenda y seis caracteres · datos CAE presentes
+T-MULTI · ticket-80 · hoja 1/1 · leyenda y seis caracteres · datos CAE presentes
+
+[T-PDF-export-1]
+Chromium 158.0.8127.37
+a4-corto 1 pág., QR por página, cero fallos de salida
+a4-largo 2 pág., QR por página, cero fallos de salida
+ticket-80-corto 1 pág., QR por página, cero fallos de salida
+ticket-80-largo 1 pág., QR por página, cero fallos de salida
+
+[T-API-VIG-1]
+Aceptado: excluded
+Aceptado: pending
+Aceptado: violations
+Aceptado: roll
+Aceptado: sheet
+Rechazado: vacío
+Rechazado: lista
+Rechazado: nulo
+Rechazado: versión
+Rechazado: catálogo
+Rechazado: alcance
+Rechazado: sinFilas
+Rechazado: sinCobertura
+Rechazado: duplicado
+Rechazado: reglaAjena
+Rechazado: filaNula
+Rechazado: sinTítulo
+Rechazado: sinMensaje
+Rechazado: sinFuente
+Rechazado: sinReferencia
+Rechazado: categoría
+Rechazado: estadoFila
+Rechazado: coberturaFavorable
+Rechazado: estadoGlobal
+Rechazado: incoherente
+Rechazado: otroSoporte
+Rechazado: noAplicableEnCfe
+Validación local vigente: JSON ilegible
+Validación local vigente: HTTP 503
+Validación local vigente: aborto de red
+Timeout de 10 s; respuesta posterior descartada
+Invalidación visible y en vuelo: datos
+Invalidación visible y en vuelo: escenario
+Invalidación visible y en vuelo: molde
+A liberada después de B; B conserva sus cuatro filas. Cero errores JavaScript.
+
+[T-PDF-export-2]
+Chromium 158.0.8127.37
+a4-corto 1 pág., QR por página, cero fallos de salida
+a4-largo 2 pág., QR por página, cero fallos de salida
+ticket-80-corto 1 pág., QR por página, cero fallos de salida
+ticket-80-largo 1 pág., QR por página, cero fallos de salida
+
+[T-API-VIG-2]
+Aceptado: excluded
+Aceptado: pending
+Aceptado: violations
+Aceptado: roll
+Aceptado: sheet
+Rechazado: vacío
+Rechazado: lista
+Rechazado: nulo
+Rechazado: versión
+Rechazado: catálogo
+Rechazado: alcance
+Rechazado: sinFilas
+Rechazado: sinCobertura
+Rechazado: duplicado
+Rechazado: reglaAjena
+Rechazado: filaNula
+Rechazado: sinTítulo
+Rechazado: sinMensaje
+Rechazado: sinFuente
+Rechazado: sinReferencia
+Rechazado: categoría
+Rechazado: estadoFila
+Rechazado: coberturaFavorable
+Rechazado: estadoGlobal
+Rechazado: incoherente
+Rechazado: otroSoporte
+Rechazado: noAplicableEnCfe
+Validación local vigente: JSON ilegible
+Validación local vigente: HTTP 503
+Validación local vigente: aborto de red
+Timeout de 10 s; respuesta posterior descartada
+Invalidación visible y en vuelo: datos
+Invalidación visible y en vuelo: escenario
+Invalidación visible y en vuelo: molde
+A liberada después de B; B conserva sus cuatro filas. Cero errores JavaScript.
+
+[T-MY-FIX]
+T-MY / T-FIX OK · MySQL 8.4.13 · Angular + ASP.NET · A4 + 80 mm
+owned container and volumes removed
