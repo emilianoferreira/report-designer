@@ -1,3 +1,4 @@
+import { EditorIconComponent } from '../../../../shared/components/editor-icon.component';
 /**
  * Properties Panel Component
  * Right sidebar showing and editing properties of the selected element.
@@ -15,6 +16,8 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { SearchableSelectComponent } from '../../../../shared/components/searchable-select/searchable-select.component';
 import { Subject, takeUntil } from 'rxjs';
 import {
   TemplateElement,
@@ -43,7 +46,8 @@ type TabKey = 'general' | 'style' | 'data';
 @Component({
   selector: 'app-properties-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule, FiscalRolesComponent],
+  imports: [EditorIconComponent, CommonModule, FormsModule, FiscalRolesComponent, SearchableSelectComponent],
+  hostDirectives: [CdkScrollable],
   templateUrl: './properties-panel.component.html',
   styleUrl: './properties-panel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -80,7 +84,6 @@ export class PropertiesPanelComponent implements OnInit, OnDestroy {
   // Data-specific
   textContent = '';
   bindingSource = '';
-  fieldQuery = '';
   bindingFormat?: FormatDefinition;
   bindingFallback = '';
   private readonly renderer = inject(HtmlRendererService);
@@ -211,6 +214,10 @@ export class PropertiesPanelComponent implements OnInit, OnDestroy {
     }
   ];
 
+  readonly bindingOptions = this.bindingCategories.flatMap(group => group.fields.map(field => ({
+    value: field.path, label: field.description, group: group.label, description: field.path
+  })));
+
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -223,7 +230,6 @@ export class PropertiesPanelComponent implements OnInit, OnDestroy {
     this.selectionService.selectedElements$
       .pipe(takeUntil(this.destroy$))
       .subscribe(elements => {
-        if (this.selectedElement?.id !== elements[0]?.id) this.fieldQuery = '';
         this.selectedElements = elements;
         this.multiSelectMode = elements.length > 1;
         this.selectedElement = elements.length === 1 ? elements[0] : null;
@@ -250,17 +256,6 @@ export class PropertiesPanelComponent implements OnInit, OnDestroy {
 
   setTab(tab: TabKey): void {
     this.activeTab = tab;
-  }
-
-  get filteredBindings(): typeof this.bindingCategories {
-    const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-    const query = normalize(this.fieldQuery.trim());
-    if (!query) return this.bindingCategories;
-    return this.bindingCategories.map(group => ({
-      ...group,
-      fields: group.fields.filter(field => field.path === this.bindingSource ||
-        normalize(`${group.label} ${field.description} ${field.path}`).includes(query))
-    })).filter(group => group.fields.length > 0);
   }
 
   get bindingExample(): string {
@@ -411,6 +406,17 @@ export class PropertiesPanelComponent implements OnInit, OnDestroy {
   /**
    * Apply a specific field change to all selected elements (multi-edit)
    */
+  commitMixedDimension(field: 'width' | 'height', event: Event): void {
+    const control = event.target as HTMLInputElement;
+    const value = control.valueAsNumber;
+    if (!Number.isFinite(value) || value < 1) {
+      control.value = this.mixedFields.has(field) ? '' : String(this[field]);
+      return;
+    }
+    this[field] = value;
+    this.onMultiFieldChange(field);
+  }
+
   onMultiFieldChange(field: string): void {
     if (this.selectedElements.length === 0) return;
 

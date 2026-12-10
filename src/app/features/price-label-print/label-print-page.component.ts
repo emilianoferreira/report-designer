@@ -1,9 +1,10 @@
 import { LabelDiagnostic, batchDiagnosticMessage } from '../price-label-designer/utils/label-diagnostics';
 import { AfterViewInit, Component, ElementRef, HostListener, Injector, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, afterNextRender } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription, map } from 'rxjs';
 import { LabelPrintProfileId, LabelTemplate } from '../../core/models/price-label-template.model';
 import { AuthService } from '../../core/auth/auth.service';
 import { PriceLabelStorageService } from '../price-label-designer/services/price-label-storage.service';
@@ -12,6 +13,8 @@ import { templateErrors } from '../price-label-designer/utils/label-validation';
 import { defaultLabelPrintProfile, labelSheetName } from '../price-label-designer/utils/label-layout';
 import { LabelPrintWorkflowService } from './label-print-workflow.service';
 import { LabelPrintDraftService } from './label-print-draft.service';
+import { SearchableOption, SearchableSelectComponent } from '../../shared/components/searchable-select/searchable-select.component';
+import { PriceList } from './label-print-api.service';
 
 interface BatchRowDiagnostic {
   severity: LabelDiagnostic['severity'] | 'info';
@@ -19,7 +22,8 @@ interface BatchRowDiagnostic {
 }
 
 @Component({
- standalone:true,imports:[CommonModule,FormsModule,RouterLink,PriceLabelPreviewComponent],providers:[LabelPrintWorkflowService],
+ standalone:true,imports:[CommonModule,FormsModule,RouterLink,PriceLabelPreviewComponent,SearchableSelectComponent],providers:[LabelPrintWorkflowService],
+ hostDirectives:[CdkScrollable],
  templateUrl:'./label-print-page.component.html',
  styleUrl:'./label-print-page.component.scss'
 })
@@ -32,6 +36,17 @@ export class LabelPrintPageComponent implements OnInit, AfterViewInit, OnDestroy
  template?:LabelTemplate; templateError='';
  profile: LabelPrintProfileId = 'sheet';
  readonly sheetName = labelSheetName;
+ readonly templateOptions$: Observable<SearchableOption[]>;
+ private priceLists?: PriceList[];
+ private listOptions: SearchableOption[] = [];
+ get priceListOptions(): SearchableOption[] {
+   if (this.priceLists !== this.state.lists) {
+     this.priceLists = this.state.lists;
+     this.listOptions = this.priceLists.map(list => ({ value: list.id, label: list.name }));
+     this.listOptions.push({ value: '', label: 'Sin lista de precios' });
+   }
+   return this.listOptions;
+ }
  loadingTemplate = true;
  templateLoadFailed = false;
  private requestedTemplateId = '';
@@ -66,7 +81,12 @@ export class LabelPrintPageComponent implements OnInit, AfterViewInit, OnDestroy
  }
  constructor(public storage:PriceLabelStorageService,public state:LabelPrintWorkflowService,private auth:AuthService,
    private route:ActivatedRoute,private injector:Injector,private router:Router,private location:Location,
-   private drafts:LabelPrintDraftService){}
+   private drafts:LabelPrintDraftService){
+   this.templateOptions$ = this.storage.templates$.pipe(map(templates => [
+     ...templates.filter(template => !template.calibration).map(template => ({ value: template.id, label: template.name })),
+     { value: '', label: 'Sin molde' }
+   ]));
+ }
  ngOnInit(): void {
    this.routeSubscription = this.route.queryParamMap.subscribe(params => {
      this.requestedTemplateId = params.get('templateId') ?? '';

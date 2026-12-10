@@ -1,28 +1,61 @@
 @use '../../../../shared/styles/designer-theme' as theme;
 
-@include theme.controls;
-
-:host { display: block; overflow: auto; height: 100%; }
-
-.setup {
-  max-width: 34rem;
-  margin: clamp(16px, 5vh, 48px) auto;
-  padding: clamp(16px, 4vw, 28px);
-  background: #fff;
-  border: 1px solid var(--designer-border);
-  border-radius: 8px;
-  font-size: 14px;
+:host {
+  @include theme.ui-tokens;
+  display: block;
+  overflow: auto;
+  height: 100%;
+  background: var(--designer-background);
+  color: var(--designer-text);
 }
 
-h1 { margin: 12px 0 20px; font-size: 22px; }
+.setup {
+  inline-size: min(34rem, calc(100% - 32px));
+  margin: clamp(16px, 5vh, 48px) auto;
+  padding: var(--designer-space-6);
+  background: var(--designer-surface);
+  border: 1px solid var(--designer-border);
+  border-radius: var(--designer-radius-surface);
+  font-size: var(--designer-font-control);
+}
+
+h1 { margin: var(--designer-space-3) 0 var(--designer-space-4); font-size: var(--designer-font-title); }
 a { color: var(--designer-brand); }
-form, .field { display: grid; gap: 6px; }
-form { gap: 14px; }
+form, .field { display: grid; }
+form { gap: var(--designer-space-4); }
+.field { gap: var(--designer-space-1); }
 .field, legend { font-weight: 600; }
-.field input, .field select { min-width: 0; padding: 8px 10px; border: 1px solid #b9b5b9; border-radius: 5px; }
-.dimensions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-fieldset { margin: 0; border: 1px solid var(--designer-border); border-radius: 5px; }
-fieldset label { display: inline-flex; align-items: center; margin-right: 14px; gap: 4px; }
-fieldset p { margin: 8px 0 0; color: var(--designer-muted); }
-.error { margin: 0; color: #a11; }
-button { justify-self: start; padding: 9px 14px; border: 0; border-radius: 5px; color: #fff; background: var(--designer-brand); }
+.field input, .field select { @include theme.field(var(--designer-control-prominent)); }
+
+.dimensions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--designer-space-3);
+}
+
+fieldset {
+  margin: 0;
+  padding: var(--designer-space-2) var(--designer-space-3);
+  min-inline-size: 0;
+  border: 1px solid var(--designer-control-border);
+  border-radius: var(--designer-radius-control);
+}
+
+fieldset label {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--designer-control-compact);
+  margin-inline-end: var(--designer-space-3);
+  gap: var(--designer-space-1);
+}
+
+fieldset p { margin: var(--designer-space-1) 0 0; color: var(--designer-muted); }
+input[type='radio'] { accent-color: var(--designer-brand); }
+.error { @include theme.error-notice; margin: 0; padding: var(--designer-space-2); }
+.setup-actions { @include theme.dialog-actions; }
+button {
+  @include theme.action(var(--designer-control-prominent));
+  @include theme.filled-action(var(--designer-brand), var(--designer-brand-dark));
+}
+
+:is(a, button, input, select):focus-visible { @include theme.focus-ring; }

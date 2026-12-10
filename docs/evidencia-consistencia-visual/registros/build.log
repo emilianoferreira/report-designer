@@ -1,0 +1,58 @@
+> Building...
+√ Building...
+Initial chunk files   | Names                          |  Raw size | Estimated transfer size
+chunk-QUJUFP2N.js     | -                              | 240.36 kB |                65.18 kB
+chunk-NKMGX4HK.js     | -                              |  84.39 kB |                19.75 kB
+chunk-PAA2U5IG.js     | -                              |  84.35 kB |                21.64 kB
+polyfills-FFHMD2TL.js | polyfills                      |  34.52 kB |                11.28 kB
+main-R6WM62QM.js      | main                           |   4.50 kB |                 1.84 kB
+styles-XBECKUAM.css   | styles                         |   1.78 kB |               570 bytes
+
+                      | Initial total                  | 449.89 kB |               120.26 kB
+
+Lazy chunk files      | Names                          |  Raw size | Estimated transfer size
+chunk-WKVNN66D.js     | designer-page-component        | 441.00 kB |               101.43 kB
+chunk-KHZF5QAS.js     | price-label-designer-component | 113.40 kB |                23.18 kB
+chunk-MS2TJBO6.js     | -                              |  67.42 kB |                11.28 kB
+chunk-RTZIMIMH.js     | -                              |  65.29 kB |                15.45 kB
+chunk-DJD5DQ4D.js     | -                              |  47.23 kB |                11.34 kB
+chunk-P26EEXX3.js     | template-list-component        |  40.43 kB |                 8.95 kB
+chunk-IHTHKLC5.js     | label-print-page-component     |  39.09 kB |                10.14 kB
+chunk-HLVQM4UD.js     | -                              |   9.91 kB |                 3.63 kB
+chunk-V2DOQVTQ.js     | -                              |   2.50 kB |               934 bytes
+chunk-BMV4VXQS.js     | login-component                |   2.10 kB |               940 bytes
+chunk-3VZQL3KV.js     | -                              |   1.49 kB |               819 bytes
+
+Application bundle generation complete. [7.561 seconds]
+
+▲ [WARNING] src/app/features/price-label-print/label-print-page.component.scss exceeded maximum budget. Budget 6.14 kB was not met by 622 bytes with a total of 6.77 kB.
+
+
+▲ [WARNING] src/app/features/template-designer/components/design-canvas/design-canvas.component.scss exceeded maximum budget. Budget 6.14 kB was not met by 2.38 kB with a total of 8.52 kB.
+
+
+▲ [WARNING] src/app/features/template-designer/components/template-list/template-list.component.scss exceeded maximum budget. Budget 6.14 kB was not met by 2.86 kB with a total of 9.00 kB.
+
+
+▲ [WARNING] src/app/features/template-designer/components/designer-page/designer-page.component.scss exceeded maximum budget. Budget 6.14 kB was not met by 153 bytes with a total of 6.30 kB.
+
+
+▲ [WARNING] src/app/features/price-label-designer/components/price-label-designer/price-label-designer.component.scss exceeded maximum budget. Budget 6.14 kB was not met by 1.76 kB with a total of 7.90 kB.
+
+
+▲ [WARNING] src/app/features/price-label-designer/components/price-label-preview/price-label-preview.component.scss exceeded maximum budget. Budget 6.14 kB was not met by 1.26 kB with a total of 7.41 kB.
+
+
+▲ [WARNING] Module 'jsbarcode' used by 'src/app/features/price-label-designer/data/label-calibration.ts' is not ESM
+
+  CommonJS or AMD dependencies can cause optimization bailouts.
+  For more information see: https://angular.dev/tools/cli/build#configuring-commonjs-dependencies
+
+
+▲ [WARNING] Module 'qrcode' used by 'src/app/features/template-designer/services/html-renderer.service.ts' is not ESM
+
+  CommonJS or AMD dependencies can cause optimization bailouts.
+  For more information see: https://angular.dev/tools/cli/build#configuring-commonjs-dependencies
+
+
+Output location: tmp\ui-etapa-7-cierre\dist\zureo-report-designer

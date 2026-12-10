@@ -1,4 +1,11 @@
 <div class="preview-shell" [class.editor-preview]="!batchMode" [class.batch-preview]="batchMode">
+<ng-template #thermalMediaHelp let-media>
+  @switch (media) {
+    @case ('gap') { Configurá la detección de separación en la impresora. }
+    @case ('black-mark') { Configurá la detección de marca negra en la impresora. }
+    @case ('continuous') { Configurá papel continuo en la impresora. }
+  }
+</ng-template>
 <ng-template #diagnosticContent>
 @if (batchMode) {
   <section class="batch-diagnostics" aria-label="Diagnóstico del lote">
@@ -40,19 +47,42 @@
 } @else {
   @let issues = editorDiagnostics;
   @if (issues.length) {
-    <section class="editor-diagnostics" aria-label="Diagnóstico de la simulación">
-      @for (issue of issues; track $index) {
-        <p [attr.role]="issue.severity === 'error' ? 'alert' : 'status'">{{ issue.message }}
-          @if (allowElementNavigation && issue.elementId; as elementId) {
-            <button type="button" (click)="elementRequested.emit(elementId)">Volver a {{ issue.elementName || 'elemento' }}</button>
-          }
-        </p>
-      }
-    </section>
+    <details class="editor-diagnostics" open>
+      <summary>
+        Diagnóstico de la simulación
+        <strong id="label-editor-issues" [class.has-errors]="errors.length">
+          @if (errors.length) { Impresión bloqueada · }
+          {{ issues.length }} {{ issues.length === 1 ? 'incidencia' : 'incidencias' }}
+        </strong>
+      </summary>
+      <div class="editor-issue-list" role="region" aria-label="Diagnóstico de la simulación" tabindex="0">
+        @for (issue of issues; track $index) {
+          <article class="preview-issue" [class.issue-error]="issue.severity === 'error'">
+            <strong>{{ issue.severity === 'error' ? 'Error' : 'Advertencia' }}</strong>
+            <p [attr.role]="issue.severity === 'error' ? 'alert' : 'status'">{{ issue.message }}</p>
+            @if (allowElementNavigation && issue.elementId; as elementId) {
+              <button type="button" (click)="elementRequested.emit(elementId)">Volver a {{ issue.elementName || 'elemento' }}</button>
+            }
+          </article>
+        }
+      </div>
+    </details>
   }
 }
 </ng-template>
 @if (checking) { <p class="validation-status" role="status">Validando fuentes, imágenes y contenido…</p> }
+@if (template.calibration && !batchMode) {
+  <section class="calibration-summary" aria-labelledby="calibration-preview-title">
+    <h2 id="calibration-preview-title">Patrón de calibración</h2>
+    <p id="calibration-preview-instructions">
+      {{ profile === 'thermal' ? 'Rollo térmico' : sheetName }}{{ outputDimensions ? ' · ' + outputDimensions : '' }}.
+      Imprimí a tamaño real (100 %) con el tamaño indicado.
+      @if (profile === 'thermal' && template.printProfiles?.thermal; as roll) {
+        <ng-container [ngTemplateOutlet]="thermalMediaHelp" [ngTemplateOutletContext]="{ $implicit: roll.media }" />
+      }
+    </p>
+  </section>
+}
 @if (batchMode) {
   <p id="label-output-summary" class="output-summary" role="status">
     {{ template.name }} · <ng-content select="[printBatchContext]" /> ·
@@ -61,9 +91,9 @@
     @if (pageCount) { · {{ pageCount }} {{ pageCount === 1 ? 'página' : 'páginas' }} }
   </p>
 }
-  <div class="preview-toolbar">
+  <div class="preview-toolbar preview-controls">
     @if (!batchMode && !template.calibration) {
-    <div class="toolbar-group">
+    <div class="toolbar-group" role="group" aria-label="Soporte y copias">
       @if (template.printProfiles?.thermal) {
         <label>Perfil de impresión
           <select [ngModel]="profile" (ngModelChange)="selectProfile($event)">
@@ -79,15 +109,16 @@
     </div>
     }
 
-    <div class="toolbar-group">
+    <div class="toolbar-group" role="group" aria-label="Formato de vista previa">
       <button [class.active]="mode === 'sheet'" [attr.aria-pressed]="mode === 'sheet'" (click)="setMode('sheet')">{{ profile === 'thermal' ? 'Rollo térmico' : sheetName }}</button>
       <button [class.active]="mode === 'html'" [attr.aria-pressed]="mode === 'html'" (click)="setMode('html')">HTML</button>
       <button [class.active]="mode === 'json'" [attr.aria-pressed]="mode === 'json'" (click)="setMode('json')">JSON</button>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-group preview-actions" role="group" aria-label="Impresión y exportación">
       <button class="print-action" [disabled]="blocked && !busy" [attr.aria-disabled]="busy ? true : null"
-        [attr.aria-describedby]="batchMode ? (errors.length ? 'label-output-summary label-output-blockers' : 'label-output-summary') : null"
+        [attr.aria-describedby]="batchMode ? (errors.length ? 'label-output-summary label-output-blockers' : 'label-output-summary')
+          : (template.calibration ? 'calibration-preview-instructions' : (editorDiagnostics.length ? 'label-editor-issues' : null))"
         (click)="print()">Imprimir</button>
       <button [disabled]="blocked && !busy" [attr.aria-disabled]="busy ? true : null" (click)="exportHtml()">Exportar HTML</button>
       <button (click)="exportJson()">{{batchMode ? 'Exportar molde JSON' : 'Exportar JSON'}}</button>
@@ -95,17 +126,13 @@
     </div>
   </div>
   <div role="status" class="output-status">{{ outputStatus }}</div>
-  @if (profile === 'thermal' && template.printProfiles?.thermal; as roll) {
+  @if (profile === 'thermal' && (batchMode || !template.calibration) && template.printProfiles?.thermal; as roll) {
     <p class="driver-settings">Seleccioná {{ roll.width }} × {{ roll.height }} mm y escala 100 % en el controlador.
-      @switch (roll.media) {
-        @case ('gap') { Configurá la detección de separación en la impresora. }
-        @case ('black-mark') { Configurá la detección de marca negra en la impresora. }
-        @case ('continuous') { Configurá papel continuo en la impresora. }
-      }
+      <ng-container [ngTemplateOutlet]="thermalMediaHelp" [ngTemplateOutletContext]="{ $implicit: roll.media }" />
     </p>
   }
 
-  <nav [attr.aria-label]="batchMode ? 'Páginas del lote' : 'Páginas de la vista previa'">
+  <nav class="preview-pagination" [attr.aria-label]="batchMode ? 'Páginas del lote' : 'Páginas de la vista previa'">
     <button [disabled]="pageCount <= 1" [attr.aria-disabled]="currentPage <= 1 ? true : null" (click)="goToPage(currentPage - 1)">Página anterior</button>
     <span aria-live="polite">
       @if (batchMode && !pageCount) { Sin páginas disponibles }

@@ -1,0 +1,59 @@
+<div #field cdkOverlayOrigin #origin="cdkOverlayOrigin" (focusout)="focusLeft($event, field)" (keydown)="onKeydown($event)">
+  <div class="control">
+    <input #control type="text" role="combobox" autocomplete="off" aria-autocomplete="list"
+      [id]="inputId()" [disabled]="disabled()"
+      [value]="open() ? query() : currentLabel()"
+      [placeholder]="open() ? 'Buscar…' : placeholder()"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="open() ? listId() : null"
+      [attr.aria-describedby]="open() && currentLabel() ? inputId() + '-current' : null"
+      [attr.aria-activedescendant]="open() && active() ? optionId(active()!) : null"
+      (focus)="control.select()" (click)="show()" (input)="search(control.value)" />
+    <button type="button" tabindex="-1" class="toggle" aria-label="Mostrar u ocultar opciones"
+      [disabled]="disabled()" (mousedown)="$event.preventDefault()" (click)="toggle()">
+      <span aria-hidden="true">▾</span>
+    </button>
+  </div>
+  @if (open() && error()) {
+    <button class="recovery" type="button" (click)="requestOptions(true)">Reintentar</button>
+  } @else if (open() && hasMore()) {
+    <button class="recovery" type="button" [attr.aria-disabled]="loading() || null"
+      (click)="requestOptions(false)">Cargar más</button>
+  }
+  <span class="announcement" role="status">{{ announcement() }}</span>
+</div>
+
+<ng-template cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin" [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayPositions]="positions" [cdkConnectedOverlayViewportMargin]="8"
+  [cdkConnectedOverlayMinWidth]="field.offsetWidth" [cdkConnectedOverlayFlexibleDimensions]="true"
+  [cdkConnectedOverlayPush]="true" [cdkConnectedOverlayDisableClose]="true"
+  (overlayOutsideClick)="outsidePointer($event, field)" (attach)="onAttach()" (detach)="onDetach()">
+  <div class="selector-panel">
+    @if (currentLabel()) { <p class="current selection" [id]="inputId() + '-current'">Actual: {{ currentLabel() }}</p> }
+    <div role="listbox" [id]="listId()" [attr.aria-labelledby]="inputId() + '-label'"
+      [attr.aria-busy]="loading()">
+      @for (group of groups(); track group.label) {
+        <div [attr.role]="group.label ? 'group' : 'presentation'" [attr.aria-label]="group.label || null">
+          @if (group.label) { <div class="group-label" aria-hidden="true">{{ group.label }}</div> }
+          @for (option of group.options; track option.value) {
+            <div class="option" role="option" [id]="optionId(option)"
+              [attr.aria-selected]="option.value === value()" [attr.aria-disabled]="option.disabled || null"
+              [class.active]="option === active()" (mousedown)="$event.preventDefault()" (click)="choose(option)">
+              <span>{{ option.label }}</span>
+              @if (option.description) { <span class="description">{{ option.description }}</span> }
+              @if (option.disabledLabel) { <span class="description">{{ option.disabledLabel }}</span> }
+            </div>
+          }
+        </div>
+      }
+    </div>
+    @if (loading()) {
+      <p class="current" aria-hidden="true">Cargando opciones…</p>
+    } @else if (error()) {
+      <p class="current error" aria-hidden="true">{{ error() }}</p>
+    } @else if (!groups().length) {
+      <p class="current" aria-hidden="true">{{ emptyMessage() }}</p>
+    }
+  </div>
+</ng-template>

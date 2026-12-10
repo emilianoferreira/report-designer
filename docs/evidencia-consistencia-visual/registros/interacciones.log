@@ -1,0 +1,3 @@
+PASS interactions at zoom 0.6 { x: 702.984375, y: 445.8125, w: 63.921875, h: 30.234375 }
+PASS interactions at zoom 1 { x: 702.984375, y: 446.140625, w: 63.578125, h: 30.234375 }
+PASS interactions at zoom 1.4 { x: 702.984375, y: 446.28125, w: 64.15625, h: 30.234375 }

@@ -5,6 +5,9 @@
  */
 import { Component, ChangeDetectionStrategy, ElementRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { SearchableSelectComponent } from '../../../../shared/components/searchable-select/searchable-select.component';
+import { ElementOptionsPipe } from '../../../../shared/components/element-options.pipe';
 import { DetailSectionDefinition, ElementType } from '../../../../core/models/template.model';
 import { TemplateStateService } from '../../services/template-state.service';
 import { SelectionService } from '../../services/selection.service';
@@ -24,7 +27,7 @@ interface ToolItem {
 @Component({
   selector: 'app-toolbox',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, SearchableSelectComponent, ElementOptionsPipe],
   templateUrl: './toolbox.component.html',
   styleUrl: './toolbox.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

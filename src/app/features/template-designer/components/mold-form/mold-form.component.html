@@ -30,7 +30,8 @@
     @if (!isEdit) {
       <div class="form-group">
         <label class="form-label" for="report-start">Punto de partida</label>
-        <select id="report-start" name="startingPoint" class="form-input" [(ngModel)]="startingPoint">
+        <select id="report-start" name="startingPoint" class="form-input" [(ngModel)]="startingPoint"
+          [attr.aria-describedby]="usesFiscalProfile ? 'report-start-help' : null">
           @if (supportsEFactura) {
             <option value="dgi-a4">Molde base DGI · e-Factura A4</option>
             <option value="dgi-ticket-80">Molde base DGI · e-Ticket 80 mm</option>
@@ -41,14 +42,18 @@
           <option value="ticket-58">Ticket 58 mm en blanco</option>
           <option value="example">Ejemplo de factura A4</option>
         </select>
-        @if (startingPoint === 'dgi-ticket-80') {
-          <p>CFE 101 · Rollo de 80 mm · Largo variable</p>
-          <p>Venta local de bienes a consumo final. Datos ficticios. La escala, el corte y el QR requieren prueba en impresora.</p>
-        } @else if (usesFiscalProfile) {
-          <p class="form-hint">CFE 111 · A4 vertical (210 × 297 mm) · Papel en blanco</p>
-          @if (startingPoint === 'dgi-a4') {
-            <p class="form-hint">Venta local de bienes a un receptor con RUT. Régimen general y una tasa de IVA. El editor abre con datos ficticios.</p>
-          }
+        @if (usesFiscalProfile) {
+          <div id="report-start-help" class="form-help">
+            @if (startingPoint === 'dgi-ticket-80') {
+              <p>CFE 101 · Rollo de 80 mm · Largo variable</p>
+              <p>Venta local de bienes a consumo final. Datos ficticios. La escala, el corte y el QR requieren prueba en impresora.</p>
+            } @else {
+              <p class="form-hint">CFE 111 · A4 vertical (210 × 297 mm) · Papel en blanco</p>
+              @if (startingPoint === 'dgi-a4') {
+                <p class="form-hint">Venta local de bienes a un receptor con RUT. Régimen general y una tasa de IVA. El editor abre con datos ficticios.</p>
+              }
+            }
+          </div>
         }
       </div>
     }
@@ -73,9 +78,11 @@
         type="submit"
         class="form-btn primary"
         [disabled]="!isValid || pending"
+        [attr.aria-busy]="pending ? true : null"
       >
         {{ isEdit ? 'Guardar cambios' : 'Crear molde' }}
       </button>
     </div>
+    <p class="form-progress" role="status">{{ pending ? 'Guardando molde…' : '' }}</p>
   </form>
 </dialog>

@@ -1,3 +1,4 @@
+import { EditorIconComponent } from '../../../../shared/components/editor-icon.component';
 import { computed } from '@angular/core';
 import type { ValidationFeedback } from '../../utils/validation-feedback';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -106,7 +107,7 @@ interface MarqueeState {
 @Component({
   selector: 'app-design-canvas',
   standalone: true,
-  imports: [CommonModule, FormsModule, ElementRendererComponent],
+  imports: [EditorIconComponent, CommonModule, FormsModule, ElementRendererComponent],
   templateUrl: './design-canvas.component.html',
   styleUrl: './design-canvas.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

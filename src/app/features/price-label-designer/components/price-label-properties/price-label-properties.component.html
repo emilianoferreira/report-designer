@@ -7,8 +7,8 @@
         <h2>{{ name }}</h2>
       </div>
       <div class="panel-actions">
-        <button class="icon-btn" (click)="duplicateElement()" title="Duplicar" aria-label="Duplicar elemento">⧉</button>
-        <button class="icon-btn danger" (click)="deleteElement()" title="Eliminar" aria-label="Eliminar elemento">×</button>
+        <button class="icon-btn" (click)="duplicateElement()" title="Duplicar" aria-label="Duplicar elemento"><app-editor-icon name="copy" /></button>
+        <button class="icon-btn danger" (click)="deleteElement()" title="Eliminar" aria-label="Eliminar elemento"><app-editor-icon name="delete" /></button>
       </div>
     </div>
 
@@ -35,11 +35,11 @@
           <input type="number" [(ngModel)]="y" (blur)="applyChanges()" step="0.5" aria-describedby="label-position-origin" />
         </label>
         <label>
-          Ancho
+          Ancho (mm)
           <input type="number" [(ngModel)]="width" (blur)="applyChanges()" min="2" step="0.5" />
         </label>
         <label>
-          Alto
+          Alto (mm)
           <input type="number" [(ngModel)]="height" (blur)="applyChanges()" min="2" step="0.5" />
         </label>
       </div>

@@ -11,7 +11,7 @@ export class LabelPrintWorkflowService extends LabelPrintSessionService implemen
   context?:PrintContext; lists:PriceList[]=[]; listCursor:string|null=null; listId=''; query='';
   results:ResolvedArticle[]=[]; searchCursor:string|null=null; searched=false;
   loading=false; searching=false; resolving=false; listing=false;
-  error=''; searchError=''; resolveError=''; notice=''; snapshot?:PrintSnapshot;
+  error=''; listError=''; searchError=''; resolveError=''; notice=''; snapshot?:PrintSnapshot;
   articles:PriceLabelArticle[]=[]; company:PriceLabelCompany={name:'',logo:'',currencySymbol:''};
   private initRequest=new Subscription(); private listRequest=new Subscription(); private searchRequest=new Subscription(); private resolveRequest=new Subscription();
   private authRequest:Subscription; private generation=0; private searchVersion=0; private alive=true;
@@ -48,8 +48,21 @@ export class LabelPrintWorkflowService extends LabelPrintSessionService implemen
     this.lists = draft.selectedList ? [draft.selectedList] : [];
   }
   loadLists():void {
-    if(this.listing)return; this.listing=true; this.error='';
-    this.listRequest=this.api.lists(this.listCursor||'').subscribe({next:page=>{this.lists=[...this.lists,...page.items.filter(x=>!this.lists.some(l=>l.id===x.id))];this.listCursor=page.nextCursor;this.listing=false;},error:e=>{this.listing=false;this.fail(e);}});
+    if (this.listing) return;
+    this.listing = true;
+    this.listError = '';
+    this.listRequest = this.api.lists(this.listCursor || '').subscribe({
+      next: page => {
+        this.lists = [...this.lists, ...page.items.filter(item => !this.lists.some(list => list.id === item.id))];
+        this.listCursor = page.nextCursor;
+        this.listing = false;
+      },
+      error: error => {
+        this.listing = false;
+        this.listError = 'No se pudieron cargar las listas de precios.';
+        this.failAuth(error);
+      }
+    });
   }
   selectList(id:string):void {
     if(id===this.listId)return; this.listId=id;this.snapshot=undefined;this.articles=[];this.notice='';
@@ -110,6 +123,7 @@ export class LabelPrintWorkflowService extends LabelPrintSessionService implemen
     this.generation++;this.searchVersion++;this.initRequest.unsubscribe();this.listRequest.unsubscribe();this.searchRequest.unsubscribe();this.resolveRequest.unsubscribe();
     this.lines=[];this.snapshot=undefined;this.articles=[];this.results=[];this.lists=[];this.context=undefined;this.listId='';this.listCursor=null;this.searchCursor=null;
     this.searchedQuery='';
+    this.listError='';
     this.loading=this.listing=this.searching=this.resolving=false;this.error='La sesión cambió o no tenés acceso. Volvé a iniciar sesión.';
   }
   ngOnDestroy():void {this.alive=false;this.clear();this.authRequest.unsubscribe();}
