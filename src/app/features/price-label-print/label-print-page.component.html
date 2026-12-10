@@ -37,41 +37,52 @@
     </div>
   }
 
-  <div class="print-setup">
     <section class="print-panel" aria-labelledby="print-setup-title">
       <h2 id="print-setup-title">Configuración del lote</h2>
-      @if (loadingTemplate) { <p class="field-note" role="status">Cargando moldes…</p> }
-      <label>Molde guardado
-        <select [disabled]="loadingTemplate" [ngModel]="template?.id || ''" (ngModelChange)="selectTemplate($event)">
-          <option value="">Seleccionar molde</option>
-          @for (saved of storage.templates$ | async; track saved.id) {
-            @if (!saved.calibration) { <option [value]="saved.id">{{ saved.name }}</option> }
-          }
-        </select>
-      </label>
-      @if (templateError) { <p class="batch-notice error" role="alert">{{ templateError }}</p> }
-      @if (templateLoadFailed) { <button type="button" (click)="retryTemplates()">Reintentar molde</button> }
-      @if (template; as selectedTemplate) {
-        @if (selectedTemplate.printProfiles?.thermal) {
-          <label>Perfil de impresión
-            <select [(ngModel)]="profile">
-              <option value="sheet">{{ sheetName(selectedTemplate) }}</option>
-              <option value="thermal">Rollo térmico</option>
-            </select>
-          </label>
+      <div class="setup-fields">
+        <div class="setup-field">
+          <label id="batch-template-label" for="batch-template">Molde guardado</label>
+          <app-searchable-select inputId="batch-template" density="regular" placeholder="Buscar molde"
+            [options]="(templateOptions$ | async) ?? []" [disabled]="loadingTemplate"
+            [ngModel]="template?.id || ''" (ngModelChange)="selectTemplate($event)" />
+          @if (loadingTemplate) { <p class="field-note" role="status">Cargando moldes…</p> }
+          @if (templateError) { <p class="batch-notice error" role="alert">{{ templateError }}</p> }
+          @if (templateLoadFailed) { <button type="button" (click)="retryTemplates()">Reintentar molde</button> }
+        </div>
+        @if (state.context?.available) {
+          <div class="setup-field">
+            <label id="batch-price-list-label" for="batch-price-list">Lista de precios</label>
+            <app-searchable-select #priceLists inputId="batch-price-list" density="regular"
+              placeholder="Buscar en las listas cargadas" [options]="priceListOptions"
+              [selectedLabel]="appliedListName(state.listId)" [loading]="state.listing"
+              [error]="state.listError" [hasMore]="!!state.listCursor"
+              [emptyMessage]="state.listCursor ? 'Sin coincidencias en las listas cargadas.' : 'Sin coincidencias.'"
+              [ngModel]="state.listId" (ngModelChange)="state.selectList($event)"
+              (loadMore)="state.loadLists()" (retry)="state.loadLists()" />
+            @if (!priceLists.open()) {
+              @if (state.listError) {
+                <p class="field-note" role="alert">{{ state.listError }}</p>
+                <button type="button" (click)="state.loadLists()">Reintentar listas</button>
+              } @else if (state.listing) {
+                <p class="field-note" role="status">Cargando listas…</p>
+              } @else if (!state.lists.length) {
+                <p class="field-note">No hay listas disponibles.</p>
+              }
+            }
+          </div>
         }
-      }
-      @if (state.context?.available) {
-        <label>Lista de precios
-          <select [ngModel]="state.listId" (ngModelChange)="state.selectList($event)">
-            <option value="">Seleccionar lista</option>
-            @for (list of state.lists; track list.id) { <option [value]="list.id">{{ list.name }}</option> }
-          </select>
-        </label>
-        @if (state.listing) { <p class="field-note" role="status">Cargando listas…</p> }
-        @if (state.listCursor) { <button [disabled]="state.listing" (click)="state.loadLists()">Más listas</button> }
-        @if (!state.listing && !state.lists.length) { <p class="field-note">No hay listas disponibles.</p> }
-      }
+        @if (template; as selectedTemplate) {
+          @if (selectedTemplate.printProfiles?.thermal) {
+            <div class="setup-field">
+              <label for="batch-print-profile">Perfil de impresión</label>
+              <select id="batch-print-profile" [(ngModel)]="profile">
+                <option value="sheet">{{ sheetName(selectedTemplate) }}</option>
+                <option value="thermal">Rollo térmico</option>
+              </select>
+            </div>
+          }
+        }
+      </div>
     </section>
 
     @if (state.context?.available) {
@@ -100,32 +111,42 @@
           </div>
         }
         @if (state.results.length) {
-          <section class="search-results" aria-label="Resultados de búsqueda">
-            <ul>
+          <div class="search-results">
+            <table aria-label="Resultados de búsqueda">
+              <thead>
+                <tr>
+                  <th scope="col">Artículo</th>
+                  <th scope="col" class="numeric">Precio de la lista</th>
+                  <th scope="col" class="result-action">Acción</th>
+                </tr>
+              </thead>
+              <tbody>
               @for (item of state.results; track item.articleId) {
                 @let added = selected(item.articleId);
-                <li>
-                  <span class="result-article">
-                    <strong>{{ item.article?.name }}</strong>
+                <tr>
+                  <th scope="row">
+                    {{ item.article?.name }}
                     <span class="article-code">{{ item.article?.code }}</span>
-                  </span>
-                  <span class="numeric">{{ item.price.amount ?? 'Sin precio' }} {{ item.price.currencyCode }}</span>
-                  <button [disabled]="!added && (state.total >= 100 || item.status !== 'available')"
-                    [attr.aria-disabled]="added ? true : null" (click)="state.select(item)">
-                    {{ added ? 'Agregado' : 'Agregar' }} {{ item.article?.code }}
-                  </button>
-                </li>
+                  </th>
+                  <td class="numeric">{{ item.price.amount ?? 'Sin precio' }} {{ item.price.currencyCode }}</td>
+                  <td class="result-action">
+                    <button type="button" [disabled]="!added && (state.total >= 100 || item.status !== 'available')"
+                      [attr.aria-label]="(added ? 'Agregado ' : 'Agregar ') + (item.article?.code || item.articleId)"
+                      [attr.aria-disabled]="added ? true : null" (click)="state.select(item)">
+                      {{ added ? 'Agregado' : 'Agregar' }}
+                    </button>
+                  </td>
+                </tr>
               }
-            </ul>
-          </section>
+              </tbody>
+            </table>
+          </div>
         }
         @if (state.searchCursor) {
           <button class="more-results" [disabled]="state.searching" (click)="state.search(true)">Más resultados</button>
         }
       </section>
     }
-  </div>
-
   <section class="print-panel print-batch" aria-labelledby="batch-title">
     <h2 #batchTitle id="batch-title" tabindex="-1" aria-live="polite">Lote · {{ state.total }} / 100 etiquetas</h2>
     @if (state.lines.length) {
