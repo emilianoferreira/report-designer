@@ -1,0 +1,9 @@
+Postgres ready
+Database connected
+Schema ready
+Users ready
+APIs ready; running security and concurrency checks.
+PASS: compiled UI + real demo API, editor creates mold, viewer opens saved mold, EAN13, quantities, list switch, thermal print and HTML export.
+PASS: label demo HTTP contracts, viewer, CSRF, pagination, company isolation and revoked session.
+PASS: both APIs, real isolated PostgreSQL, concurrent revision checks and existing security regressions.
+Stopping isolated services

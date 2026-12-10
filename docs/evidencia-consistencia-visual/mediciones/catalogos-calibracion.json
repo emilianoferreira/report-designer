@@ -1,0 +1,438 @@
+{
+  "chrome": "158.0.8127.108",
+  "pilot": [
+    {
+      "width": 1366,
+      "height": 768,
+      "reportes": {
+        "headingActions": [
+          {
+            "text": "+ Nuevo molde",
+            "x": 1180.6875,
+            "y": 51,
+            "width": 118.3125,
+            "height": 36,
+            "overflow": 0
+          }
+        ],
+        "iconActions": [
+          {
+            "text": "",
+            "x": 254,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          },
+          {
+            "text": "",
+            "x": 286,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          },
+          {
+            "text": "",
+            "x": 318,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          }
+        ],
+        "rowActions": [
+          {
+            "text": "Editar",
+            "x": 84,
+            "y": 449.5625,
+            "width": 60.265625,
+            "height": 32,
+            "overflow": 0
+          }
+        ],
+        "confirmActions": [
+          {
+            "text": "Cancelar",
+            "x": 710.90625,
+            "y": 437.5,
+            "width": 76.46875,
+            "height": 36,
+            "overflow": 0
+          },
+          {
+            "text": "Eliminar",
+            "x": 795.375,
+            "y": 437.5,
+            "width": 73.625,
+            "height": 36,
+            "overflow": 0
+          }
+        ]
+      },
+      "etiquetas": {
+        "headingActions": [
+          {
+            "text": "Preparar impresión",
+            "x": 1030.328125,
+            "y": 51,
+            "width": 138.359375,
+            "height": 36,
+            "overflow": 0
+          },
+          {
+            "text": "+ Nuevo molde",
+            "x": 1180.6875,
+            "y": 51,
+            "width": 118.3125,
+            "height": 36,
+            "overflow": 0
+          }
+        ],
+        "iconActions": [
+          {
+            "text": "",
+            "x": 286,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          },
+          {
+            "text": "",
+            "x": 318,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          }
+        ],
+        "rowActions": [
+          {
+            "text": "Editar",
+            "x": 84,
+            "y": 374.375,
+            "width": 60.265625,
+            "height": 32,
+            "overflow": 0
+          },
+          {
+            "text": "Preparar impresión",
+            "x": 152.265625,
+            "y": 374.375,
+            "width": 138.359375,
+            "height": 32,
+            "overflow": 0
+          }
+        ],
+        "confirmActions": [
+          {
+            "text": "Cancelar",
+            "x": 710.90625,
+            "y": 437.5,
+            "width": 76.46875,
+            "height": 36,
+            "overflow": 0
+          },
+          {
+            "text": "Eliminar",
+            "x": 795.375,
+            "y": 437.5,
+            "width": 73.625,
+            "height": 36,
+            "overflow": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "reportes": {
+        "headingActions": [
+          {
+            "text": "+ Nuevo molde",
+            "x": 1457.6875,
+            "y": 51,
+            "width": 118.3125,
+            "height": 36,
+            "overflow": 0
+          }
+        ],
+        "iconActions": [
+          {
+            "text": "",
+            "x": 531,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          },
+          {
+            "text": "",
+            "x": 563,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          },
+          {
+            "text": "",
+            "x": 595,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          }
+        ],
+        "rowActions": [
+          {
+            "text": "Editar",
+            "x": 361,
+            "y": 449.5625,
+            "width": 60.265625,
+            "height": 32,
+            "overflow": 0
+          }
+        ],
+        "confirmActions": [
+          {
+            "text": "Cancelar",
+            "x": 987.90625,
+            "y": 593.5,
+            "width": 76.46875,
+            "height": 36,
+            "overflow": 0
+          },
+          {
+            "text": "Eliminar",
+            "x": 1072.375,
+            "y": 593.5,
+            "width": 73.625,
+            "height": 36,
+            "overflow": 0
+          }
+        ]
+      },
+      "etiquetas": {
+        "headingActions": [
+          {
+            "text": "Preparar impresión",
+            "x": 1307.328125,
+            "y": 51,
+            "width": 138.359375,
+            "height": 36,
+            "overflow": 0
+          },
+          {
+            "text": "+ Nuevo molde",
+            "x": 1457.6875,
+            "y": 51,
+            "width": 118.3125,
+            "height": 36,
+            "overflow": 0
+          }
+        ],
+        "iconActions": [
+          {
+            "text": "",
+            "x": 563,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          },
+          {
+            "text": "",
+            "x": 595,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          }
+        ],
+        "rowActions": [
+          {
+            "text": "Editar",
+            "x": 361,
+            "y": 374.375,
+            "width": 60.265625,
+            "height": 32,
+            "overflow": 0
+          },
+          {
+            "text": "Preparar impresión",
+            "x": 429.265625,
+            "y": 374.375,
+            "width": 138.359375,
+            "height": 32,
+            "overflow": 0
+          }
+        ],
+        "confirmActions": [
+          {
+            "text": "Cancelar",
+            "x": 987.90625,
+            "y": 593.5,
+            "width": 76.46875,
+            "height": 36,
+            "overflow": 0
+          },
+          {
+            "text": "Eliminar",
+            "x": 1072.375,
+            "y": 593.5,
+            "width": 73.625,
+            "height": 36,
+            "overflow": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "reportes": {
+        "headingActions": [
+          {
+            "text": "+ Nuevo molde",
+            "x": 1777.6875,
+            "y": 51,
+            "width": 118.3125,
+            "height": 36,
+            "overflow": 0
+          }
+        ],
+        "iconActions": [
+          {
+            "text": "",
+            "x": 851,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          },
+          {
+            "text": "",
+            "x": 883,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          },
+          {
+            "text": "",
+            "x": 915,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          }
+        ],
+        "rowActions": [
+          {
+            "text": "Editar",
+            "x": 681,
+            "y": 449.5625,
+            "width": 60.265625,
+            "height": 32,
+            "overflow": 0
+          }
+        ],
+        "confirmActions": [
+          {
+            "text": "Cancelar",
+            "x": 1307.90625,
+            "y": 773.5,
+            "width": 76.46875,
+            "height": 36,
+            "overflow": 0
+          },
+          {
+            "text": "Eliminar",
+            "x": 1392.375,
+            "y": 773.5,
+            "width": 73.625,
+            "height": 36,
+            "overflow": 0
+          }
+        ]
+      },
+      "etiquetas": {
+        "headingActions": [
+          {
+            "text": "Preparar impresión",
+            "x": 1627.328125,
+            "y": 51,
+            "width": 138.359375,
+            "height": 36,
+            "overflow": 0
+          },
+          {
+            "text": "+ Nuevo molde",
+            "x": 1777.6875,
+            "y": 51,
+            "width": 118.3125,
+            "height": 36,
+            "overflow": 0
+          }
+        ],
+        "iconActions": [
+          {
+            "text": "",
+            "x": 883,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          },
+          {
+            "text": "",
+            "x": 915,
+            "y": 203,
+            "width": 28,
+            "height": 28,
+            "overflow": 0
+          }
+        ],
+        "rowActions": [
+          {
+            "text": "Editar",
+            "x": 681,
+            "y": 374.375,
+            "width": 60.265625,
+            "height": 32,
+            "overflow": 0
+          },
+          {
+            "text": "Preparar impresión",
+            "x": 749.265625,
+            "y": 374.375,
+            "width": 138.359375,
+            "height": 32,
+            "overflow": 0
+          }
+        ],
+        "confirmActions": [
+          {
+            "text": "Cancelar",
+            "x": 1307.90625,
+            "y": 773.5,
+            "width": 76.46875,
+            "height": 36,
+            "overflow": 0
+          },
+          {
+            "text": "Eliminar",
+            "x": 1392.375,
+            "y": 773.5,
+            "width": 73.625,
+            "height": 36,
+            "overflow": 0
+          }
+        ]
+      }
+    }
+  ],
+  "critical": {}
+}

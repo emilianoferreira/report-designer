@@ -1,0 +1,9 @@
+Same blockers, decisions, pages and stale handling vs 21136e4 for 8 cases.
+a4 known 1 block refresh
+a4 missing 1 allow refresh
+a4 conflict 1 allow refresh
+a4 non-cfe 1 allow refresh
+ticket-80 known 1 block refresh
+ticket-80 missing 1 allow refresh
+ticket-80 conflict 1 allow refresh
+ticket-80 non-cfe 1 allow refresh

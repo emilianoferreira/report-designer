@@ -1,0 +1,53 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "widths": [
+      98,
+      98,
+      98
+    ],
+    "addedWidth": 98,
+    "requestedListPages": [
+      0,
+      25,
+      25,
+      50,
+      75
+    ]
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      98,
+      98,
+      98
+    ],
+    "addedWidth": 98,
+    "requestedListPages": [
+      0,
+      25,
+      25,
+      50,
+      75
+    ]
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "widths": [
+      98,
+      98,
+      98
+    ],
+    "addedWidth": 98,
+    "requestedListPages": [
+      0,
+      25,
+      25,
+      50,
+      75
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "buildSha256": "92b4753d6eaa7bea9340c1ab19ba1c3d9bfee52bfb9b9661281ac186f1cb4103",
+  "results": [
+    {
+      "name": "build",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/build.log"
+    },
+    {
+      "name": "angular",
+      "status": "known-failure",
+      "exitCode": 1,
+      "log": "cierre-angular-extracto.txt"
+    },
+    {
+      "name": "catalogos-calibracion",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/catalogos-calibracion.log"
+    },
+    {
+      "name": "selectores",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/selectores.log"
+    },
+    {
+      "name": "lotes-distribucion",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/lotes-distribucion.log"
+    },
+    {
+      "name": "editores",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/editores.log"
+    },
+    {
+      "name": "vistas-previas-dgi",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/vistas-previas-dgi.log"
+    },
+    {
+      "name": "geometria",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/geometria.log"
+    },
+    {
+      "name": "interacciones",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/interacciones.log"
+    },
+    {
+      "name": "bloques-paginas",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/bloques-paginas.log"
+    },
+    {
+      "name": "html-pdf",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/html-pdf.log"
+    },
+    {
+      "name": "fiscal",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/fiscal.log"
+    },
+    {
+      "name": "fiscal-guiado",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/fiscal-guiado.log"
+    },
+    {
+      "name": "fiscal-contenido",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/fiscal-contenido.log"
+    },
+    {
+      "name": "fiscal-contrato",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/fiscal-contrato.log"
+    },
+    {
+      "name": "etiquetas",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/etiquetas.log"
+    },
+    {
+      "name": "lotes-impresion",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/lotes-impresion.log"
+    },
+    {
+      "name": "reportes-compatibilidad",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/reportes-compatibilidad.log"
+    },
+    {
+      "name": "paridad-fiscal",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "registros/paridad-fiscal.log"
+    }
+  ]
+}
