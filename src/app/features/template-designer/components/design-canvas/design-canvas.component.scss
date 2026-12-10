@@ -43,23 +43,13 @@ $margin-color: rgba(255, 0, 0, 0.08);
 
 .toolbar-group {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
 }
 
-.toolbar-btn {
-  @include theme.action;
-  @include theme.secondary-action;
-  min-height: var(--designer-control-compact);
-  padding-inline: 6px;
-  white-space: nowrap;
-
-  &.active {
-    background: var(--designer-tint);
-    border-color: var(--designer-brand);
-    color: var(--designer-brand-dark);
-  }
-}
+.toolbar-btn { @include theme.editor-tools; }
+.toolbar-icon { @include theme.icon-action; }
 
 .zoom-label {
   font-size: 12px;

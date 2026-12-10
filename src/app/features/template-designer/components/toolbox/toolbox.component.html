@@ -17,14 +17,14 @@
       <input id="report-section-height" type="number" min="0" max="1000" step="0.1"
         [value]="template.sections[section].height" (change)="setSectionHeight(section, $any($event.target))" />
       @if (template.sections[section].elements.length) {
-        <label for="report-section-element">Elementos</label>
-        <select id="report-section-element" [value]="selected?.length === 1 ? selected?.[0]?.id : ''"
-          (change)="selectElement(section, $any($event.target).value)">
-          <option value="">Seleccionar elemento</option>
-          @for (element of template.sections[section].elements; track element.id) {
-            <option [value]="element.id">{{ element.name }}</option>
-          }
-        </select>
+        <label id="report-section-element-label" for="report-section-element">Elementos</label>
+        <app-searchable-select inputId="report-section-element" placeholder="Buscar elemento"
+          [options]="template.sections[section].elements | elementOptions"
+          [ngModel]="selected?.length === 1 ? selected?.[0]?.id : ''"
+          (optionSelected)="selectElement(section, $event)" />
+        @if ((selected?.length ?? 0) > 1) {
+          <p>{{ selected?.length }} elementos seleccionados</p>
+        }
       }
       @if (section === 'detail') {
         @if (generatedTicketDetail) {

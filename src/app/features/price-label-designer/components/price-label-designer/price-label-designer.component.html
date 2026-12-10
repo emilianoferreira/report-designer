@@ -19,8 +19,8 @@
   }
   <header class="designer-header">
     <div class="header-left">
-      <button class="back-btn" (click)="goToDocuments()" [attr.aria-label]="hasBatchToResume ? 'Salir del editor y volver al lote' : 'Volver a documentos'">←</button>
-      <span class="app-logo">Diseñador</span><span class="header-separator">|</span>
+      <button class="back-btn" (click)="goToDocuments()" [attr.aria-label]="hasBatchToResume ? 'Salir del editor y volver al lote' : 'Volver a documentos'"><app-editor-icon name="back" /></button>
+      <span class="app-logo">Diseñador</span><span class="header-separator" aria-hidden="true">|</span>
       <input class="template-name-input" aria-label="Nombre del molde" [readOnly]="!canEdit" [ngModel]="template.name" (blur)="canEdit && updateName($any($event.target).value)" />
       @if (hasUnsavedChanges()) { <span class="dirty-indicator" title="Cambios sin guardar" aria-label="Cambios sin guardar">●</span> }
     </div>
@@ -60,7 +60,8 @@
           <button class="danger" [disabled]="saving" (click)="deleteTemplate(); templateMenu.open = false">Eliminar molde</button>
         </div>
       </details>
-      <button class="header-btn primary" [class.has-changes]="hasUnsavedChanges()" [disabled]="!!layoutError" [attr.aria-disabled]="saving ? true : null" (click)="saveTemplate()">{{ saving ? 'Guardando…' : 'Guardar' }}</button>
+      <button class="header-btn save-btn" [class.has-changes]="hasUnsavedChanges()" [disabled]="!!layoutError"
+        [attr.aria-disabled]="saving ? true : null" [attr.aria-busy]="saving" (click)="saveTemplate()">{{ saving ? 'Guardando…' : 'Guardar' }}</button>
       }
     </div>
   </header>
@@ -79,17 +80,14 @@
     </div>
     <div class="designer-body">
       <aside class="left-panel" [class.collapsed]="leftPanelCollapsed" aria-label="Herramientas">
-        <div class="panel-content" [hidden]="leftPanelCollapsed">
+        <div class="panel-content" id="label-tools-panel" [hidden]="leftPanelCollapsed">
           <h2 class="panel-title">Herramientas</h2>
           @if (template.elements.length) {
             <div class="element-picker">
-              <label for="label-element-picker">Elemento del molde</label>
-              <select id="label-element-picker" [ngModel]="selectedElementId ?? ''" (ngModelChange)="selectElement($event || null)">
-                <option value="">Seleccionar elemento</option>
-                @for (element of template.elements; track element.id) {
-                  <option [value]="element.id">{{ element.name }}</option>
-                }
-              </select>
+              <label id="label-element-picker-label" for="label-element-picker">Elemento del molde</label>
+              <app-searchable-select inputId="label-element-picker" placeholder="Buscar elemento"
+                [options]="template.elements | elementOptions" [ngModel]="selectedElementId ?? ''"
+                (ngModelChange)="selectElement($event || null)" />
             </div>
           }
           <p class="category-label">Elementos</p>
@@ -102,7 +100,8 @@
           </div>
           <p class="tool-hint">Arrastra al lienzo o haz clic para agregar.</p>
         </div>
-        <button class="panel-toggle" (click)="leftPanelCollapsed = !leftPanelCollapsed" [attr.aria-expanded]="!leftPanelCollapsed" [attr.aria-label]="leftPanelCollapsed ? 'Mostrar herramientas' : 'Ocultar herramientas'">{{ leftPanelCollapsed ? '▸' : '◂' }}</button>
+        <button class="panel-toggle" (click)="leftPanelCollapsed = !leftPanelCollapsed" aria-controls="label-tools-panel"
+          [attr.aria-expanded]="!leftPanelCollapsed" [attr.aria-label]="leftPanelCollapsed ? 'Mostrar herramientas' : 'Ocultar herramientas'"><app-editor-icon [name]="leftPanelCollapsed ? 'right' : 'left'" /></button>
       </aside>
       <main class="canvas-panel">
         <app-price-label-canvas
@@ -116,8 +115,9 @@
         />
       </main>
       <aside class="right-panel" [class.collapsed]="rightPanelCollapsed" aria-label="Propiedades">
-        <button class="panel-toggle" (click)="rightPanelCollapsed = !rightPanelCollapsed" [attr.aria-expanded]="!rightPanelCollapsed" [attr.aria-label]="rightPanelCollapsed ? 'Mostrar propiedades' : 'Ocultar propiedades'">{{ rightPanelCollapsed ? '◂' : '▸' }}</button>
-        <div class="panel-content inspector" [hidden]="rightPanelCollapsed">
+        <button class="panel-toggle" (click)="rightPanelCollapsed = !rightPanelCollapsed" aria-controls="label-properties-panel"
+          [attr.aria-expanded]="!rightPanelCollapsed" [attr.aria-label]="rightPanelCollapsed ? 'Mostrar propiedades' : 'Ocultar propiedades'"><app-editor-icon [name]="rightPanelCollapsed ? 'left' : 'right'" /></button>
+        <div class="panel-content inspector" id="label-properties-panel" [hidden]="rightPanelCollapsed">
           @if (settingsOpen) {
             <div class="inspector-heading">
               <span>Configuración de impresión</span>
@@ -264,10 +264,8 @@
     </div>
   } @else {
     <main class="preview-panel">
-      <div class="simulation-toolbar">
-      @if (template.calibration) {
-        <p role="status">Patrón de calibración · imprimí a tamaño real (100 %).</p>
-      } @else {
+      @if (!template.calibration) {
+        <div class="simulation-toolbar">
         <p role="status">Demostración — artículos de ejemplo.</p>
         <label class="simulation-picker">Datos ficticios de diseño
           <select [ngModel]="simulationIndex" (ngModelChange)="selectSimulation($event)">
@@ -276,8 +274,8 @@
             }
           </select>
         </label>
+        </div>
       }
-      </div>
       <app-price-label-preview [template]="template" [articles]="previewArticles" [company]="sampleCompany"
         [allowElementNavigation]="canEdit" (elementRequested)="returnToElement($event)" />
     </main>

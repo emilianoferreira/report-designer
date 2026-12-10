@@ -4,25 +4,24 @@
   <!-- ─── Top Bar ─── -->
   <header class="designer-header">
     <div class="header-left">
-      <button class="back-btn" (click)="goBack()" title="Volver a la lista de moldes">
-        ←
+      <button class="back-btn" (click)="goBack()" aria-label="Volver a la lista de moldes" title="Volver a la lista de moldes">
+        <app-editor-icon name="back" />
       </button>
       <span class="app-logo">Diseñador</span>
-      <span class="header-separator">|</span>
-      <span class="template-name">
-        {{ templateName }}
-        @if (isDirty) {
-          <span class="dirty-indicator" title="Cambios sin guardar">●</span>
-        }
-      </span>
+      <span class="header-separator" aria-hidden="true">|</span>
+      <span class="template-name" tabindex="0" [title]="templateName">{{ templateName }}</span>
+      @if (isDirty) {
+        <span class="dirty-indicator" title="Cambios sin guardar" aria-label="Cambios sin guardar">●</span>
+      }
     </div>
 
     <!-- View mode toggle -->
     <div class="header-center">
-      <div class="view-toggle">
+      <div class="view-toggle" role="group" aria-label="Modo del diseñador">
         <button
           class="toggle-btn"
           [class.active]="viewMode === 'design'"
+          [attr.aria-pressed]="viewMode === 'design'"
           (click)="setViewMode('design')"
           title="Editar el molde y sus elementos"
         >
@@ -31,15 +30,16 @@
         <button
           class="toggle-btn"
           [class.active]="viewMode === 'preview'"
+          [attr.aria-pressed]="viewMode === 'preview'"
           (click)="setViewMode('preview')"
           title="Vista previa del documento con datos de ejemplo"
         >
           Vista Previa
         </button>
-        <button class="toggle-btn" [class.active]="viewMode === 'fiscal'" (click)="setViewMode('fiscal')">
+        <button class="toggle-btn" [class.active]="viewMode === 'fiscal'" [attr.aria-pressed]="viewMode === 'fiscal'" (click)="setViewMode('fiscal')">
           Perfil fiscal
         </button>
-        <button class="toggle-btn" [class.active]="viewMode === 'results'" (click)="setViewMode('results')">Análisis fiscal</button>
+        <button class="toggle-btn" [class.active]="viewMode === 'results'" [attr.aria-pressed]="viewMode === 'results'" (click)="setViewMode('results')">Análisis fiscal</button>
       </div>
     </div>
 
@@ -301,7 +301,7 @@
   <div class="designer-body">
     @if (viewMode === 'design') {
       <!-- Design mode: Toolbox | Canvas | Properties -->
-      <aside class="panel panel-left" [class.collapsed]="leftPanelCollapsed" aria-label="Herramientas y control DGI">
+      <aside class="panel panel-left" [class.collapsed]="leftPanelCollapsed" [class.showing-dgi]="leftPanelView === 'dgi'" aria-label="Herramientas y control DGI">
         <div class="panel-content" id="report-left-panel" [hidden]="leftPanelCollapsed">
           <div class="left-panel-modes" role="group" aria-label="Vista del panel izquierdo">
             <button type="button" [attr.aria-pressed]="leftPanelView === 'tools'" aria-controls="report-tools-view"
@@ -325,7 +325,7 @@
             [attr.aria-label]="leftPanelCollapsed ? 'Mostrar panel izquierdo' : 'Ocultar panel izquierdo'"
             [title]="leftPanelCollapsed ? 'Mostrar panel izquierdo' : 'Ocultar panel izquierdo'"
           >
-            {{ leftPanelCollapsed ? '▶' : '◀' }}
+            <app-editor-icon [name]="leftPanelCollapsed ? 'right' : 'left'" />
           </button>
         </div>
       </aside>
@@ -339,16 +339,17 @@
           <button
             class="panel-toggle"
             (click)="toggleRightPanel()"
+            aria-controls="report-right-panel"
+            [attr.aria-expanded]="!rightPanelCollapsed"
+            [attr.aria-label]="rightPanelCollapsed ? 'Mostrar propiedades' : 'Ocultar propiedades'"
             [title]="rightPanelCollapsed ? 'Mostrar propiedades' : 'Ocultar propiedades'"
           >
-            {{ rightPanelCollapsed ? '◀' : '▶' }}
+            <app-editor-icon [name]="rightPanelCollapsed ? 'left' : 'right'" />
           </button>
         </div>
-        @if (!rightPanelCollapsed) {
-          <div class="panel-content">
-            <app-properties-panel (reviewFiscal)="reviewSelection()" />
-          </div>
-        }
+        <div class="panel-content" id="report-right-panel" [hidden]="rightPanelCollapsed">
+          <app-properties-panel (reviewFiscal)="reviewSelection()" />
+        </div>
       </aside>
     } @else if (viewMode === 'fiscal') {
       <main class="panel panel-full"><app-fiscal-profile /></main>

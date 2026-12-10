@@ -3,14 +3,10 @@
 :host { @include theme.ui-tokens; }
 
 .mold-form-modal {
+  @include theme.dialog-surface;
   width: min(30rem, calc(100% - 32px));
   max-height: calc(100% - 32px);
   padding: 0;
-  border: 0;
-  border-radius: var(--designer-radius-surface);
-  background: var(--designer-surface);
-  color: var(--designer-text);
-  box-shadow: var(--designer-shadow-overlay);
 
   &::backdrop { background: var(--designer-scrim); }
   form { padding: var(--designer-space-6); }
@@ -33,20 +29,12 @@
 .required { color: var(--designer-danger); }
 
 .form-input {
-  width: 100%;
-  min-height: var(--designer-control-prominent);
-  padding: var(--designer-space-2) var(--designer-space-3);
-  border: 1px solid var(--designer-control-border);
-  border-radius: var(--designer-radius-control);
-  background: var(--designer-surface);
-  color: var(--designer-text);
-  font: inherit;
-  font-size: var(--designer-font-control);
+  @include theme.field(var(--designer-control-prominent));
 }
 
 .form-textarea {
   resize: vertical;
-  min-height: 60px;
+  min-block-size: 60px;
 }
 
 .form-group p {
@@ -56,29 +44,43 @@
   line-height: 1.5;
 }
 
-[role='alert'] {
-  padding: var(--designer-space-3);
-  border-inline-start: 3px solid var(--designer-danger);
+.form-help {
+  margin-block-start: var(--designer-space-2);
+  padding: var(--designer-space-2) var(--designer-space-3);
   border-radius: var(--designer-radius-control);
-  background: var(--designer-danger-tint);
-  color: var(--designer-danger);
+  background: var(--designer-info-tint);
+
+  p { color: var(--designer-info); }
+  p:first-child { margin-block-start: 0; font-weight: 600; }
+}
+
+[role='alert'] {
+  @include theme.error-notice;
+  padding: var(--designer-space-3);
+  border-radius: var(--designer-radius-control);
 }
 
 .form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--designer-space-2);
+  @include theme.dialog-actions;
   margin-top: var(--designer-space-6);
 }
 
 .form-btn {
-  @include theme.action;
-  min-height: var(--designer-control-prominent);
+  @include theme.action(var(--designer-control-prominent));
 }
 
 .form-btn.cancel { @include theme.secondary-action; }
 .form-btn.primary {
   @include theme.filled-action(var(--designer-brand), var(--designer-brand-dark));
+}
+
+.form-progress {
+  margin: 0;
+  color: var(--designer-muted);
+  font-size: var(--designer-font-meta);
+  text-align: end;
+
+  &:not(:empty) { margin-top: var(--designer-space-2); }
 }
 
 :is(input, select, textarea, button):focus-visible { @include theme.focus-ring; }

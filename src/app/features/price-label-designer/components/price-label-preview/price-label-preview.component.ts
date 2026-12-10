@@ -16,7 +16,8 @@ interface BatchDiagnosticGroup {
 }
 @Component({
   selector:'app-price-label-preview', standalone:true, imports:[CommonModule,FormsModule],
-  templateUrl:'./price-label-preview.component.html', styleUrl:'./price-label-preview.component.scss'
+  templateUrl: './price-label-preview.component.html',
+  styleUrls: ['./price-label-preview.component.scss', '../../../../shared/styles/designer-preview-controls.scss']
 })
 export class PriceLabelPreviewComponent implements OnChanges, AfterViewInit, OnDestroy {
   @ViewChild('previewFrame') previewFrame!:ElementRef<HTMLIFrameElement>;

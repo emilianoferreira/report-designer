@@ -5,30 +5,30 @@
   <div class="canvas-toolbar">
     <div class="toolbar-group">
       <button
-        class="toolbar-btn"
+        class="toolbar-btn toolbar-icon" aria-label="Deshacer"
         [disabled]="!templateState.canUndo"
         (click)="templateState.undo(); cdr.markForCheck()"
         title="Deshacer (Ctrl+Z)"
       >
-        <span>↩</span>
+        <app-editor-icon name="undo" />
       </button>
       <button
-        class="toolbar-btn"
+        class="toolbar-btn toolbar-icon" aria-label="Rehacer"
         [disabled]="!templateState.canRedo"
         (click)="templateState.redo(); cdr.markForCheck()"
         title="Rehacer (Ctrl+Y)"
       >
-        <span>↪</span>
+        <app-editor-icon name="redo" />
       </button>
     </div>
     <div class="toolbar-separator"></div>
     <div class="toolbar-group">
-      <button class="toolbar-btn" (click)="zoomOut()" title="Alejar la vista del lienzo">
-        <span>&minus;</span>
+      <button class="toolbar-btn toolbar-icon" aria-label="Alejar" (click)="zoomOut()" title="Alejar la vista del lienzo">
+        <app-editor-icon name="minus" />
       </button>
       <span class="zoom-label" title="Nivel de zoom actual">{{ (zoom * 100) | number:'1.0-0' }}%</span>
-      <button class="toolbar-btn" (click)="zoomIn()" title="Acercar la vista del lienzo">
-        <span>+</span>
+      <button class="toolbar-btn toolbar-icon" aria-label="Acercar" (click)="zoomIn()" title="Acercar la vista del lienzo">
+        <app-editor-icon name="plus" />
       </button>
       <button class="toolbar-btn" (click)="resetZoom()" title="Restaurar zoom al 100%">
         <span>1:1</span>
@@ -83,7 +83,7 @@
           [(ngModel)]="customWidth"
           (change)="onCustomDimensionChange()"
           min="20" max="500"
-          title="Ancho en milímetros"
+          aria-label="Ancho en milímetros" title="Ancho en milímetros"
           placeholder="Ancho"
         />
         <span class="toolbar-label dim">×</span>
@@ -93,7 +93,7 @@
           [(ngModel)]="customHeight"
           (change)="onCustomDimensionChange()"
           min="20" max="1000"
-          title="Alto en milímetros"
+          aria-label="Alto en milímetros" title="Alto en milímetros"
           placeholder="Alto"
         />
         <span class="toolbar-label dim">mm</span>

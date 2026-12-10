@@ -1,3 +1,4 @@
+import { EditorIconComponent } from '../../../../shared/components/editor-icon.component';
 import { labelPresentation } from '../../utils/label-presentation';
 import { CommonModule } from '@angular/common';
 import {
@@ -42,7 +43,7 @@ interface DragState {
 @Component({
   selector: 'app-price-label-canvas',
   standalone: true,
-  imports: [CommonModule, LabelBarcodeDirective],
+  imports: [EditorIconComponent, CommonModule, LabelBarcodeDirective],
   templateUrl: './price-label-canvas.component.html',
   styleUrl: './price-label-canvas.component.scss'
 })
