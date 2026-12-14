@@ -1,0 +1,56 @@
+{
+  "status": "pending-review",
+  "applicationCommit": null,
+  "project": "report-designer-production",
+  "server": null,
+  "publicHost": null,
+  "bindAddress": "127.0.0.1",
+  "httpsPort": 443,
+  "redirectPort": 80,
+  "images": {
+    "web": null,
+    "dotnet": null,
+    "gateway": null
+  },
+  "secretsDirectory": null,
+  "tlsCertificateFile": null,
+  "tlsPrivateKeyFile": null,
+  "backup": {
+    "directory": null,
+    "recipient": null,
+    "passfile": null,
+    "role": null,
+    "offsiteDestination": null,
+    "retentionDays": null
+  },
+  "restoreValidation": {
+    "host": null,
+    "port": 3306,
+    "administrativeRole": null,
+    "caFile": null,
+    "passfile": null,
+    "ageIdentityFile": null,
+    "evidence": null
+  },
+  "maintenanceWindow": null,
+  "currentIngress": null,
+  "writerDrainProcedure": null,
+  "rollbackCriteria": null,
+  "operator": null,
+  "monitoringOwner": null,
+  "rpo": null,
+  "rto": null,
+  "mysql": {
+    "host": null,
+    "database": null,
+    "port": 3306,
+    "version": "8.4",
+    "applicationRole": null,
+    "caFile": null
+  },
+  "previousImages": {
+    "web": null,
+    "dotnet": null
+  },
+  "previousSchemaCompatible": false
+}
