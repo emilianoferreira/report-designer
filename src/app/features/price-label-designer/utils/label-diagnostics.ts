@@ -14,6 +14,14 @@ export interface LabelDiagnostic {
   quantity?: number;
 }
 
+/** Display a diagnostic below its article heading without repeating the article name. */
+export function batchDiagnosticMessage(issue: LabelDiagnostic): string {
+  const articlePrefix = issue.articleName ? issue.articleName + ' · ' : '';
+  const message = issue.message.startsWith(articlePrefix) ? issue.message.slice(articlePrefix.length) : issue.message;
+  const elementPrefix = issue.elementName ? issue.elementName + ': ' : '';
+  return message.startsWith(elementPrefix) ? message : elementPrefix + message;
+}
+
 /** Enrich and collapse repeated copies without discarding affected pages. */
 export function summarizeDiagnostics(issues: LabelDiagnostic[], articles: PriceLabelArticle[], copies: number, capacity: number): LabelDiagnostic[] {
   const locations = new Map<string, {quantity:number; pages:Set<number>}>();

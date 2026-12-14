@@ -1,0 +1,32 @@
+a4 · original · pass · pass · allow
+a4 · abreviatura · pass · pass · allow
+a4 · variante por revisar · pending · pass · allow
+a4 · leyenda y hash juntos · pass · pass · allow
+a4 · leyenda en preimpreso · pending · pass · allow
+a4 · gráfico no interpretable · pass · pending · allow
+a4 · sin leyenda · fail · pass · block · QR-04
+a4 · hash incorrecto · fail · pass · block · QR-04
+a4 · sin razón social · pass · fail · block · ID-01
+a4 · texto equivalente · pass · pass · allow
+a4 · texto equivalente con rol · pass · pass · allow
+a4 · fórmula equivalente · pass · pass · allow
+a4 · preimpreso · pass · pending · allow
+a4 · sin dato fuente · pass · pending · allow
+a4 · sin nombre comercial · pass · pass · allow
+a4 · 25 artículos · pass/pass · pass/pass · allow
+ticket-80 · original · pass · pass · allow
+ticket-80 · abreviatura · pass · pass · allow
+ticket-80 · variante por revisar · pending · pass · allow
+ticket-80 · leyenda y hash juntos · pass · pass · allow
+ticket-80 · leyenda en preimpreso · pending · pass · allow
+ticket-80 · gráfico no interpretable · pass · pending · allow
+ticket-80 · sin leyenda · fail · pass · block · QR-04
+ticket-80 · hash incorrecto · fail · pass · block · QR-04
+ticket-80 · sin razón social · pass · fail · block · ID-01
+ticket-80 · texto equivalente · pass · pass · allow
+ticket-80 · texto equivalente con rol · pass · pass · allow
+ticket-80 · fórmula equivalente · pass · pass · allow
+ticket-80 · preimpreso · pass · pending · allow
+ticket-80 · sin dato fuente · pass · pending · allow
+ticket-80 · sin nombre comercial · pass · pass · allow
+ticket-80 · 25 artículos · pass · pass · allow

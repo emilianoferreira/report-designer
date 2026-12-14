@@ -1,3 +1,4 @@
+import { fiscalReferenceUrl } from '../../utils/fiscal-rule-catalogue';
 import { measureRenderSurface } from '../../utils/measure-render-surface';
 import { inject } from '@angular/core';
 import { REPORT_SCENARIOS, ScenarioMode, ValidationSessionService } from '../../services/validation-session.service';
@@ -69,6 +70,7 @@ export class PreviewComponent implements OnInit, OnDestroy {
   renderedReport?: RenderedFiscalReport;
   feedback?: ValidationFeedback;
   reportPending = true;
+  readonly fiscalReferenceUrl = fiscalReferenceUrl;
   readonly isContentFinding = isContentValidationFinding;
   printing = false;
   printMessage = '';
@@ -97,6 +99,8 @@ export class PreviewComponent implements OnInit, OnDestroy {
   sampleSize = 0;
   get pageCount(): number { return this.preparedPages.length; }
   get outputReady(): boolean { return this.previewReady && !this.paginationPending; }
+
+  @ViewChild('pageStatus') private pageStatus?: ElementRef<HTMLElement>;
 
   showPage(index: number): void {
     const page = this.preparedPages[index - 1];
@@ -255,6 +259,8 @@ export class PreviewComponent implements OnInit, OnDestroy {
     if (this.viewMode === 'render' && this.validation?.requestedPage) {
       this.showPage(this.validation.requestedPage);
       this.validation.requestedPage = undefined;
+      this.cdr.detectChanges();
+      this.pageStatus?.nativeElement.focus({ preventScroll: true });
     }
     this.cdr.markForCheck();
     return doc;

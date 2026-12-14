@@ -72,13 +72,36 @@ const assert = require('node:assert/strict');
       const toggle = page.getByRole('button', { name: 'Configuración de impresión', exact: true });
       if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
     }
-    async function dataTab() { await page.locator('app-price-label-properties').getByRole('button', { name: 'Datos', exact: true }).click(); }
+    async function dataTab() {
+      const back = page.getByRole('button', { name: 'Volver a propiedades', exact: true });
+      if (await back.isVisible()) await back.click();
+      await page.locator('app-price-label-properties').getByRole('button', { name: 'Datos', exact: true }).click();
+    }
     const initialBarcode = await page.locator('.barcode-content svg').evaluate(el => { const clone = el.cloneNode(true); clone.removeAttribute('style'); return clone.outerHTML; });
     assert.equal(await page.locator('.designer-header').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(102, 22, 75)');
     await page.getByRole('button', { name: 'Ocultar herramientas', exact: true }).click();
     await page.getByRole('button', { name: 'Ocultar propiedades', exact: true }).click();
     await page.getByRole('button', { name: 'Mostrar herramientas', exact: true }).click();
     await page.getByRole('button', { name: 'Mostrar propiedades', exact: true }).click();
+    const elementPicker = page.getByLabel('Elemento del molde', { exact: true });
+    await elementPicker.selectOption({ index: 1 });
+    const selectedElement = await elementPicker.inputValue();
+    const data = page.locator('app-price-label-properties').getByRole('button', { name: 'Datos', exact: true });
+    await data.click();
+    for (const [width, height] of [[1366, 768], [1920, 1080], [2560, 1440]]) {
+      await page.setViewportSize({ width, height });
+      const canvas = page.locator('.canvas-panel');
+      const before = await canvas.boundingBox();
+      await openSettings();
+      await expect(page.locator('#print-settings')).toBeFocused();
+      assert.deepEqual(await canvas.boundingBox(), before);
+      await expect(data).toBeHidden();
+      await page.getByRole('button', { name: 'Volver a propiedades', exact: true }).click();
+      await expect(elementPicker).toHaveValue(selectedElement);
+      await expect(data).toHaveAttribute('aria-pressed', 'true');
+    }
+    await elementPicker.selectOption('');
+    await page.setViewportSize({ width: 1600, height: 1000 });
     fs.mkdirSync('tmp', { recursive: true });
     await page.screenshot({ path: 'tmp/labels-desktop.png' });
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -258,9 +281,11 @@ const assert = require('node:assert/strict');
     await page.getByRole('button',{name:'Guardar',exact:true}).click();
     await page.getByRole('button',{name:'Guardar borrador como copia',exact:true}).waitFor();
     assert.equal(await name.inputValue(),'Mi borrador');
+    const copyResponse = page.waitForResponse(r => r.request().method() === 'POST' &&
+      new URL(r.url()).pathname === '/api/templates');
     await page.getByRole('button',{name:'Guardar borrador como copia',exact:true}).click();
-    await page.waitForFunction(() => document.querySelector('button.primary:not(:disabled):not([aria-disabled=true])'));
-    assert.equal(await name.inputValue(),'Mi borrador (copia)');
+    assert.ok((await copyResponse).ok());
+    await expect(name).toHaveValue('Mi borrador (copia)');
     assert.equal(creations,beforeConflictCreations+2);
     row = {...row, version:row.version+1, nombre:'Versión remota'};
     await page.getByRole('button',{name:'Guardar',exact:true}).click();

@@ -17,3 +17,129 @@
   }
   [hidden] { display: none !important; }
 }
+
+// Opt-in tokens for product UI. Keep the legacy editor mixin stable during the pilot.
+@mixin ui-tokens {
+  @include tokens;
+  --designer-surface: #fff;
+  --designer-background: #f5f4f6;
+  --designer-text: #25232a;
+  --designer-muted: #595661;
+  --designer-control-border: #8e8590;
+  --designer-success: #216844;
+  --designer-warning: #805700;
+  --designer-warning-tint: #fff5da;
+  --designer-danger: #a12631;
+  --designer-danger-hover: #7f1924;
+  --designer-danger-tint: #fff0f0;
+  --designer-info: #285a91;
+  --designer-info-tint: #edf3fa;
+  --designer-font-meta: 12px;
+  --designer-font-control: 13px;
+  --designer-font-body: 14px;
+  --designer-font-panel: 16px;
+  --designer-font-title: 20px;
+  --designer-space-1: 4px;
+  --designer-space-2: 8px;
+  --designer-space-3: 12px;
+  --designer-space-4: 16px;
+  --designer-space-6: 24px;
+  --designer-control-compact: 28px;
+  --designer-control-default: 32px;
+  --designer-control-prominent: 36px;
+  --designer-radius-control: 4px;
+  --designer-radius-surface: 8px;
+  --designer-shadow-overlay: 0 8px 24px rgb(37 35 42 / 18%);
+  --designer-scrim: rgb(37 35 42 / 54%);
+}
+
+@mixin action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--designer-control-default);
+  padding: 4px var(--designer-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--designer-radius-control);
+  font-family: inherit;
+  font-size: var(--designer-font-control);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+}
+
+@mixin secondary-action {
+  background: var(--designer-surface);
+  border-color: var(--designer-control-border);
+  color: var(--designer-text);
+
+  &:hover:not(:disabled) { background: var(--designer-background); }
+}
+
+@mixin filled-action($background, $hover) {
+  background: $background;
+  color: var(--designer-surface);
+
+  &:hover:not(:disabled) { background: $hover; }
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--designer-focus, var(--designer-brand));
+  outline-offset: 2px;
+}
+
+@mixin editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 var(--designer-space-4);
+  background: var(--designer-brand);
+  color: var(--designer-surface);
+}
+
+@mixin editor-modes {
+  display: flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 6px;
+
+  > button {
+    padding: 6px 20px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #eee;
+    font-size: var(--designer-font-control);
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover:not(.active) { background: rgb(255 255 255 / 11%); }
+    &.active {
+      background: #eeeeeef2;
+      color: var(--designer-brand-dark);
+      box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+    }
+  }
+}
+
+@mixin editor-side-panel($side) {
+  display: flex;
+  flex-direction: row;
+  min-width: 0;
+  background: var(--designer-surface);
+  @if $side == left {
+    flex: 0 1 clamp(10rem, 15vw, 14rem);
+  } @else {
+    flex: 0 1 clamp(12rem, 19vw, 17.5rem);
+  }
+  &.collapsed { flex: 0 0 16px; }
+}

@@ -42,6 +42,13 @@ export class ElementRendererComponent implements OnChanges {
   readonly validation = inject(ValidationSessionService, { optional: true });
   @Input() element!: TemplateElement;
   @Input() selected = false;
+  @Input() showFinding = true;
+  @Input() requiredRoles?: ReadonlySet<string>;
+  @Input() showOverlap = false;
+
+  get hasRequiredRole(): boolean {
+    return this.element.fiscalRoles?.some(role => this.requiredRoles?.has(role)) ?? false;
+  }
   @Input() overlayOnly = false;
   @Input() sectionKey: 'header' | 'detail' | 'footer' = 'header';
 

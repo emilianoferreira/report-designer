@@ -27,6 +27,7 @@ describe('MoldFormComponent', () => {
   it('should default to create mode', () => {
     expect(component.isEdit).toBeFalse();
     expect(component.title).toBe('Nuevo molde de impresión');
+    expect(component.startingPoint).toBe('dgi-a4');
   });
 
   it('should be invalid when name is empty', () => {
@@ -46,7 +47,7 @@ describe('MoldFormComponent', () => {
     component.saved.subscribe(data => emitted = data);
 
     component.name = 'Test Name';
-    component.documentType = 'remito';
+    component.selectDocumentType('remito');
     component.description = 'Test Desc';
     component.onSubmit();
 
@@ -56,6 +57,14 @@ describe('MoldFormComponent', () => {
       description: 'Test Desc',
       startingPoint: 'a4'
     });
+  });
+
+  it('offers both e-Factura starting points only for commercial sales', () => {
+    const startingPoint: HTMLSelectElement = fixture.nativeElement.querySelector('#report-start');
+    expect(Array.from(startingPoint.options).map(option => option.value)).toContain('dgi-a4-empty');
+    component.selectDocumentType('nota_credito');
+    expect(component.startingPoint).toBe('a4');
+    expect(component.supportsEFactura).toBeFalse();
   });
 
   it('should not emit when invalid', () => {

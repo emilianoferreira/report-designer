@@ -1,0 +1,144 @@
+<section class="control" aria-labelledby="dgi-control-title">
+  <h2 #heading id="dgi-control-title" tabindex="-1">Control normativo DGI</h2>
+  <label for="dgi-scenario">Escenario</label>
+  <select id="dgi-scenario" aria-label="Escenario de validación" [ngModel]="scenario()" (ngModelChange)="select($event)">
+    @for (option of scenarios; track option.mode) {
+      <option [value]="option.mode" [disabled]="option.mode === 'json' && !session.hasImportedScenario">{{ option.label }}</option>
+    }
+  </select>
+  <label for="dgi-data">Cargar InvoiceData JSON</label>
+  <input id="dgi-data" type="file" accept=".json,application/json" (change)="importFile($event)" />
+  @if (error) { <p role="alert">{{ error }}</p> }
+
+  <div class="evaluation" role="status">
+    @if (pending()) { Evaluando el escenario… }
+    @else if (failed()) { No se pudo evaluar. Revisá los datos, las fuentes y las imágenes. }
+    @else if (feedback()) {
+      <strong>{{ counts().violations ? 'Incumplimientos detectados' : counts().pending ? 'Revisión pendiente' : 'Sin incumplimientos detectados en los controles evaluados' }}</strong>
+      <span>Actualizado · {{ feedback()?.typeLabel }}</span>
+    }
+  </div>
+
+  <div aria-live="polite">
+    @if (repairPending()) { Probando la corrección en la salida… }
+    @else { {{ repairMessage() }} }
+  </div>
+  @if (failed()) {
+    <button type="button" (click)="session.retry()">Reintentar evaluación</button>
+  }
+  @if (!pending() && feedback(); as result) {
+    <ul class="counts" aria-label="Resumen de controles">
+      <li><strong>{{ counts().verified }}</strong> Correctos</li>
+      <li><strong>{{ counts().violations }}</strong> Fallos</li>
+      <li><strong>{{ counts().warnings }}</strong> Avisos</li>
+      <li><strong>{{ counts().pending }}</strong> Pendientes</li>
+    </ul>
+    <p class="scope">Solo este escenario y la salida del navegador. {{ result.message }}</p>
+    <app-validation-feedback [feedback]="result" [coverageOnly]="true" />
+    <details class="server-validation">
+      <summary>Dictamen del servidor</summary>
+      <p>Evalúa las dimensiones declaradas del molde para el escenario activo.</p>
+      <button type="button" [disabled]="serverPending()" (click)="evaluateOnServer()">Consultar dictamen</button>
+      <div aria-live="polite">
+        @if (serverPending()) { <p>Consultando el dictamen…</p> }
+        @if (serverError() === 'invalid') { <p>El servidor devolvió un dictamen incompatible. Podés seguir usando la validación del navegador.</p> }
+        @if (serverError() === 'unavailable') { <p>El dictamen no está disponible. Podés seguir usando la validación del navegador.</p> }
+        @if (serverResult(); as report) {
+          <p>Catálogo {{ report.catalogueVersion }} ·
+            @switch (report.status) {
+              @case ('violations') { Incumplimiento en las dimensiones declaradas }
+              @case ('not-applicable') { No aplica al escenario }
+              @default { Revisión parcial }
+            }
+          </p>
+          <ul>
+            @for (row of report.findings; track row.ruleId) {
+              <li>
+                <strong>{{ row.title }} · {{ serverStatusLabels[row.status] }}</strong> ({{ row.ruleId }})
+                <p>{{ row.message }}</p>
+                @if (row.source) { <a [href]="row.source" target="_blank" rel="noopener noreferrer">{{ row.reference }}</a> }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </details>
+    <label for="dgi-filter">Mostrar</label>
+    <select id="dgi-filter" [ngModel]="filter()" (ngModelChange)="filter.set($event)">
+      <option value="issues">Por atender</option>
+      <option value="all">Todos</option>
+      <option value="violations">Incumplimientos</option>
+      <option value="warnings">Advertencias y observaciones</option>
+      <option value="pending">Pendientes</option>
+      <option value="verified">Correctos</option>
+    </select>
+    <label class="selection">
+      <input type="checkbox" [ngModel]="selectedOnly()" (ngModelChange)="selectedOnly.set($event)" /> Solo elementos seleccionados
+    </label>
+    @if (session.hasRecipe && canEdit() && activeSection(); as section) {
+      <button type="button" [disabled]="repairPending()" (click)="reviewLayout(section)">
+        Revisar distribución original · {{ sectionLabel[section] }}
+      </button>
+    }
+    @if (visibleLayoutReview(); as review) {
+      <section aria-label="Cambios de distribución propuestos">
+        <h3>{{ sectionLabel[review.section] }}</h3>
+        <ul>
+          @for (change of review.changes; track change.id) {
+            <li>{{ change.name }} · X {{ change.position.x }} mm · Y {{ change.position.y }} mm · {{ change.size.width }} × {{ change.size.height }} mm</li>
+          }
+        </ul>
+        <button type="button" (click)="applyLayout()">Aplicar distribución</button>
+        <button type="button" (click)="layoutReview.set(undefined)">Cancelar ajuste</button>
+      </section>
+    }
+
+    @for (group of groups(); track group.key) {
+      <details [attr.data-validation-family]="group.key" [open]="group.actionable || selectedOnly()">
+        <summary>{{ group.label }} <span>{{ group.rows.length }}</span></summary>
+        @if (group.key === 'receiver' && result.receiverMode) { <p>Modalidad evaluada · {{ result.receiverMode }}</p> }
+        @for (row of group.rows; track row) {
+          <article [attr.data-finding-id]="row.finding.findingId" [attr.data-status]="panelStatus(row)">
+            <span class="status">{{ statusLabels[panelStatus(row)] }}</span>
+            <h3>{{ row.finding.title }}</h3>
+            <p class="scope">
+              {{ row.scope === 'structure' ? 'Estructura' : 'Salida del navegador' }}
+              @if (row.finding.page) { · Página {{ row.finding.page }} }
+              @if (findingTarget(row.finding); as target) { · {{ target }} }
+            </p>
+            <p>{{ row.finding.message }}</p>
+            <p>{{ row.finding.action }}</p>
+            @if (row.confirmed && row.finding.omission; as omission) {
+              <p>Obligatorio · {{ omission.requirement.reason }}</p>
+              <p>Cobertura completa del HTML · {{ omission.coverage.reason }}</p>
+            }
+            @if (row.reference; as reference) {
+              <a [href]="reference.url" target="_blank" rel="noopener noreferrer">{{ reference.locator }}</a>
+            }
+            @if (canRestoreSeal(row.finding)) {
+              <p>Agrega el QR de 28 × 28 mm en su posición original del pie, vinculado a los datos del escenario.</p>
+              <button type="button" [disabled]="repairPending()" (click)="restoreSeal(row.finding)">Restaurar sello QR</button>
+            }
+            @if (canEdit() && row.finding.ruleId === 'TEC-CLIP' && row.finding.status === 'fail' && row.finding.elements.length === 1) {
+              <button type="button" [disabled]="repairPending()" (click)="reviewLayout(row.finding.elements[0].section, row.finding)">
+                Revisar ajuste a la sección
+              </button>
+            }
+            @if (row.finding.elements.length || row.finding.page) {
+              <div class="actions">
+                @for (element of row.finding.elements; track $index) {
+                  <button type="button" (click)="locate(row, element)">Seleccionar {{ element.id }}</button>
+                }
+                @if (row.finding.page) {
+                  <button type="button" (click)="preview(row)">Ver página en Vista Previa</button>
+                }
+              </div>
+            }
+          </article>
+        }
+      </details>
+    } @empty {
+      <p>Sin resultados para este filtro.</p>
+    }
+  }
+</section>

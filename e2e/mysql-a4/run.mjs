@@ -8,8 +8,9 @@ import path from 'node:path';
 import net from 'node:net';
 import {A,B,login,call} from '../stage8/check-security.mjs';
 import {checkBrowser} from './browser.mjs';
+import {startWslLoopback} from './wsl-loopback.mjs';
 
-export async function runMySql({verify}={}) {
+export async function runMySql({verify,wslLoopback=false}={}) {
 const root=fileURLToPath(new URL('../../',import.meta.url)),exec=promisify(execFile);
 const command=async(bin,args)=>(await exec(bin,args,{cwd:root,windowsHide:true,maxBuffer:8*1024*1024})).stdout.trim();
 const id=randomUUID().replaceAll('-',''),name='a4-'+id,database='a4_'+id,password=randomBytes(24).toString('hex');
@@ -23,7 +24,7 @@ const sql=(text,user='root',db=database)=>new Promise((resolve,reject)=>{
     child.on('close',code=>code===0?resolve(stdout.trim()):reject(new Error(stderr.replaceAll(password,'[redacted]'))));child.stdin.end(text);
 });
 const report={passed:false,reference:await command('git',['rev-parse','HEAD']),main:await command('git',['rev-parse','main']),image,database,checks:[]};
-let created=false;const children=[];const logs=[];
+let created=false,relay;const children=[];const logs=[];
 const check=(ok,label)=>{assert.ok(ok,label);report.checks.push(label);};
 const rejectSql=async(text,code)=>{await assert.rejects(sql(text),new RegExp('ERROR '+code));report.checks.push('constraint '+code+': '+text.split(' ')[0]);};
 const freePort=async()=>{const server=net.createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;await new Promise(r=>server.close(r));return port;};
@@ -42,7 +43,9 @@ try {
     assert.equal(container.Config.Labels['a4.owner'],id,'MySQL container belongs to this run');
     const [binding]=container.NetworkSettings.Ports['3306/tcp'];
     assert.equal(binding.HostIp,'127.0.0.1','MySQL must be published only on loopback');
-    const port=binding.HostPort;
+    if(wslLoopback && process.platform==='win32') relay=await startWslLoopback(binding.HostPort);
+    const port=relay?.port??binding.HostPort;
+    report.transport=relay?'WSL stdio TCP relay':'direct TCP';
     let ready=false;for(let i=0;i<90;i++){try{await sql('SELECT 1');ready=true;break;}catch{}await new Promise(r=>setTimeout(r,1000));}assert.ok(ready,'MySQL ready');
     const schema=await readFile(path.join(root,'database/mysql/001-schema.sql'),'utf8');await sql(schema);
     report.schemaSha256=createHash('sha256').update(schema).digest('hex');report.server=await sql('SELECT VERSION()');
@@ -140,6 +143,7 @@ try {
 finally {
     for(const [index,log] of logs.entries())await writeFile(path.join(directory,'api-'+index+'.log'),log());
     for(const child of children){if(child.exitCode===null&&child.signalCode===null){const done=new Promise(r=>child.once('exit',r));child.kill();await done;}}
+    if(relay)await relay.close();
     if(created){try{assert.equal(await docker('inspect','--format','{{index .Config.Labels "a4.owner"}}',name),id);await docker('rm','--force','--volumes',name);report.cleanup='owned container and volumes removed';}catch{report.cleanup='failed';report.passed=false;process.exitCode=1;}}
     for(const [index,log] of logs.entries())await writeFile(path.join(directory,'api-'+index+'.log'),log());
     await writeFile(path.join(directory,'report.json'),JSON.stringify(report,null,2));

@@ -5,7 +5,7 @@ import { fiscalFieldFact, printedCurrencyCode, printedDecimalMatches, FieldEvide
 import { supportsFiscalBrowserRules } from './fiscal-context';
 import { RuleResult } from './static-fiscal-rules';
 import { observePrintedFields } from './printed-field-observations';
-import { CFE_FORMAT_SOURCE } from './fiscal-rule-catalogue';
+import { BODY_REFERENCE, CFE_FORMAT_SOURCE } from './fiscal-rule-catalogue';
 
 export interface AmountRequirement {
   path: string;
@@ -104,7 +104,7 @@ export function evaluateAmountPrint(context: ValidationContext, doc: Document | 
   const add = (ruleId: string, path: string, role: FiscalRole, status: RuleResult['status'], message: string,
     page?: number, content: LayoutContent[] = []) => results.push({ id: ruleId, ruleId, findingId: `${ruleId}:${path}:page:${page ?? 'document'}`,
       page, fieldPath: ruleId === 'AMT-COVERAGE' ? undefined : path.split(':')[0], title: ruleId === 'AMT-COVERAGE' ? 'Cobertura de importes, moneda y signos' : FISCAL_ROLE_LABELS[role], status, message, severity: status === 'fail' ? 'error' : 'info', output: 'browser',
-      category: 'normative', reference: 'Representación impresa, cuerpo: importes, moneda y signos', source: CFE_FORMAT_SOURCE,
+      category: 'normative', reference: BODY_REFERENCE, source: CFE_FORMAT_SOURCE,
       evidenceIds: content.map(c => c.instanceId), elements: content.flatMap(c => c.elementId && ['header', 'detail', 'footer'].includes(c.section ?? '') ?
         [{ id: c.elementId, section: c.section as 'header' | 'detail' | 'footer' }] : []),
       action: 'Revisar origen, significado y formato del campo; no calcular ni completar valores por inferencia.' });

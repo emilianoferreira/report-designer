@@ -1,0 +1,397 @@
+[
+  {
+    "page": 0,
+    "name": "Razón social del emisor",
+    "role": "issuer.name",
+    "value": "Empresa emisora de ejemplo S.A.",
+    "rect": [
+      14.16796875,
+      14.16796875,
+      212.58984375,
+      59.51953125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Nombre comercial",
+    "role": "issuer.trade-name",
+    "value": "Comercial Ejemplo",
+    "rect": [
+      14.16796875,
+      62.35546875,
+      212.58984375,
+      93.52734375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Domicilio fiscal",
+    "role": "issuer.address",
+    "value": "Av. 18 de Julio 1234, Montevideo",
+    "rect": [
+      14.16796875,
+      96.36328125,
+      212.58984375,
+      141.71484375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "RUT del emisor",
+    "role": "issuer.rut",
+    "value": "211234560012",
+    "rect": [
+      14.16796875,
+      144.55078125,
+      212.58984375,
+      167.2265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "e-Ticket",
+    "role": "document.type",
+    "value": "e-Ticket",
+    "rect": [
+      14.16796875,
+      167.23828125,
+      212.58984375,
+      189.9140625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Serie",
+    "value": "Serie",
+    "rect": [
+      14.16796875,
+      189.9140625,
+      82.1953125,
+      212.58984375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Serie",
+    "role": "document.series",
+    "value": "A",
+    "rect": [
+      85.03125,
+      189.9140625,
+      212.58984375,
+      212.58984375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Número",
+    "value": "Número",
+    "rect": [
+      14.16796875,
+      212.58984375,
+      82.1953125,
+      235.265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Número",
+    "role": "document.number",
+    "value": "16",
+    "rect": [
+      85.03125,
+      212.58984375,
+      212.58984375,
+      235.265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Pago",
+    "value": "Pago",
+    "rect": [
+      14.16796875,
+      235.265625,
+      82.1953125,
+      257.94140625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Forma de pago",
+    "role": "document.payment",
+    "value": "Contado",
+    "rect": [
+      85.03125,
+      235.265625,
+      212.58984375,
+      257.94140625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "CONSUMO FINAL",
+    "role": "recipient.label",
+    "value": "CONSUMO FINAL",
+    "rect": [
+      22.6640625,
+      266.44921875,
+      192.73828125,
+      289.125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha de emisión",
+    "value": "Fecha de emisión",
+    "rect": [
+      14.16796875,
+      325.96875,
+      110.54296875,
+      342.97265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha de emisión",
+    "role": "document.date",
+    "value": "2026-11-20",
+    "rect": [
+      113.37890625,
+      325.96875,
+      212.58984375,
+      342.97265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "(ART-1) Artículo de ejemplo 1",
+    "rect": [
+      14.16796875,
+      373.39453125,
+      212.6015625,
+      388.3359375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Moneda",
+    "value": "Moneda",
+    "rect": [
+      14.16796875,
+      407.02734375,
+      113.37890625,
+      424.03125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Moneda",
+    "role": "totals.currency",
+    "value": "UYU",
+    "rect": [
+      116.21484375,
+      407.02734375,
+      212.58984375,
+      424.03125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Total",
+    "value": "Total",
+    "rect": [
+      14.16796875,
+      426.8671875,
+      113.37890625,
+      443.87109375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Total",
+    "role": "totals.amount",
+    "value": "122.00",
+    "rect": [
+      116.21484375,
+      426.8671875,
+      212.58984375,
+      443.87109375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Total a pagar",
+    "value": "Total a pagar",
+    "rect": [
+      14.16796875,
+      446.70703125,
+      113.37890625,
+      463.7109375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Total a pagar",
+    "role": "totals.payable",
+    "value": "122.00",
+    "rect": [
+      116.21484375,
+      446.70703125,
+      212.58984375,
+      463.7109375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Código de seguridad",
+    "value": "Código de seguridad",
+    "rect": [
+      14.16796875,
+      588.43359375,
+      133.21875,
+      605.4375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Código de seguridad",
+    "role": "security.code",
+    "value": "AAAAAA",
+    "rect": [
+      136.0546875,
+      588.43359375,
+      212.58984375,
+      605.4375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha emisor",
+    "value": "Fecha emisor",
+    "rect": [
+      14.16796875,
+      608.28515625,
+      113.37890625,
+      625.2890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha emisor",
+    "role": "footer.issuer-start",
+    "value": "2020-01-01",
+    "rect": [
+      116.21484375,
+      608.28515625,
+      212.58984375,
+      625.2890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Puede verificar comprobante en",
+    "value": "Puede verificar comprobante en",
+    "rect": [
+      14.16796875,
+      628.125,
+      212.58984375,
+      645.12890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Sitio de verificación",
+    "role": "footer.verification",
+    "value": "https://ejemplo.invalid",
+    "rect": [
+      14.16796875,
+      647.96484375,
+      212.58984375,
+      664.96875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "CAE",
+    "value": "CAE",
+    "rect": [
+      14.16796875,
+      667.8046875,
+      82.1953125,
+      684.80859375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Número de CAE",
+    "role": "footer.cae",
+    "value": "90000000001",
+    "rect": [
+      85.03125,
+      667.8046875,
+      212.58984375,
+      684.80859375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Rango",
+    "value": "Rango",
+    "rect": [
+      14.16796875,
+      687.65625,
+      82.1953125,
+      704.66015625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Inicio del CAE",
+    "role": "footer.cae-range",
+    "value": "1",
+    "rect": [
+      85.03125,
+      687.65625,
+      141.71484375,
+      704.66015625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fin del CAE",
+    "role": "footer.cae-range",
+    "value": "1000",
+    "rect": [
+      144.55078125,
+      687.65625,
+      212.578125,
+      704.66015625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha de vencimiento",
+    "value": "Fecha de vencimiento",
+    "rect": [
+      22.6640625,
+      715.9921875,
+      204.0703125,
+      738.66796875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Vencimiento del CAE",
+    "role": "footer.cae-expiry",
+    "value": "2027-11-20",
+    "rect": [
+      22.6640625,
+      741.50390625,
+      204.0703125,
+      764.1796875
+    ]
+  }
+]

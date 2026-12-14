@@ -5,6 +5,7 @@ import { TemplateMold, CompanyDocumentType, ReportTemplate } from '../../../core
 import { AuthService } from '../../../core/auth/auth.service';
 import { HANDLES_REQUEST_ERRORS } from '../../../core/auth/auth.interceptor';
 import { createDefaultTemplate } from '../data/default-template';
+import { supportsEFacturaStartingPoint } from '../data/e-factura-a4';
 import { createReportStartingPoint, ReportStartingPoint } from '../data/blank-report';
 
 @Injectable({ providedIn: 'root' })
@@ -54,6 +55,9 @@ export class TemplateStorageService {
     return copy;
   }
   async create(name: string, documentType: CompanyDocumentType, description = '', startingPoint: ReportStartingPoint = 'example'): Promise<TemplateMold> {
+    if ((startingPoint === 'dgi-a4' || startingPoint === 'dgi-a4-empty' || startingPoint === 'dgi-ticket-80') && !supportsEFacturaStartingPoint(documentType)) {
+      throw new Error('El punto de partida fiscal requiere un tipo comercial de venta.');
+    }
     const template = createReportStartingPoint(startingPoint);
     template.metadata.name = name;
     template.metadata.companyId = this.auth.session!.company_id;

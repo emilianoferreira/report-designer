@@ -1,0 +1,3722 @@
+{
+  "deferred": [
+    [
+      "LEG-01",
+      "Borde sin letras de 5 mm",
+      "p. 80",
+      "Requiere medir las letras impresas; la caja del elemento no prueba sus límites."
+    ],
+    [
+      "LEG-02",
+      "Altura de caracteres",
+      "pp. 80–85",
+      "Revisión manual de altura real; los puntos CSS no prueban milímetros de caracteres."
+    ],
+    [
+      "LEG-03",
+      "Interlineado simple",
+      "p. 80",
+      "Revisión manual del interlineado efectivo."
+    ],
+    [
+      "LEG-04",
+      "Color negro y legibilidad",
+      "pp. 79–80",
+      "Requiere contenido y estilos efectivos; se admiten las excepciones de logo y fondo."
+    ],
+    [
+      "DIS-01",
+      "Distribución y secuencia de bloques",
+      "pp. 80–84",
+      "Requiere identificar bloques efectivos; la alternativa secuencial también es admisible."
+    ],
+    [
+      "DIS-02",
+      "Dimensión del logo",
+      "p. 80",
+      "Revisión manual del límite de un quinto, sin imponer una interpretación geométrica."
+    ],
+    [
+      "ID-01",
+      "Identificación del emisor",
+      "p. 81",
+      "Requiere datos y contenido efectivamente impreso."
+    ],
+    [
+      "ID-02",
+      "Tipo, RUT, serie, número y pago",
+      "p. 81",
+      "Requiere denominación y datos impresos; el código CFE aislado no prueba su denominación."
+    ],
+    [
+      "ID-03",
+      "Datos preimpresos",
+      "p. 81",
+      "Requiere evidencia del soporte preimpreso declarado."
+    ],
+    [
+      "REC-01",
+      "Identificación del receptor de e-Factura",
+      "p. 82",
+      "Requiere condición del receptor y datos efectivos."
+    ],
+    [
+      "REC-02",
+      "Recuadro CONSUMO FINAL",
+      "p. 82",
+      "Requiere contenido, recuadro y condición del documento."
+    ],
+    [
+      "REC-03",
+      "Identificación por umbral en UI",
+      "pp. 82 y 90",
+      "El umbral es mayor a 5.000 UI netas; requiere UI del cierre del año anterior y excepciones del receptor."
+    ],
+    [
+      "REC-04",
+      "Identificación por retenciones/percepciones",
+      "pp. 82 y 90",
+      "Requiere conocer retenciones/percepciones e identificación, cualquiera sea el importe."
+    ],
+    [
+      "REG-01",
+      "Exoneración y norma legal",
+      "p. 81",
+      "Requiere régimen y norma de exoneración efectivos."
+    ],
+    [
+      "REG-02",
+      "Leyenda IVA mínimo",
+      "p. 81",
+      "Requiere régimen y leyenda efectiva."
+    ],
+    [
+      "REG-03",
+      "Leyenda monotributo",
+      "p. 81",
+      "Requiere régimen y leyenda efectiva."
+    ],
+    [
+      "REG-04",
+      "Leyenda monotributo social MIDES",
+      "p. 81",
+      "Requiere régimen y leyenda efectiva."
+    ],
+    [
+      "REG-05",
+      "Recuadro y ubicación del régimen",
+      "p. 81",
+      "Requiere recuadro impreso de 40 × 10 mm, ubicación y caracteres de 3 mm."
+    ],
+    [
+      "REG-06",
+      "Menciones de IVA mínimo y excepciones",
+      "p. 83",
+      "Requiere conocer las excepciones de la operación y su contenido."
+    ],
+    [
+      "REG-07",
+      "Menciones de IVA en monotributo",
+      "p. 83",
+      "Requiere régimen y contenido efectivo."
+    ],
+    [
+      "CON-01",
+      "Fecha de emisión",
+      "p. 83",
+      "Requiere fecha del documento y contenido efectivo."
+    ],
+    [
+      "CON-02",
+      "Detalle de bienes y servicios",
+      "p. 83",
+      "Los servicios pueden omitir cantidad y precio unitario; requiere detalle efectivo."
+    ],
+    [
+      "CON-03",
+      "Totales e IVA por tasa",
+      "p. 83",
+      "Requiere importes, tasas y excepciones por tipo y régimen."
+    ],
+    [
+      "CON-04",
+      "Moneda y total a pagar",
+      "p. 83",
+      "Si total y total a pagar coinciden puede imprimirse un solo importe; requiere datos efectivos."
+    ],
+    [
+      "REF-01",
+      "Necesidad de referencias",
+      "pp. 65 y 82",
+      "Requiere tipo y operación: notas, cobranza propia y otros supuestos condicionados."
+    ],
+    [
+      "REF-02",
+      "Referencia global y razón",
+      "p. 65",
+      "Requiere razón cuando no pueden identificarse documentos; no sustituye el límite de referencias."
+    ],
+    [
+      "QR-01",
+      "QR de consulta",
+      "p. 84",
+      "Un rol o un elemento QR no prueba la presencia de un símbolo válido impreso."
+    ],
+    [
+      "QR-02",
+      "Dimensiones y margen del QR",
+      "p. 84",
+      "Requiere medir símbolo y margen por separado; no interpolar entre los extremos normativos."
+    ],
+    [
+      "QR-03",
+      "Contenido del QR",
+      "p. 84",
+      "Requiere tipo, importe aplicable, fecha de firma y hash completo; no derivarlos del código de seguridad."
+    ],
+    [
+      "QR-04",
+      "Código de seguridad",
+      "p. 84",
+      "Requiere los seis primeros caracteres del hash y su impresión debajo del QR."
+    ],
+    [
+      "PIE-01",
+      "Ingreso y sitio de verificación",
+      "p. 84",
+      "Requiere ingreso o resolución aplicable y sitio según el tipo CFE."
+    ],
+    [
+      "PIE-02",
+      "CAE, rango y vencimiento",
+      "p. 84",
+      "Requiere datos efectivos, recuadro y ubicación del vencimiento."
+    ],
+    [
+      "PIE-03",
+      "Leyenda de IVA",
+      "p. 84",
+      "Requiere conocer su aplicabilidad e impresión."
+    ],
+    [
+      "ADE-01",
+      "Separación de ADENDA",
+      "p. 85",
+      "Requiere contenido, rótulo y separación impresa; se admiten las alternativas del catálogo."
+    ],
+    [
+      "ADE-02",
+      "Constancias obligatorias",
+      "pp. 74 y 85",
+      "Requiere conocer las constancias y ubicaciones especiales de la operación."
+    ],
+    [
+      "EXC-01",
+      "Secreto profesional",
+      "pp. 82 y 85",
+      "Requiere declaración y tratamiento de la identificación en adenda."
+    ],
+    [
+      "EXT-01",
+      "Papel, gramaje y resolución",
+      "p. 79",
+      "Verificación externa del papel e impresora."
+    ],
+    [
+      "EXT-02",
+      "Papel térmico y disponibilidad web",
+      "p. 79",
+      "Verificación externa según tipo CFE y plazo aplicable."
+    ],
+    [
+      "EXT-03",
+      "Multipágina",
+      "p. 80",
+      "Requiere comprobar los saltos, la numeración y los datos repetidos en la salida."
+    ],
+    [
+      "CON-05.01",
+      "Descuento del ítem: B.13; porcentaje solo no sustituye importe",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "CON-05.02",
+      "Recargo del ítem: B.17; porcentaje solo no sustituye importe",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "CON-05.03",
+      "Ajustes globales: D.5 y D.6; distinguir descuento y recargo",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "CON-05.04",
+      "Agrupación por indicador o total; sustitución de importes de ítem requiere revisión manual",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "CON-05.05",
+      "Signo de importes con indicador 7; NC no implica todos los importes negativos",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "CON-05.06",
+      "Signo de ajustes con D.7; evitar una interpretación de doble signo",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "CON-05.07",
+      "Monto no facturable A.129; se admite etiqueta conceptual y cero no es ausencia",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "CON-05.08",
+      "Nombre e importe de retención/percepción A.127 y A.128; no inventar glosas",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "CON-05.09",
+      "Totales A.125 y A.125.1 separados cuando correspondan",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "CON-05.10",
+      "Constancia sectorial B.22.1 cuando sea obligatoria",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "CON-05.11",
+      "B.20–B.23 no son universalmente obligatorios en la impresión",
+      "pp. 44–61 y 82",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "REF-03.01",
+      "Tipo en palabras, serie y número asociados; referencia global excluida",
+      "p. 65",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "REF-03.02",
+      "Razón F.6 obligatoria global; si se informa en referencia identificada debe imprimirse",
+      "p. 65",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "REF-03.03",
+      "Documentos sin codificación: conservar identificación; suficiencia del texto requiere revisión manual",
+      "p. 65",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "REF-03.04",
+      "Fecha F.7 opcional en MVP; si se informa debe imprimirse; global excluida",
+      "p. 65",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "REF-03.05",
+      "Importe F.8 si aplica y se informa; cero válido y parcial no equivale al total original",
+      "p. 65",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "REF-03.06",
+      "Moneda F.9 del documento original si aplica y se informa; no inferir por símbolo ambiguo",
+      "p. 65",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "REF-03.07",
+      "F.1, F.2 y F.10 no son universalmente obligatorios en la impresión",
+      "p. 65",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ],
+    [
+      "REF-03.08",
+      "Conservar y asociar todas las referencias informadas sin mezclar ni recortar",
+      "p. 65",
+      "Requiere datos completos y evidencia impresa. Ausencia en el origen se diagnostica por separado; no demuestra una omisión del molde."
+    ]
+  ],
+  "obligations": [
+    {
+      "id": "field:issuer.name",
+      "role": "issuer.name",
+      "title": "Razón social del emisor",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.1",
+      "reviewedOn": "2026-11-20",
+      "condition": "Identificación del emisor",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerName"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:issuer.trade-name",
+      "role": "issuer.trade-name",
+      "title": "Nombre comercial del emisor",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.2",
+      "reviewedOn": "2026-11-20",
+      "condition": "Cuando exista nombre comercial",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerTradeName"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:issuer.address",
+      "role": "issuer.address",
+      "title": "Domicilio fiscal del emisor",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.3",
+      "reviewedOn": "2026-11-20",
+      "condition": "Domicilio fiscal; domicilio único permitido en regímenes previstos",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerAddress",
+        "issuerRegime"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:issuer.rut",
+      "role": "issuer.rut",
+      "title": "RUT del emisor",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.4",
+      "reviewedOn": "2026-11-20",
+      "condition": "RUC del emisor",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerRut"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:document.type",
+      "role": "document.type",
+      "title": "Tipo de CFE",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.5",
+      "reviewedOn": "2026-11-20",
+      "condition": "Tipo en palabras según Formato CFE",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:document.series",
+      "role": "document.series",
+      "title": "Serie",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.6",
+      "reviewedOn": "2026-11-20",
+      "condition": "Serie del CFE",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "series"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:document.number",
+      "role": "document.number",
+      "title": "Número",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.6",
+      "reviewedOn": "2026-11-20",
+      "condition": "Número del CFE",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "number"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:document.payment",
+      "role": "document.payment",
+      "title": "Forma de pago",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.7; Formato CFE, representación impresa",
+      "reviewedOn": "2026-11-20",
+      "condition": "Forma de pago según tipo y operación",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "paymentMethod"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:issuer.regime-legend",
+      "role": "issuer.regime-legend",
+      "title": "Leyenda de régimen fiscal",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, identificación del emisor; modificativa 798/025",
+      "reviewedOn": "2026-11-20",
+      "condition": "Leyenda del régimen aplicable",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerRegime",
+        "partialExemption"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:issuer.exemption-basis",
+      "role": "issuer.exemption-basis",
+      "title": "Norma de exoneración",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, identificación del emisor",
+      "reviewedOn": "2026-11-20",
+      "condition": "Norma de exoneración cuando corresponda",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerRegime",
+        "partialExemption",
+        "exemptionLegalReference"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:recipient.label",
+      "role": "recipient.label",
+      "title": "RUC COMPRADOR / CONSUMO FINAL",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.8,11 y excepciones",
+      "reviewedOn": "2026-11-20",
+      "condition": "RUC COMPRADOR o CONSUMO FINAL según operación",
+      "exceptions": [
+        "Secreto profesional: identificación en adenda cuando se cumplen los supuestos legales.",
+        "Exportación, entidades no residentes sin RUT y e-Resguardos tienen alternativas específicas; no inferirlas del país.",
+        "Umbral de documento: 10.000 UI antes de 2022-11-01; 5.000 UI desde esa fecha. Excepciones sectoriales requieren revisión."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "finalConsumer",
+        "exportOperation",
+        "receiverNonResidentWithoutRut",
+        "professionalSecrecy",
+        "receiverSectorException",
+        "receiverDocumentType",
+        "receiverIsIndividual",
+        "hasWithholdingsOrPerceptions"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Cobertura parcial por campo y página en etapa 10; excepciones sectoriales, omisiones sin cobertura completa y altura física pendientes.",
+      "cases": [
+        {
+          "condition": "Operación con contribuyente identificado por RUC.",
+          "outcome": "required",
+          "reference": "14º.8–10",
+          "roles": [
+            "recipient.label",
+            "recipient.document",
+            "recipient.name",
+            "recipient.address"
+          ]
+        },
+        {
+          "condition": "Restante operación sin excepción: CONSUMO FINAL.",
+          "outcome": "required",
+          "reference": "14º.11",
+          "roles": [
+            "recipient.label"
+          ]
+        },
+        {
+          "condition": "Entidad no residente sin RUT: rótulo y recuadro, o nombre y domicilio.",
+          "outcome": "conditional",
+          "reference": "14º, entidades no residentes",
+          "roles": [
+            "recipient.label",
+            "recipient.boundary",
+            "recipient.name",
+            "recipient.address"
+          ]
+        },
+        {
+          "condition": "Secreto profesional amparado: identificación puede trasladarse a adenda; verificar allí.",
+          "outcome": "conditional",
+          "reference": "14º, secreto profesional"
+        }
+      ]
+    },
+    {
+      "id": "field:recipient.boundary",
+      "role": "recipient.boundary",
+      "title": "Recuadro de identificación del receptor",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.8,11 y excepciones",
+      "reviewedOn": "2026-11-20",
+      "condition": "Recuadro de 40 × 10 mm cuando se exige rótulo",
+      "exceptions": [
+        "Secreto profesional: identificación en adenda cuando se cumplen los supuestos legales.",
+        "Exportación, entidades no residentes sin RUT y e-Resguardos tienen alternativas específicas; no inferirlas del país.",
+        "Umbral de documento: 10.000 UI antes de 2022-11-01; 5.000 UI desde esa fecha. Excepciones sectoriales requieren revisión."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "finalConsumer",
+        "exportOperation",
+        "receiverNonResidentWithoutRut",
+        "professionalSecrecy",
+        "receiverSectorException",
+        "receiverDocumentType",
+        "receiverIsIndividual",
+        "hasWithholdingsOrPerceptions"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "geometry",
+      "coverage": "partial",
+      "pending": "Cobertura parcial por campo y página en etapa 10; excepciones sectoriales, omisiones sin cobertura completa y altura física pendientes.",
+      "cases": [
+        {
+          "condition": "Entidad no residente sin RUT: rótulo y recuadro, o nombre y domicilio.",
+          "outcome": "conditional",
+          "reference": "14º, entidades no residentes",
+          "roles": [
+            "recipient.label",
+            "recipient.boundary",
+            "recipient.name",
+            "recipient.address"
+          ]
+        },
+        {
+          "condition": "Secreto profesional amparado: identificación puede trasladarse a adenda; verificar allí.",
+          "outcome": "conditional",
+          "reference": "14º, secreto profesional"
+        }
+      ]
+    },
+    {
+      "id": "field:recipient.name",
+      "role": "recipient.name",
+      "title": "Nombre del receptor",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.9 y excepciones a 11/12",
+      "reviewedOn": "2026-11-20",
+      "condition": "Contribuyente; exportación; no residente sin RUT; e-Resguardo según receptor",
+      "exceptions": [
+        "Secreto profesional: identificación en adenda cuando se cumplen los supuestos legales.",
+        "Exportación, entidades no residentes sin RUT y e-Resguardos tienen alternativas específicas; no inferirlas del país.",
+        "Umbral de documento: 10.000 UI antes de 2022-11-01; 5.000 UI desde esa fecha. Excepciones sectoriales requieren revisión."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "finalConsumer",
+        "exportOperation",
+        "receiverNonResidentWithoutRut",
+        "receiverIsIndividual",
+        "professionalSecrecy",
+        "receiverSectorException",
+        "receiverDocumentType",
+        "hasWithholdingsOrPerceptions"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Cobertura parcial por campo y página en etapa 10; excepciones sectoriales, omisiones sin cobertura completa y altura física pendientes.",
+      "cases": [
+        {
+          "condition": "Operación con contribuyente identificado por RUC.",
+          "outcome": "required",
+          "reference": "14º.8–10",
+          "roles": [
+            "recipient.label",
+            "recipient.document",
+            "recipient.name",
+            "recipient.address"
+          ]
+        },
+        {
+          "condition": "Exportación: sustitución de requisitos de 11/12.",
+          "outcome": "required",
+          "reference": "14º, excepción a)",
+          "roles": [
+            "recipient.name",
+            "recipient.address"
+          ]
+        },
+        {
+          "condition": "e-Resguardo a persona física o entidad exterior, salvo excepción expresa.",
+          "outcome": "required",
+          "reference": "14º, excepción b)",
+          "roles": [
+            "recipient.name",
+            "recipient.document"
+          ]
+        },
+        {
+          "condition": "Entidad no residente sin RUT: rótulo y recuadro, o nombre y domicilio.",
+          "outcome": "conditional",
+          "reference": "14º, entidades no residentes",
+          "roles": [
+            "recipient.label",
+            "recipient.boundary",
+            "recipient.name",
+            "recipient.address"
+          ]
+        },
+        {
+          "condition": "Secreto profesional amparado: identificación puede trasladarse a adenda; verificar allí.",
+          "outcome": "conditional",
+          "reference": "14º, secreto profesional"
+        }
+      ]
+    },
+    {
+      "id": "field:recipient.address",
+      "role": "recipient.address",
+      "title": "Domicilio del receptor",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.10 y excepciones a 11/12",
+      "reviewedOn": "2026-11-20",
+      "condition": "Domicilio según operación, receptor y excepción",
+      "exceptions": [
+        "Secreto profesional: identificación en adenda cuando se cumplen los supuestos legales.",
+        "Exportación, entidades no residentes sin RUT y e-Resguardos tienen alternativas específicas; no inferirlas del país.",
+        "Umbral de documento: 10.000 UI antes de 2022-11-01; 5.000 UI desde esa fecha. Excepciones sectoriales requieren revisión."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "finalConsumer",
+        "exportOperation",
+        "receiverNonResidentWithoutRut",
+        "professionalSecrecy",
+        "receiverSectorException",
+        "receiverDocumentType",
+        "receiverIsIndividual",
+        "hasWithholdingsOrPerceptions"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Cobertura parcial por campo y página en etapa 10; excepciones sectoriales, omisiones sin cobertura completa y altura física pendientes.",
+      "cases": [
+        {
+          "condition": "Operación con contribuyente identificado por RUC.",
+          "outcome": "required",
+          "reference": "14º.8–10",
+          "roles": [
+            "recipient.label",
+            "recipient.document",
+            "recipient.name",
+            "recipient.address"
+          ]
+        },
+        {
+          "condition": "Exportación: sustitución de requisitos de 11/12.",
+          "outcome": "required",
+          "reference": "14º, excepción a)",
+          "roles": [
+            "recipient.name",
+            "recipient.address"
+          ]
+        },
+        {
+          "condition": "Entidad no residente sin RUT: rótulo y recuadro, o nombre y domicilio.",
+          "outcome": "conditional",
+          "reference": "14º, entidades no residentes",
+          "roles": [
+            "recipient.label",
+            "recipient.boundary",
+            "recipient.name",
+            "recipient.address"
+          ]
+        },
+        {
+          "condition": "Secreto profesional amparado: identificación puede trasladarse a adenda; verificar allí.",
+          "outcome": "conditional",
+          "reference": "14º, secreto profesional"
+        }
+      ]
+    },
+    {
+      "id": "field:recipient.document",
+      "role": "recipient.document",
+      "title": "Documento del receptor",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.8,12 y excepciones",
+      "reviewedOn": "2026-11-20",
+      "condition": "RUC; umbral neto o retenciones; identificación del retenido",
+      "exceptions": [
+        "Secreto profesional: identificación en adenda cuando se cumplen los supuestos legales.",
+        "Exportación, entidades no residentes sin RUT y e-Resguardos tienen alternativas específicas; no inferirlas del país.",
+        "Umbral de documento: 10.000 UI antes de 2022-11-01; 5.000 UI desde esa fecha. Excepciones sectoriales requieren revisión."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "finalConsumer",
+        "netAmount",
+        "currency",
+        "uiValue",
+        "uiValueDate",
+        "issueDate",
+        "hasWithholdingsOrPerceptions",
+        "professionalSecrecy",
+        "receiverSectorException",
+        "receiverDocumentType",
+        "receiverNonResidentWithoutRut",
+        "receiverIsIndividual",
+        "exportOperation",
+        "uiValueSource"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Cobertura parcial por campo y página en etapa 10; excepciones sectoriales, omisiones sin cobertura completa y altura física pendientes.",
+      "cases": [
+        {
+          "condition": "Operación con contribuyente identificado por RUC.",
+          "outcome": "required",
+          "reference": "14º.8–10",
+          "roles": [
+            "recipient.label",
+            "recipient.document",
+            "recipient.name",
+            "recipient.address"
+          ]
+        },
+        {
+          "condition": "Monto neto supera umbral vigente o documenta retenciones/percepciones, salvo excepción expresa.",
+          "outcome": "required",
+          "reference": "14º.12; 531/2022",
+          "roles": [
+            "recipient.document",
+            "recipient.country"
+          ]
+        },
+        {
+          "condition": "e-Resguardo a persona física o entidad exterior, salvo excepción expresa.",
+          "outcome": "required",
+          "reference": "14º, excepción b)",
+          "roles": [
+            "recipient.name",
+            "recipient.document"
+          ]
+        },
+        {
+          "condition": "Secreto profesional amparado: identificación puede trasladarse a adenda; verificar allí.",
+          "outcome": "conditional",
+          "reference": "14º, secreto profesional"
+        }
+      ]
+    },
+    {
+      "id": "field:recipient.document-type",
+      "role": "recipient.document-type",
+      "title": "Tipo de documento del receptor",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE, representación impresa: receptor",
+      "reviewedOn": "2026-11-20",
+      "condition": "Tipo de identificación según documento y país; no universal",
+      "exceptions": [
+        "Secreto profesional: identificación en adenda cuando se cumplen los supuestos legales.",
+        "Exportación, entidades no residentes sin RUT y e-Resguardos tienen alternativas específicas; no inferirlas del país.",
+        "Umbral de documento: 10.000 UI antes de 2022-11-01; 5.000 UI desde esa fecha. Excepciones sectoriales requieren revisión."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "receiverDocumentType",
+        "receiverCountry",
+        "receiverSectorException",
+        "professionalSecrecy",
+        "finalConsumer",
+        "receiverNonResidentWithoutRut",
+        "receiverIsIndividual",
+        "exportOperation",
+        "hasWithholdingsOrPerceptions"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial por campo y página en etapa 10; excepciones sectoriales, omisiones sin cobertura completa y altura física pendientes.",
+      "cases": [
+        {
+          "condition": "Secreto profesional amparado: identificación puede trasladarse a adenda; verificar allí.",
+          "outcome": "conditional",
+          "reference": "14º, secreto profesional"
+        }
+      ]
+    },
+    {
+      "id": "field:recipient.country",
+      "role": "recipient.country",
+      "title": "País del documento del receptor",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.12; multipágina",
+      "reviewedOn": "2026-11-20",
+      "condition": "País emisor del documento cuando sea exigible",
+      "exceptions": [
+        "Secreto profesional: identificación en adenda cuando se cumplen los supuestos legales.",
+        "Exportación, entidades no residentes sin RUT y e-Resguardos tienen alternativas específicas; no inferirlas del país.",
+        "Umbral de documento: 10.000 UI antes de 2022-11-01; 5.000 UI desde esa fecha. Excepciones sectoriales requieren revisión."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "finalConsumer",
+        "netAmount",
+        "uiValue",
+        "uiValueDate",
+        "hasWithholdingsOrPerceptions",
+        "exportOperation",
+        "receiverSectorException",
+        "professionalSecrecy",
+        "receiverDocumentType",
+        "receiverNonResidentWithoutRut",
+        "receiverIsIndividual",
+        "currency",
+        "issueDate",
+        "uiValueSource"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Cobertura parcial por campo y página en etapa 10; excepciones sectoriales, omisiones sin cobertura completa y altura física pendientes.",
+      "cases": [
+        {
+          "condition": "Monto neto supera umbral vigente o documenta retenciones/percepciones, salvo excepción expresa.",
+          "outcome": "required",
+          "reference": "14º.12; 531/2022",
+          "roles": [
+            "recipient.document",
+            "recipient.country"
+          ]
+        },
+        {
+          "condition": "Secreto profesional amparado: identificación puede trasladarse a adenda; verificar allí.",
+          "outcome": "conditional",
+          "reference": "14º, secreto profesional"
+        }
+      ]
+    },
+    {
+      "id": "field:document.date",
+      "role": "document.date",
+      "title": "Fecha de emisión",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.13",
+      "reviewedOn": "2026-11-20",
+      "condition": "Fecha del comprobante",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issueDate"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:detail.description",
+      "role": "detail.description",
+      "title": "Descripción del ítem",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.14",
+      "reviewedOn": "2026-11-20",
+      "condition": "Detalle; e-Resguardo identifica tributos conforme al Formato",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "lines"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:detail.quantity",
+      "role": "detail.quantity",
+      "title": "Cantidad",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.14",
+      "reviewedOn": "2026-11-20",
+      "condition": "Cantidad por ítem; servicios admiten omisión",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "operationType",
+        "lines"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican.",
+      "cases": [
+        {
+          "condition": "Venta de bienes en comprobante de venta.",
+          "outcome": "required",
+          "reference": "14º.14"
+        },
+        {
+          "condition": "Prestación de servicios: cantidad y precio unitario pueden omitirse.",
+          "outcome": "optional",
+          "reference": "14º.14"
+        },
+        {
+          "condition": "Operación mixta: resolver por ítem; tipo general no basta.",
+          "outcome": "conditional",
+          "reference": "14º.14"
+        },
+        {
+          "condition": "El ordinal 14 menciona expresamente el e-Remito de exportación. El tratamiento de precios del tipo 181 requiere revisión específica.",
+          "outcome": "pending",
+          "reference": "14º.14"
+        },
+        {
+          "condition": "e-Resguardo: usar campos de tributos.",
+          "outcome": "not-applicable",
+          "reference": "14º.14"
+        }
+      ]
+    },
+    {
+      "id": "field:detail.unit-price",
+      "role": "detail.unit-price",
+      "title": "Precio unitario",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.14",
+      "reviewedOn": "2026-11-20",
+      "condition": "Precio por ítem; los servicios admiten omisión. La excepción de precios de exportación corresponde al e-Remito de exportación.",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "operationType",
+        "lines"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican.",
+      "cases": [
+        {
+          "condition": "Venta de bienes en comprobante de venta.",
+          "outcome": "required",
+          "reference": "14º.14"
+        },
+        {
+          "condition": "Prestación de servicios: cantidad y precio unitario pueden omitirse.",
+          "outcome": "optional",
+          "reference": "14º.14"
+        },
+        {
+          "condition": "Operación mixta: resolver por ítem; tipo general no basta.",
+          "outcome": "conditional",
+          "reference": "14º.14"
+        },
+        {
+          "condition": "El ordinal 14 menciona expresamente el e-Remito de exportación. El tratamiento de precios del tipo 181 requiere revisión específica.",
+          "outcome": "pending",
+          "reference": "14º.14"
+        },
+        {
+          "condition": "e-Resguardo: usar campos de tributos.",
+          "outcome": "not-applicable",
+          "reference": "14º.14"
+        }
+      ]
+    },
+    {
+      "id": "field:detail.amount",
+      "role": "detail.amount",
+      "title": "Importe del ítem",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.14",
+      "reviewedOn": "2026-11-20",
+      "condition": "Importe por ítem según tipo y operación. Revisar el alcance específico del e-Remito.",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "lines"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:totals.tax",
+      "role": "totals.tax",
+      "title": "IVA discriminado",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.15,16 y restricciones por régimen",
+      "reviewedOn": "2026-11-20",
+      "condition": "Neto e IVA por tasa; tickets no requieren discriminación",
+      "exceptions": [
+        "Tickets y notas admiten no discriminar; IVA mínimo y monotributos restringen menciones de IVA.",
+        "Exoneración parcial exige identificar las operaciones alcanzadas."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerRegime",
+        "taxes"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican.",
+      "cases": [
+        {
+          "condition": "e-Factura y notas: discriminación por tasa cuando corresponda al régimen y operación.",
+          "outcome": "conditional",
+          "reference": "14º.15,16 y restricciones por régimen"
+        },
+        {
+          "condition": "e-Ticket y notas: puede omitirse discriminación según 14º.15/16.",
+          "outcome": "optional",
+          "reference": "14º.15,16 y restricciones por régimen"
+        },
+        {
+          "condition": "IVA mínimo: menciones IVA prohibidas excepto constancia prevista; monotributos: menciones y constancia prohibidas.",
+          "outcome": "prohibited",
+          "reference": "14º, cuerpo y regímenes; 798/025"
+        },
+        {
+          "condition": "Exoneración parcial: identificar operación alcanzada antes de decidir.",
+          "outcome": "pending",
+          "reference": "14º.15,16 y restricciones por régimen"
+        }
+      ]
+    },
+    {
+      "id": "field:totals.net",
+      "role": "totals.net",
+      "title": "Montos netos por tasa de IVA",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.15 y restricciones por régimen",
+      "reviewedOn": "2026-11-20",
+      "condition": "Montos netos por tasa; tickets admiten monto bruto sin discriminación",
+      "exceptions": [
+        "Tickets y notas admiten no discriminar; IVA mínimo y monotributos restringen menciones de IVA.",
+        "Exoneración parcial exige identificar las operaciones alcanzadas."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerRegime",
+        "taxes"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican.",
+      "cases": [
+        {
+          "condition": "e-Factura y notas: discriminación por tasa cuando corresponda al régimen y operación.",
+          "outcome": "conditional",
+          "reference": "14º.15 y restricciones por régimen"
+        },
+        {
+          "condition": "e-Ticket y notas: puede omitirse discriminación según 14º.15/16.",
+          "outcome": "optional",
+          "reference": "14º.15 y restricciones por régimen"
+        },
+        {
+          "condition": "IVA mínimo: menciones IVA prohibidas excepto constancia prevista; monotributos: menciones y constancia prohibidas.",
+          "outcome": "prohibited",
+          "reference": "14º, cuerpo y regímenes; 798/025"
+        },
+        {
+          "condition": "Exoneración parcial: identificar operación alcanzada antes de decidir.",
+          "outcome": "pending",
+          "reference": "14º.15 y restricciones por régimen"
+        }
+      ]
+    },
+    {
+      "id": "field:totals.amount",
+      "role": "totals.amount",
+      "title": "Total del comprobante",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE A.125; representación impresa",
+      "reviewedOn": "2026-11-20",
+      "condition": "Total del comprobante según tipo",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "totalAmount"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:totals.payable",
+      "role": "totals.payable",
+      "title": "Total a pagar",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE A.125.1; representación impresa",
+      "reviewedOn": "2026-11-20",
+      "condition": "Total a pagar; puede compartir impresión con total si coinciden",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "totalAmount",
+        "totalPayable"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican.",
+      "cases": [
+        {
+          "condition": "Total a pagar y total iguales: se admite un único importe inequívoco.",
+          "outcome": "optional",
+          "reference": "Formato CFE A.125.1; representación impresa"
+        },
+        {
+          "condition": "Total a pagar y total diferentes: conservar sus significados separados.",
+          "outcome": "required",
+          "reference": "Formato CFE A.125.1; representación impresa"
+        },
+        {
+          "condition": "Alguno de los dos valores desconocido: no autorizar unificación.",
+          "outcome": "pending",
+          "reference": "Formato CFE A.125.1; representación impresa"
+        }
+      ]
+    },
+    {
+      "id": "field:totals.currency",
+      "role": "totals.currency",
+      "title": "Moneda",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE, representación impresa: cuerpo",
+      "reviewedOn": "2026-11-20",
+      "condition": "Moneda de los importes aplicables",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "currency"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:totals.non-billable",
+      "role": "totals.non-billable",
+      "title": "Monto no facturable",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE A.129; representación impresa",
+      "reviewedOn": "2026-11-20",
+      "condition": "Monto no facturable aplicable; cero no es ausencia",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "nonBillableAmount"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:totals.withholdings",
+      "role": "totals.withholdings",
+      "title": "Retenciones / percepciones",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.17; Formato CFE A.127/128",
+      "reviewedOn": "2026-11-20",
+      "condition": "Retenciones/percepciones cuando correspondan",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "hasWithholdingsOrPerceptions",
+        "retainedAmount",
+        "taxes"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:totals.fiscal-credit",
+      "role": "totals.fiscal-credit",
+      "title": "Crédito fiscal",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "1º.h modificado por 821/024; Formato CFE",
+      "reviewedOn": "2026-11-20",
+      "condition": "Crédito fiscal comunicado cuando corresponda",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "fiscalCreditAmount"
+      ],
+      "byType": {
+        "101": "not-applicable",
+        "102": "not-applicable",
+        "103": "not-applicable",
+        "111": "not-applicable",
+        "112": "not-applicable",
+        "113": "not-applicable",
+        "181": "not-applicable",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:detail.discount",
+      "role": "detail.discount",
+      "title": "Descuento del ítem (importe)",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.18; Formato CFE B.13",
+      "reviewedOn": "2026-11-20",
+      "condition": "Importe del descuento informado; no sustituir por porcentaje",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "lines"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:detail.surcharge",
+      "role": "detail.surcharge",
+      "title": "Recargo del ítem (importe)",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.18; Formato CFE B.17",
+      "reviewedOn": "2026-11-20",
+      "condition": "Importe del recargo informado",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "lines"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:detail.sign",
+      "role": "detail.sign",
+      "title": "Signo del importe",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE B, indicador 7; representación impresa",
+      "reviewedOn": "2026-11-20",
+      "condition": "Signo según indicador, sin inferirlo del tipo NC",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "lines"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:adjustments.description",
+      "role": "adjustments.description",
+      "title": "Concepto del ajuste",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.18; Formato CFE D",
+      "reviewedOn": "2026-11-20",
+      "condition": "Concepto y clase del ajuste global",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "adjustments"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:adjustments.amount",
+      "role": "adjustments.amount",
+      "title": "Importe del ajuste",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.18; Formato CFE D.5/6/7",
+      "reviewedOn": "2026-11-20",
+      "condition": "Importes y signos de ajustes globales aplicables",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "adjustments"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:tax.name",
+      "role": "tax.name",
+      "title": "Nombre de retención / percepción",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.17; Formato CFE",
+      "reviewedOn": "2026-11-20",
+      "condition": "Identificación de tributos aplicables",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "taxes"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:tax.rate",
+      "role": "tax.rate",
+      "title": "Tasa del tributo",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE, tributos y representación impresa",
+      "reviewedOn": "2026-11-20",
+      "condition": "Tasa según tributo y tipo; no universal",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "taxes"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:tax.taxable-amount",
+      "role": "tax.taxable-amount",
+      "title": "Base imponible del tributo",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE, tributos y representación impresa",
+      "reviewedOn": "2026-11-20",
+      "condition": "Base según tributo y tipo; no universal",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "taxes"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:tax.amount",
+      "role": "tax.amount",
+      "title": "Importe de retención / percepción",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.17; Formato CFE A.127/128",
+      "reviewedOn": "2026-11-20",
+      "condition": "Importe del tributo aplicable",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "taxes"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial en etapa 11; omisiones, agrupaciones, redondeo no verificable y cálculos fiscales no se certifican."
+    },
+    {
+      "id": "field:reference.type",
+      "role": "reference.type",
+      "title": "Tipo de documento referenciado",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.19; Formato CFE F",
+      "reviewedOn": "2026-11-20",
+      "condition": "Tipo en palabras de cada referencia individual aplicable",
+      "exceptions": [
+        "Referencia global no usa identificación individual; exige razón.",
+        "Documentos sin codificación necesitan descripción inequívoca; no mezclar campos de referencias distintas."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "references",
+        "ownCollection"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial por instancia en etapa 12; elegibilidad global, existencia en DGI y omisiones sin cobertura completa pendientes.",
+      "cases": [
+        {
+          "condition": "Notas 102/103/112/113: necesidad de referencia; otros tipos dependen de operación.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F; 14º.19"
+        },
+        {
+          "condition": "Referencia individual identificable cuando aplicable.",
+          "outcome": "required",
+          "reference": "Formato CFE F.3–F.5",
+          "roles": [
+            "reference.type",
+            "reference.series",
+            "reference.number"
+          ]
+        },
+        {
+          "condition": "Referencia global: se excluyen identificación individual, fecha, monto y moneda.",
+          "outcome": "not-applicable",
+          "reference": "Formato CFE F",
+          "roles": [
+            "reference.type",
+            "reference.series",
+            "reference.number",
+            "reference.date",
+            "reference.amount",
+            "reference.currency"
+          ]
+        },
+        {
+          "condition": "Documento sin codificación: revisar descripción e identificación inequívoca.",
+          "outcome": "pending",
+          "reference": "Formato CFE F"
+        }
+      ]
+    },
+    {
+      "id": "field:reference.series",
+      "role": "reference.series",
+      "title": "Serie referenciada",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.19; Formato CFE F",
+      "reviewedOn": "2026-11-20",
+      "condition": "Serie asociada a referencia individual; excluir global",
+      "exceptions": [
+        "Referencia global no usa identificación individual; exige razón.",
+        "Documentos sin codificación necesitan descripción inequívoca; no mezclar campos de referencias distintas."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "references"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial por instancia en etapa 12; elegibilidad global, existencia en DGI y omisiones sin cobertura completa pendientes.",
+      "cases": [
+        {
+          "condition": "Notas 102/103/112/113: necesidad de referencia; otros tipos dependen de operación.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F; 14º.19"
+        },
+        {
+          "condition": "Referencia individual identificable cuando aplicable.",
+          "outcome": "required",
+          "reference": "Formato CFE F.3–F.5",
+          "roles": [
+            "reference.type",
+            "reference.series",
+            "reference.number"
+          ]
+        },
+        {
+          "condition": "Referencia global: se excluyen identificación individual, fecha, monto y moneda.",
+          "outcome": "not-applicable",
+          "reference": "Formato CFE F",
+          "roles": [
+            "reference.type",
+            "reference.series",
+            "reference.number",
+            "reference.date",
+            "reference.amount",
+            "reference.currency"
+          ]
+        },
+        {
+          "condition": "Documento sin codificación: revisar descripción e identificación inequívoca.",
+          "outcome": "pending",
+          "reference": "Formato CFE F"
+        }
+      ]
+    },
+    {
+      "id": "field:reference.number",
+      "role": "reference.number",
+      "title": "Número referenciado",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.19; Formato CFE F",
+      "reviewedOn": "2026-11-20",
+      "condition": "Número asociado a referencia individual; excluir global",
+      "exceptions": [
+        "Referencia global no usa identificación individual; exige razón.",
+        "Documentos sin codificación necesitan descripción inequívoca; no mezclar campos de referencias distintas."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "references"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial por instancia en etapa 12; elegibilidad global, existencia en DGI y omisiones sin cobertura completa pendientes.",
+      "cases": [
+        {
+          "condition": "Notas 102/103/112/113: necesidad de referencia; otros tipos dependen de operación.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F; 14º.19"
+        },
+        {
+          "condition": "Referencia individual identificable cuando aplicable.",
+          "outcome": "required",
+          "reference": "Formato CFE F.3–F.5",
+          "roles": [
+            "reference.type",
+            "reference.series",
+            "reference.number"
+          ]
+        },
+        {
+          "condition": "Referencia global: se excluyen identificación individual, fecha, monto y moneda.",
+          "outcome": "not-applicable",
+          "reference": "Formato CFE F",
+          "roles": [
+            "reference.type",
+            "reference.series",
+            "reference.number",
+            "reference.date",
+            "reference.amount",
+            "reference.currency"
+          ]
+        },
+        {
+          "condition": "Documento sin codificación: revisar descripción e identificación inequívoca.",
+          "outcome": "pending",
+          "reference": "Formato CFE F"
+        }
+      ]
+    },
+    {
+      "id": "field:reference.reason",
+      "role": "reference.reason",
+      "title": "Razón de referencia",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE F.6",
+      "reviewedOn": "2026-11-20",
+      "condition": "Razón global obligatoria; individual si informada",
+      "exceptions": [
+        "Referencia global no usa identificación individual; exige razón.",
+        "Documentos sin codificación necesitan descripción inequívoca; no mezclar campos de referencias distintas."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "references"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial por instancia en etapa 12; elegibilidad global, existencia en DGI y omisiones sin cobertura completa pendientes.",
+      "cases": [
+        {
+          "condition": "Notas 102/103/112/113: necesidad de referencia; otros tipos dependen de operación.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F; 14º.19"
+        },
+        {
+          "condition": "Referencia global: razón obligatoria.",
+          "outcome": "required",
+          "reference": "Formato CFE F.2/F.6",
+          "roles": [
+            "reference.reason"
+          ]
+        },
+        {
+          "condition": "Referencia individual: imprimir si aplica y se informa.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F.6–F.9",
+          "roles": [
+            "reference.reason",
+            "reference.date",
+            "reference.amount",
+            "reference.currency"
+          ]
+        },
+        {
+          "condition": "Documento sin codificación: revisar descripción e identificación inequívoca.",
+          "outcome": "pending",
+          "reference": "Formato CFE F"
+        }
+      ]
+    },
+    {
+      "id": "field:reference.date",
+      "role": "reference.date",
+      "title": "Fecha referenciada",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE F.7",
+      "reviewedOn": "2026-11-20",
+      "condition": "Fecha informada cuando aplicable; excluir global",
+      "exceptions": [
+        "Referencia global no usa identificación individual; exige razón.",
+        "Documentos sin codificación necesitan descripción inequívoca; no mezclar campos de referencias distintas."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "references"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial por instancia en etapa 12; elegibilidad global, existencia en DGI y omisiones sin cobertura completa pendientes.",
+      "cases": [
+        {
+          "condition": "Notas 102/103/112/113: necesidad de referencia; otros tipos dependen de operación.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F; 14º.19"
+        },
+        {
+          "condition": "Referencia global: se excluyen identificación individual, fecha, monto y moneda.",
+          "outcome": "not-applicable",
+          "reference": "Formato CFE F",
+          "roles": [
+            "reference.type",
+            "reference.series",
+            "reference.number",
+            "reference.date",
+            "reference.amount",
+            "reference.currency"
+          ]
+        },
+        {
+          "condition": "Referencia individual: imprimir si aplica y se informa.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F.6–F.9",
+          "roles": [
+            "reference.reason",
+            "reference.date",
+            "reference.amount",
+            "reference.currency"
+          ]
+        },
+        {
+          "condition": "Documento sin codificación: revisar descripción e identificación inequívoca.",
+          "outcome": "pending",
+          "reference": "Formato CFE F"
+        }
+      ]
+    },
+    {
+      "id": "field:reference.amount",
+      "role": "reference.amount",
+      "title": "Importe referenciado",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE F.8",
+      "reviewedOn": "2026-11-20",
+      "condition": "Importe informado en referencia individual cuando aplica",
+      "exceptions": [
+        "Referencia global no usa identificación individual; exige razón.",
+        "Documentos sin codificación necesitan descripción inequívoca; no mezclar campos de referencias distintas."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "references"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial por instancia en etapa 12; elegibilidad global, existencia en DGI y omisiones sin cobertura completa pendientes.",
+      "cases": [
+        {
+          "condition": "Notas 102/103/112/113: necesidad de referencia; otros tipos dependen de operación.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F; 14º.19"
+        },
+        {
+          "condition": "Referencia global: se excluyen identificación individual, fecha, monto y moneda.",
+          "outcome": "not-applicable",
+          "reference": "Formato CFE F",
+          "roles": [
+            "reference.type",
+            "reference.series",
+            "reference.number",
+            "reference.date",
+            "reference.amount",
+            "reference.currency"
+          ]
+        },
+        {
+          "condition": "Referencia individual: imprimir si aplica y se informa.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F.6–F.9",
+          "roles": [
+            "reference.reason",
+            "reference.date",
+            "reference.amount",
+            "reference.currency"
+          ]
+        },
+        {
+          "condition": "Documento sin codificación: revisar descripción e identificación inequívoca.",
+          "outcome": "pending",
+          "reference": "Formato CFE F"
+        }
+      ]
+    },
+    {
+      "id": "field:reference.currency",
+      "role": "reference.currency",
+      "title": "Moneda referenciada",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE F.9",
+      "reviewedOn": "2026-11-20",
+      "condition": "Moneda informada en referencia individual cuando aplica",
+      "exceptions": [
+        "Referencia global no usa identificación individual; exige razón.",
+        "Documentos sin codificación necesitan descripción inequívoca; no mezclar campos de referencias distintas."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "references"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "not-applicable",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial por instancia en etapa 12; elegibilidad global, existencia en DGI y omisiones sin cobertura completa pendientes.",
+      "cases": [
+        {
+          "condition": "Notas 102/103/112/113: necesidad de referencia; otros tipos dependen de operación.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F; 14º.19"
+        },
+        {
+          "condition": "Referencia global: se excluyen identificación individual, fecha, monto y moneda.",
+          "outcome": "not-applicable",
+          "reference": "Formato CFE F",
+          "roles": [
+            "reference.type",
+            "reference.series",
+            "reference.number",
+            "reference.date",
+            "reference.amount",
+            "reference.currency"
+          ]
+        },
+        {
+          "condition": "Referencia individual: imprimir si aplica y se informa.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F.6–F.9",
+          "roles": [
+            "reference.reason",
+            "reference.date",
+            "reference.amount",
+            "reference.currency"
+          ]
+        },
+        {
+          "condition": "Documento sin codificación: revisar descripción e identificación inequívoca.",
+          "outcome": "pending",
+          "reference": "Formato CFE F"
+        }
+      ]
+    },
+    {
+      "id": "field:reference.description",
+      "role": "reference.description",
+      "title": "Identificación de documento sin codificación",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE F, documentos sin codificación",
+      "reviewedOn": "2026-11-20",
+      "condition": "Identificación suministrada del documento; suficiencia de la razón requiere revisión",
+      "exceptions": [
+        "Referencia global no usa identificación individual; exige razón.",
+        "Documentos sin codificación necesitan descripción inequívoca; no mezclar campos de referencias distintas."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "references"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Correspondencia parcial por instancia en etapa 12; elegibilidad global, existencia en DGI y omisiones sin cobertura completa pendientes.",
+      "cases": [
+        {
+          "condition": "Notas 102/103/112/113: necesidad de referencia; otros tipos dependen de operación.",
+          "outcome": "conditional",
+          "reference": "Formato CFE F; 14º.19"
+        },
+        {
+          "condition": "Documento sin codificación: revisar descripción e identificación inequívoca.",
+          "outcome": "pending",
+          "reference": "Formato CFE F"
+        }
+      ]
+    },
+    {
+      "id": "field:security.qr",
+      "role": "security.qr",
+      "title": "QR de consulta DGI",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.20 y 15º; Formato CFE, sello digital",
+      "reviewedOn": "2026-11-20",
+      "condition": "Símbolo válido con datos correspondientes al tipo",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "qrPayload",
+        "signatureHash",
+        "signatureDate"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "graphic-and-source",
+      "coverage": "partial",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:security.code",
+      "role": "security.code",
+      "title": "Código de seguridad",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.21; Formato CFE, sello digital",
+      "reviewedOn": "2026-11-20",
+      "condition": "Seis primeros caracteres del hash",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "signatureHash",
+        "securityCode"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "partial",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:footer.issuer-start",
+      "role": "footer.issuer-start",
+      "title": "Ingreso al régimen / resolución",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.22",
+      "reviewedOn": "2026-11-20",
+      "condition": "Fecha de ingreso o resolución de incorporación",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerStartDate",
+        "issuerResolution"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:footer.verification",
+      "role": "footer.verification",
+      "title": "Leyenda y sitio de verificación",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.22",
+      "reviewedOn": "2026-11-20",
+      "condition": "Sitio del emisor para tickets/notas; DGI en restantes tipos",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "verificationUrl"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:footer.iva-legend",
+      "role": "footer.iva-legend",
+      "title": "Leyenda de IVA",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.23 y restricciones por régimen",
+      "reviewedOn": "2026-11-20",
+      "condition": "Constancia IVA cuando corresponda; prohibida en regímenes previstos",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerRegime"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:footer.cae",
+      "role": "footer.cae",
+      "title": "Número de CAE",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.24",
+      "reviewedOn": "2026-11-20",
+      "condition": "Número de CAE",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "caeNumber"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:footer.cae-range",
+      "role": "footer.cae-range",
+      "title": "Rango autorizado",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.25",
+      "reviewedOn": "2026-11-20",
+      "condition": "Rango autorizado",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "caeFrom",
+        "caeTo"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:footer.cae-expiry",
+      "role": "footer.cae-expiry",
+      "title": "Vencimiento del CAE",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.26",
+      "reviewedOn": "2026-11-20",
+      "condition": "Leyenda y fecha de vencimiento del rango",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "caeExpiryDate"
+      ],
+      "byType": {
+        "101": "required",
+        "102": "required",
+        "103": "required",
+        "111": "required",
+        "112": "required",
+        "113": "required",
+        "181": "required",
+        "182": "required"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:document.third-party-goods",
+      "role": "document.third-party-goods",
+      "title": "Leyenda Bienes de Terceros",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, traslado por depositarios",
+      "reviewedOn": "2026-11-20",
+      "condition": "Bienes de Terceros en e-Remito cuando corresponda",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "thirdPartyGoods"
+      ],
+      "byType": {
+        "101": "not-applicable",
+        "102": "not-applicable",
+        "103": "not-applicable",
+        "111": "not-applicable",
+        "112": "not-applicable",
+        "113": "not-applicable",
+        "181": "conditional",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:document.goods-owner",
+      "role": "document.goods-owner",
+      "title": "Identificación del propietario de los bienes",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, traslado por depositarios",
+      "reviewedOn": "2026-11-20",
+      "condition": "Nombre e identificación del titular de bienes de terceros",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "thirdPartyGoods",
+        "goodsOwnerName",
+        "goodsOwnerDocument"
+      ],
+      "byType": {
+        "101": "not-applicable",
+        "102": "not-applicable",
+        "103": "not-applicable",
+        "111": "not-applicable",
+        "112": "not-applicable",
+        "113": "not-applicable",
+        "181": "conditional",
+        "182": "not-applicable"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:document.third-party-legend",
+      "role": "document.third-party-legend",
+      "title": "Leyenda de pagos por cuenta de terceros",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, mandatarios art.105 Decreto 220/998",
+      "reviewedOn": "2026-11-20",
+      "condition": "Pagos por cuenta de terceros según operación",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "thirdPartyCollection"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:document.collection-legend",
+      "role": "document.collection-legend",
+      "title": "Leyenda de cobranza",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE, cobranza propia",
+      "reviewedOn": "2026-11-20",
+      "condition": "Cobranza propia según operación y referencias",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "ownCollection",
+        "references"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:detail.mandatory-legend",
+      "role": "detail.mandatory-legend",
+      "title": "Constancia obligatoria del ítem",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "13º.J y 14º, constancias",
+      "reviewedOn": "2026-11-20",
+      "condition": "Constancia sectorial del ítem, ubicación particular si existe",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "sector",
+        "lines"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:adenda.mandatory",
+      "role": "adenda.mandatory",
+      "title": "Constancia obligatoria",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "13º.J y 14º, adenda",
+      "reviewedOn": "2026-11-20",
+      "condition": "Constancias sectoriales y receptor amparado en secreto profesional",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "sector",
+        "professionalSecrecy"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:adenda.content",
+      "role": "adenda.content",
+      "title": "Contenido de adenda",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "13º.J; 14º, adenda",
+      "reviewedOn": "2026-11-20",
+      "condition": "Información libre permitida; datos obligatorios conservan sus requisitos",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "adenda"
+      ],
+      "byType": {
+        "101": "optional",
+        "102": "optional",
+        "103": "optional",
+        "111": "optional",
+        "112": "optional",
+        "113": "optional",
+        "181": "optional",
+        "182": "optional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:adenda.label",
+      "role": "adenda.label",
+      "title": "Rótulo ADENDA",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, adenda",
+      "reviewedOn": "2026-11-20",
+      "condition": "Rótulo cuando se imprime adenda",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "adenda",
+        "professionalSecrecy"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:adenda.boundary",
+      "role": "adenda.boundary",
+      "title": "Recuadro delimitador de adenda",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, adenda",
+      "reviewedOn": "2026-11-20",
+      "condition": "Delimitación según alternativa de disposición",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "adenda",
+        "professionalSecrecy"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "geometry",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:issuer.logo",
+      "role": "issuer.logo",
+      "title": "Logo",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE, representación impresa",
+      "reviewedOn": "2026-11-20",
+      "condition": "Logo opcional; dimensiones y legibilidad se evalúan aparte",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "optional",
+        "102": "optional",
+        "103": "optional",
+        "111": "optional",
+        "112": "optional",
+        "113": "optional",
+        "181": "optional",
+        "182": "optional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:payment.description",
+      "role": "payment.description",
+      "title": "Identificación del medio de pago",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.19bis DEROGADO por 10558/2018",
+      "reviewedOn": "2026-11-20",
+      "condition": "Sin obligación universal por el antiguo umbral; revisar obligación particular",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "sector"
+      ],
+      "byType": {
+        "101": "pending",
+        "102": "pending",
+        "103": "pending",
+        "111": "pending",
+        "112": "pending",
+        "113": "pending",
+        "181": "pending",
+        "182": "pending"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "field:payment.amount",
+      "role": "payment.amount",
+      "title": "Importe del medio de pago",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.19bis DEROGADO por 10558/2018",
+      "reviewedOn": "2026-11-20",
+      "condition": "Sin obligación universal por el antiguo umbral; revisar obligación particular",
+      "exceptions": [
+        "Aplicar las alternativas expresas de la condición; datos ausentes o contradictorios permanecen pendientes."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "sector"
+      ],
+      "byType": {
+        "101": "pending",
+        "102": "pending",
+        "103": "pending",
+        "111": "pending",
+        "112": "pending",
+        "113": "pending",
+        "181": "pending",
+        "182": "pending"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Aplicabilidad específica, presencia y correspondencia por instancia; la matriz no equivale a evidencia impresa."
+    },
+    {
+      "id": "formality:paper",
+      "title": "Soporte, dimensiones, gramaje y resolución",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE, representación impresa: papel",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "external",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:legibility",
+      "title": "Borde, altura real de caracteres, interlineado, negro y legibilidad",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE, representación impresa: características",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "geometry",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:distribution",
+      "title": "Orden y distribución; alternativa secuencial según soporte",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, distribución y orden",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "geometry",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:logo-size",
+      "title": "Dimensión máxima y legibilidad del logo opcional",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE, representación impresa: logo",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "geometry",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:recipient-box",
+      "title": "Recuadro del receptor y caracteres mínimos",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.8,11 y excepciones",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "geometry",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:regime-box",
+      "title": "Recuadro, altura y ubicación de leyenda del régimen",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, identificación del emisor",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "geometry",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:qr-size",
+      "title": "Símbolo y margen medidos por separado",
+      "scope": "printed-cfe",
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Formato CFE, representación impresa: sello digital",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "graphic-and-source",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:footer-position",
+      "title": "Orden de sello, código, leyendas y CAE",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.20–26",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "geometry",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:expiry-box",
+      "title": "Recuadro y caracteres de vencimiento",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.26",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "geometry",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:adenda-placement",
+      "title": "Delimitación, alternativas y prioridad de constancias",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, adenda",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "geometry",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:multipage",
+      "title": "Identificación repetida, sello y numeración por hoja",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º, multipágina",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:reference-association",
+      "title": "Necesidad, globales y asociación de todas las referencias",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "14º.19; Formato CFE F",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "text-and-source",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:sector-exceptions",
+      "title": "Constancias y excepciones de normativa particular",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "13º.J y 14º, constancias obligatorias",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "external",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    },
+    {
+      "id": "formality:thermal-publication",
+      "title": "Publicación y disponibilidad de representaciones térmicas",
+      "scope": "printed-cfe",
+      "source": "https://www.impo.com.uy/bases/resoluciones-dgi-interes-general/798-2012",
+      "reference": "19º.g/h",
+      "reviewedOn": "2026-11-20",
+      "condition": "Según soporte, operación y alternativas normativas; requiere evidencia adicional.",
+      "exceptions": [
+        "No interpretar una zona lógica como posición normativa; verificar las excepciones por operación."
+      ],
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ],
+      "byType": {
+        "101": "conditional",
+        "102": "conditional",
+        "103": "conditional",
+        "111": "conditional",
+        "112": "conditional",
+        "113": "conditional",
+        "181": "conditional",
+        "182": "conditional"
+      },
+      "evidence": "external",
+      "coverage": "catalogued",
+      "pending": "Cobertura parcial en etapas 1–7; no certifica impresión física ni interpreta todas las excepciones."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ID-01.name",
+      "roles": [
+        "issuer.name"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 81, Identificación del emisor",
+      "scope": "printed-cfe",
+      "condition": "Todos los CFE soportados",
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ]
+    },
+    {
+      "id": "ID-01.address",
+      "roles": [
+        "issuer.address"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 81, Identificación del emisor",
+      "scope": "printed-cfe",
+      "condition": "Todos los CFE soportados",
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ]
+    },
+    {
+      "id": "ID-01.trade-name",
+      "roles": [
+        "issuer.trade-name"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 81, Identificación del emisor",
+      "scope": "printed-cfe",
+      "condition": "Nombre comercial cuando exista",
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerTradeName"
+      ]
+    },
+    {
+      "id": "ID-02.identity",
+      "roles": [
+        "issuer.rut",
+        "document.type",
+        "document.series",
+        "document.number"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 81, Identificación del comprobante",
+      "scope": "printed-cfe",
+      "condition": "Todos los CFE soportados",
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ]
+    },
+    {
+      "id": "CON-01.date",
+      "roles": [
+        "document.date"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 83, Fecha",
+      "scope": "printed-cfe",
+      "condition": "Todos los CFE soportados",
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ]
+    },
+    {
+      "id": "REC-01.identity",
+      "roles": [
+        "recipient.name",
+        "recipient.document",
+        "recipient.address"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 82, Identificación del receptor",
+      "scope": "printed-cfe",
+      "condition": "Identificación en operaciones entre contribuyentes; secreto profesional admite traslado a adenda",
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "finalConsumer",
+        "professionalSecrecy",
+        "receiverSectorException",
+        "receiverDocumentType",
+        "receiverNonResidentWithoutRut"
+      ]
+    },
+    {
+      "id": "REG-01.exemption",
+      "roles": [
+        "issuer.regime-legend",
+        "issuer.exemption-basis"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 81, Identificación del emisor",
+      "scope": "printed-cfe",
+      "condition": "Contribuyente exonerado; exoneraciones parciales requieren evaluación específica",
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "issuerRegime",
+        "partialExemption"
+      ]
+    },
+    {
+      "id": "CON-02.description",
+      "roles": [
+        "detail.description"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 83, Mercaderías o servicios",
+      "scope": "printed-cfe",
+      "condition": "Detalle de la operación; e-Resguardo identifica tributos",
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ]
+    },
+    {
+      "id": "CON-02.quantity-price",
+      "roles": [
+        "detail.quantity",
+        "detail.unit-price"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 83, Mercaderías o servicios",
+      "scope": "printed-cfe",
+      "condition": "En servicios pueden omitirse; operación mixta requiere evaluar cada ítem",
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "operationType"
+      ]
+    },
+    {
+      "id": "REF-01.notes",
+      "roles": [
+        "reference.type",
+        "reference.series",
+        "reference.number"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "Información de referencia, zona F; p. 83",
+      "scope": "printed-cfe",
+      "condition": "Notas requieren referencia; la identificación y razón dependen de referencia global",
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "references"
+      ]
+    },
+    {
+      "id": "QR-01.symbol",
+      "roles": [
+        "security.qr"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 84, Sello digital",
+      "scope": "printed-cfe",
+      "condition": "Todos los CFE soportados",
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ]
+    },
+    {
+      "id": "PIE-02.cae",
+      "roles": [
+        "footer.cae",
+        "footer.cae-range",
+        "footer.cae-expiry"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "p. 84, CAE",
+      "scope": "printed-cfe",
+      "condition": "Todos los CFE soportados",
+      "dependencies": [
+        "isCfe",
+        "cfeType"
+      ]
+    },
+    {
+      "id": "ADE-02.mandatory",
+      "roles": [
+        "adenda.mandatory"
+      ],
+      "source": "https://www.efactura.dgi.gub.uy/files/formato_cfe_v25-2-pdf?es",
+      "reference": "pp. 74 y 85, Adenda",
+      "scope": "printed-cfe",
+      "condition": "Depende de constancias sectoriales y ubicaciones expresamente previstas",
+      "dependencies": [
+        "isCfe",
+        "cfeType",
+        "sector",
+        "professionalSecrecy"
+      ]
+    }
+  ]
+}

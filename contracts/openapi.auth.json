@@ -6,6 +6,219 @@
     "description": "Etapa 8: conserva los cuerpos y estados exitosos originales. Sesión opaca HttpOnly compartida en PostgreSQL; empresa activa autorizada. 401 sin sesión; 403 por empresa/rol/CSRF; documento ajeno 404. No permite reasignar identidad, empresa ni timestamps. Referencia histórica: openapi.json."
   },
   "paths": {
+    "/api/fiscal/validation": {
+      "post": {
+        "operationId": "validateFiscalDesign",
+        "summary": "Evalúa las dimensiones declaradas de un molde CFE",
+        "description": "ASP.NET Core. Evalúa PAP-01 y PAP-02 con un máximo de 4096 bytes por solicitud. Los datos incompletos y los controles que requieren inspección quedan pendientes. Requiere sesión de editor o lector. No persiste el dictamen ni interviene en la política de impresión.",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "schemaVersion",
+                  "page"
+                ],
+                "properties": {
+                  "schemaVersion": {
+                    "const": "1.0"
+                  },
+                  "page": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "profile": {
+                    "type": "object",
+                    "properties": {
+                      "schemaVersion": {
+                        "type": "string"
+                      },
+                      "jurisdiction": {
+                        "type": "string"
+                      },
+                      "output": {
+                        "type": "string"
+                      },
+                      "medium": {
+                        "enum": [
+                          "sheet",
+                          "roll"
+                        ]
+                      },
+                      "cfeType": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "const": "invalid"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "fiscal": {
+                    "type": "object",
+                    "properties": {
+                      "schemaVersion": {
+                        "type": "string"
+                      },
+                      "isCfe": {
+                        "anyOf": [
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "const": "invalid"
+                          }
+                        ]
+                      },
+                      "cfeType": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "const": "invalid"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "legacyIsCfe": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "const": "invalid"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Dictamen del diseño declarado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schemaVersion",
+                    "scope",
+                    "catalogueVersion",
+                    "status",
+                    "findings"
+                  ],
+                  "properties": {
+                    "schemaVersion": {
+                      "const": "1.0"
+                    },
+                    "scope": {
+                      "const": "server-declared-design"
+                    },
+                    "catalogueVersion": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "violations",
+                        "incomplete",
+                        "not-applicable"
+                      ]
+                    },
+                    "findings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "ruleId",
+                          "status",
+                          "category",
+                          "title",
+                          "message",
+                          "source",
+                          "reference"
+                        ],
+                        "properties": {
+                          "ruleId": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "pass",
+                              "fail",
+                              "pending",
+                              "not-applicable"
+                            ]
+                          },
+                          "category": {
+                            "enum": [
+                              "normative",
+                              "technical"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "reference": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Contrato o estructura de solicitud inválida"
+          },
+          "401": {
+            "description": "Sesión requerida"
+          },
+          "403": {
+            "description": "CSRF inválido"
+          }
+        }
+      }
+    },
     "/api/templates": {
       "get": {
         "operationId": "listTemplates",

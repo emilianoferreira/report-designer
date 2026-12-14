@@ -1,0 +1,8 @@
+Postgres ready
+Database connected
+Schema ready
+Users ready
+APIs ready; running security and concurrency checks.
+PASS: guided e-Factura A4 and e-Ticket 80 mm, guides, reversible layout changes, server assessment, QR restoration, PDF and conflict recovery, on PostgreSQL.
+PASS: both APIs, real isolated PostgreSQL, concurrent revision checks and existing security regressions.
+Stopping isolated services

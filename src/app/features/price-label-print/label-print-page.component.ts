@@ -1,4 +1,4 @@
-import { LabelDiagnostic } from '../price-label-designer/utils/label-diagnostics';
+import { LabelDiagnostic, batchDiagnosticMessage } from '../price-label-designer/utils/label-diagnostics';
 import { AfterViewInit, Component, ElementRef, HostListener, Injector, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, afterNextRender } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,6 +12,12 @@ import { templateErrors } from '../price-label-designer/utils/label-validation';
 import { defaultLabelPrintProfile, labelSheetName } from '../price-label-designer/utils/label-layout';
 import { LabelPrintWorkflowService } from './label-print-workflow.service';
 import { LabelPrintDraftService } from './label-print-draft.service';
+
+interface BatchRowDiagnostic {
+  severity: LabelDiagnostic['severity'] | 'info';
+  message: string;
+}
+
 @Component({
  standalone:true,imports:[CommonModule,FormsModule,RouterLink,PriceLabelPreviewComponent],providers:[LabelPrintWorkflowService],
  templateUrl:'./label-print-page.component.html',
@@ -38,14 +44,25 @@ export class LabelPrintPageComponent implements OnInit, AfterViewInit, OnDestroy
  appliedListName(id: string): string {
    return this.state.lists.find(list => list.id === id)?.name ?? 'Lista de precios ' + id;
  }
- rowDiagnostics(id:string):string[] {
-   const row=this.state.row(id);
-   if(!row)return ['Pendiente de consulta.'];
-   if(row.status==='unavailable')return ['Artículo no disponible: retiralo del lote para imprimir.'];
-   const messages=this.state.articles.length?this.renderIssues.filter(i=>i.articleId===id).map(i=>(i.severity==='error'?'Error: ':'Advertencia: ')+(i.elementName?i.elementName+' · ':'')+i.message):[];
-   if(row.price.status!=='available')messages.push('Sin precio válido: solo se admite un molde que no use ese dato.');
-   if(row.price.taxTreatment==='unknown')messages.push('Tratamiento tributario no informado; no se presume IVA incluido.');
-   return messages;
+ rowDiagnostics(id: string): BatchRowDiagnostic[] {
+   const row = this.state.row(id);
+   if (!row) return [{ severity: 'info', message: 'Pendiente de consulta.' }];
+   if (row.status === 'unavailable') {
+     return [{ severity: 'error', message: 'Artículo no disponible: retiralo del lote para imprimir.' }];
+   }
+   const messages: BatchRowDiagnostic[] = this.state.articles.length
+     ? this.renderIssues.filter(issue => issue.articleId === id).map(issue => ({
+         severity: issue.severity,
+         message: batchDiagnosticMessage(issue)
+       }))
+     : [];
+   if (row.price.status !== 'available') {
+     messages.push({ severity: 'warning', message: 'Sin precio válido: solo se admite un molde que no use ese dato.' });
+   }
+   if (row.price.taxTreatment === 'unknown') {
+     messages.push({ severity: 'warning', message: 'Tratamiento tributario no informado; no se presume IVA incluido.' });
+   }
+   return messages.sort((a, b) => Number(b.severity === 'error') - Number(a.severity === 'error'));
  }
  constructor(public storage:PriceLabelStorageService,public state:LabelPrintWorkflowService,private auth:AuthService,
    private route:ActivatedRoute,private injector:Injector,private router:Router,private location:Location,

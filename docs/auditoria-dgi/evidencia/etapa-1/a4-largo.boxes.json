@@ -1,0 +1,969 @@
+[
+  {
+    "page": 0,
+    "name": "Razón social del emisor",
+    "role": "issuer.name",
+    "value": "Comercializadora e importadora de materiales industriales y suministros especializados del Uruguay S.A.",
+    "rect": [
+      28.3359375,
+      28.3359375,
+      334.4765625,
+      65.1796875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Nombre comercial",
+    "role": "issuer.trade-name",
+    "value": "Comercial Ejemplo",
+    "rect": [
+      28.3359375,
+      68.015625,
+      334.4765625,
+      85.01953125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Domicilio fiscal del emisor",
+    "role": "issuer.address",
+    "value": "Avenida de los Eucaliptos 1234, local de expedición, Montevideo",
+    "rect": [
+      28.3359375,
+      90.69140625,
+      334.4765625,
+      127.53515625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "RUT del emisor",
+    "role": "issuer.rut",
+    "value": "211234560012",
+    "rect": [
+      357.15234375,
+      28.3359375,
+      566.90625,
+      51.01171875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "e-Factura",
+    "role": "document.type",
+    "value": "e-Factura",
+    "rect": [
+      357.15234375,
+      51.01171875,
+      566.90625,
+      73.6875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Serie",
+    "value": "Serie",
+    "rect": [
+      357.15234375,
+      73.6875,
+      425.1796875,
+      96.36328125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Serie del comprobante",
+    "role": "document.series",
+    "value": "ABC",
+    "rect": [
+      428.015625,
+      73.6875,
+      566.90625,
+      96.36328125
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Número",
+    "value": "Número",
+    "rect": [
+      357.15234375,
+      96.36328125,
+      425.1796875,
+      119.0390625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Número del comprobante",
+    "role": "document.number",
+    "value": "9876543",
+    "rect": [
+      428.015625,
+      96.36328125,
+      566.90625,
+      119.0390625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Pago",
+    "value": "Pago",
+    "rect": [
+      357.15234375,
+      119.0390625,
+      425.1796875,
+      141.71484375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Forma de pago",
+    "role": "document.payment",
+    "value": "Crédito",
+    "rect": [
+      428.015625,
+      119.0390625,
+      566.90625,
+      141.71484375
+    ]
+  },
+  {
+    "page": 0,
+    "name": "RUC COMPRADOR",
+    "role": "recipient.label",
+    "value": "RUC COMPRADOR",
+    "rect": [
+      36.83203125,
+      141.71484375,
+      201.234375,
+      164.390625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "RUT del receptor",
+    "role": "recipient.document",
+    "value": "219876540012",
+    "rect": [
+      36.83203125,
+      164.390625,
+      201.234375,
+      187.06640625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Razón social del receptor",
+    "role": "recipient.name",
+    "value": "Cooperativa de distribuidores y proveedores de materiales del litoral S.A.",
+    "rect": [
+      223.921875,
+      141.71484375,
+      566.90625,
+      175.72265625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Domicilio del receptor",
+    "role": "recipient.address",
+    "value": "Ruta Interbalnearia kilómetro 32, entrada por avenida de los Eucaliptos, edificio de logística, departamento de expedición",
+    "rect": [
+      223.921875,
+      175.734375,
+      566.90625,
+      209.7421875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha de emisión",
+    "value": "Fecha de emisión",
+    "rect": [
+      28.3359375,
+      215.4140625,
+      136.04296875,
+      232.41796875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Fecha de emisión",
+    "role": "document.date",
+    "value": "20/11/2026",
+    "rect": [
+      141.71484375,
+      215.4140625,
+      263.6015625,
+      232.41796875
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 1",
+    "rect": [
+      76.93359375,
+      255.12890625,
+      385.88671875,
+      273.87890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 2",
+    "rect": [
+      76.93359375,
+      273.87890625,
+      385.88671875,
+      292.62890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 3",
+    "rect": [
+      76.93359375,
+      292.62890625,
+      385.88671875,
+      311.37890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 4",
+    "rect": [
+      76.93359375,
+      311.37890625,
+      385.88671875,
+      330.12890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 5",
+    "rect": [
+      76.93359375,
+      330.12890625,
+      385.88671875,
+      348.87890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 6",
+    "rect": [
+      76.93359375,
+      348.87890625,
+      385.88671875,
+      367.62890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 7",
+    "rect": [
+      76.93359375,
+      367.62890625,
+      385.88671875,
+      386.37890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 8",
+    "rect": [
+      76.93359375,
+      386.37890625,
+      385.88671875,
+      405.12890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 9",
+    "rect": [
+      76.93359375,
+      405.12890625,
+      385.88671875,
+      423.87890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 10",
+    "rect": [
+      76.93359375,
+      423.87890625,
+      385.88671875,
+      442.62890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 11",
+    "rect": [
+      76.93359375,
+      442.62890625,
+      385.88671875,
+      461.37890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 12",
+    "rect": [
+      76.93359375,
+      461.37890625,
+      385.88671875,
+      480.12890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Material de uso industrial con especificación de modelo y presentación extendida",
+    "rect": [
+      76.93359375,
+      480.12890625,
+      385.88671875,
+      512.37890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 14",
+    "rect": [
+      76.93359375,
+      512.37890625,
+      385.88671875,
+      531.12890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 15",
+    "rect": [
+      76.93359375,
+      531.12890625,
+      385.88671875,
+      549.87890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 16",
+    "rect": [
+      76.93359375,
+      549.87890625,
+      385.88671875,
+      568.62890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 17",
+    "rect": [
+      76.93359375,
+      568.62890625,
+      385.88671875,
+      587.37890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 18",
+    "rect": [
+      76.93359375,
+      587.37890625,
+      385.88671875,
+      606.12890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 19",
+    "rect": [
+      76.93359375,
+      606.12890625,
+      385.88671875,
+      624.87890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 20",
+    "rect": [
+      76.93359375,
+      624.87890625,
+      385.88671875,
+      643.62890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 21",
+    "rect": [
+      76.93359375,
+      643.62890625,
+      385.88671875,
+      662.37890625
+    ]
+  },
+  {
+    "page": 0,
+    "name": "Código de seguridad",
+    "role": "security.code",
+    "value": "AAAAAA",
+    "rect": [
+      28.3359375,
+      764.75390625,
+      175.734375,
+      781.7578125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Razón social del emisor",
+    "role": "issuer.name",
+    "value": "Comercializadora e importadora de materiales industriales y suministros especializados del Uruguay S.A.",
+    "rect": [
+      28.3359375,
+      28.3359375,
+      334.4765625,
+      65.1796875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Nombre comercial",
+    "role": "issuer.trade-name",
+    "value": "Comercial Ejemplo",
+    "rect": [
+      28.3359375,
+      68.015625,
+      334.4765625,
+      85.01953125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Domicilio fiscal del emisor",
+    "role": "issuer.address",
+    "value": "Avenida de los Eucaliptos 1234, local de expedición, Montevideo",
+    "rect": [
+      28.3359375,
+      90.69140625,
+      334.4765625,
+      127.53515625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "RUT del emisor",
+    "role": "issuer.rut",
+    "value": "211234560012",
+    "rect": [
+      357.15234375,
+      28.3359375,
+      566.90625,
+      51.01171875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "e-Factura",
+    "role": "document.type",
+    "value": "e-Factura",
+    "rect": [
+      357.15234375,
+      51.01171875,
+      566.90625,
+      73.6875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Serie",
+    "value": "Serie",
+    "rect": [
+      357.15234375,
+      73.6875,
+      425.1796875,
+      96.36328125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Serie del comprobante",
+    "role": "document.series",
+    "value": "ABC",
+    "rect": [
+      428.015625,
+      73.6875,
+      566.90625,
+      96.36328125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Número",
+    "value": "Número",
+    "rect": [
+      357.15234375,
+      96.36328125,
+      425.1796875,
+      119.0390625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Número del comprobante",
+    "role": "document.number",
+    "value": "9876543",
+    "rect": [
+      428.015625,
+      96.36328125,
+      566.90625,
+      119.0390625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Pago",
+    "value": "Pago",
+    "rect": [
+      357.15234375,
+      119.0390625,
+      425.1796875,
+      141.71484375
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Forma de pago",
+    "role": "document.payment",
+    "value": "Crédito",
+    "rect": [
+      428.015625,
+      119.0390625,
+      566.90625,
+      141.71484375
+    ]
+  },
+  {
+    "page": 1,
+    "name": "RUC COMPRADOR",
+    "role": "recipient.label",
+    "value": "RUC COMPRADOR",
+    "rect": [
+      36.83203125,
+      141.71484375,
+      201.234375,
+      164.390625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "RUT del receptor",
+    "role": "recipient.document",
+    "value": "219876540012",
+    "rect": [
+      36.83203125,
+      164.390625,
+      201.234375,
+      187.06640625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Razón social del receptor",
+    "role": "recipient.name",
+    "value": "Cooperativa de distribuidores y proveedores de materiales del litoral S.A.",
+    "rect": [
+      223.921875,
+      141.71484375,
+      566.90625,
+      175.72265625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Domicilio del receptor",
+    "role": "recipient.address",
+    "value": "Ruta Interbalnearia kilómetro 32, entrada por avenida de los Eucaliptos, edificio de logística, departamento de expedición",
+    "rect": [
+      223.921875,
+      175.734375,
+      566.90625,
+      209.7421875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Fecha de emisión",
+    "value": "Fecha de emisión",
+    "rect": [
+      28.3359375,
+      215.4140625,
+      136.04296875,
+      232.41796875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Fecha de emisión",
+    "role": "document.date",
+    "value": "20/11/2026",
+    "rect": [
+      141.71484375,
+      215.4140625,
+      263.6015625,
+      232.41796875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 22",
+    "rect": [
+      76.93359375,
+      255.12890625,
+      385.88671875,
+      273.87890625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 23",
+    "rect": [
+      76.93359375,
+      273.87890625,
+      385.88671875,
+      292.62890625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 24",
+    "rect": [
+      76.93359375,
+      292.62890625,
+      385.88671875,
+      311.37890625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Descripción de artículo",
+    "role": "detail.description",
+    "value": "Artículo de ejemplo 25",
+    "rect": [
+      76.93359375,
+      311.37890625,
+      385.88671875,
+      330.12890625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Moneda",
+    "value": "Moneda",
+    "rect": [
+      283.453125,
+      330.50390625,
+      391.16015625,
+      347.5078125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Moneda",
+    "role": "totals.currency",
+    "value": "UYU",
+    "rect": [
+      453.52734375,
+      330.50390625,
+      566.90625,
+      347.5078125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Neto gravado",
+    "value": "Neto gravado",
+    "rect": [
+      283.453125,
+      350.34375,
+      447.85546875,
+      367.34765625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Neto gravado",
+    "role": "totals.net",
+    "value": "2500.00",
+    "rect": [
+      453.52734375,
+      350.34375,
+      566.90625,
+      367.34765625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Tributo",
+    "role": "tax.name",
+    "value": "IVA tasa básica",
+    "rect": [
+      283.453125,
+      370.18359375,
+      447.85546875,
+      387.1875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "IVA",
+    "role": "totals.tax",
+    "value": "550.00",
+    "rect": [
+      453.52734375,
+      370.18359375,
+      566.90625,
+      387.1875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Total",
+    "value": "Total",
+    "rect": [
+      283.453125,
+      390.0234375,
+      447.85546875,
+      407.02734375
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Total",
+    "role": "totals.amount",
+    "value": "3050.00",
+    "rect": [
+      453.52734375,
+      390.0234375,
+      566.90625,
+      407.02734375
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Total a pagar",
+    "value": "Total a pagar",
+    "rect": [
+      283.453125,
+      409.86328125,
+      447.85546875,
+      426.8671875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Total a pagar",
+    "role": "totals.payable",
+    "value": "3050.00",
+    "rect": [
+      453.52734375,
+      409.86328125,
+      566.90625,
+      426.8671875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Código de seguridad",
+    "value": "Código de seguridad",
+    "rect": [
+      28.3359375,
+      511.91015625,
+      175.734375,
+      528.9140625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Código de seguridad",
+    "role": "security.code",
+    "value": "AAAAAA",
+    "rect": [
+      28.3359375,
+      531.76171875,
+      175.734375,
+      548.765625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Fecha emisor",
+    "value": "Fecha emisor",
+    "rect": [
+      209.7421875,
+      441.046875,
+      337.30078125,
+      458.05078125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Ingreso al régimen",
+    "role": "footer.issuer-start",
+    "value": "01/01/2020",
+    "rect": [
+      345.80859375,
+      441.046875,
+      566.90625,
+      458.05078125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Puede verificar comprobante en www.dgi.gub.uy",
+    "role": "footer.verification",
+    "value": "Puede verificar comprobante en www.dgi.gub.uy",
+    "rect": [
+      209.7421875,
+      460.88671875,
+      566.90625,
+      477.890625
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Número de CAE",
+    "value": "Número de CAE",
+    "rect": [
+      209.7421875,
+      480.73828125,
+      337.30078125,
+      497.7421875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Número de CAE",
+    "role": "footer.cae",
+    "value": "90000000001",
+    "rect": [
+      345.80859375,
+      480.73828125,
+      566.90625,
+      497.7421875
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Rango autorizado",
+    "value": "Rango autorizado",
+    "rect": [
+      209.7421875,
+      500.578125,
+      337.30078125,
+      517.58203125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Inicio del rango",
+    "role": "footer.cae-range",
+    "value": "1",
+    "rect": [
+      345.80859375,
+      500.578125,
+      442.18359375,
+      517.58203125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Fin del rango",
+    "role": "footer.cae-range",
+    "value": "1000",
+    "rect": [
+      453.52734375,
+      500.578125,
+      566.90625,
+      517.58203125
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Fecha de vencimiento",
+    "value": "Fecha de vencimiento",
+    "rect": [
+      354.31640625,
+      531.76171875,
+      558.41015625,
+      554.4375
+    ]
+  },
+  {
+    "page": 1,
+    "name": "Vencimiento del CAE",
+    "role": "footer.cae-expiry",
+    "value": "20/11/2027",
+    "rect": [
+      354.31640625,
+      557.2734375,
+      558.41015625,
+      579.94921875
+    ]
+  }
+]

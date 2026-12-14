@@ -9,9 +9,30 @@ import { FeedbackGroup, ValidationFeedback } from '../../utils/validation-feedba
   selector: 'app-validation-feedback', standalone: true, imports: [NgTemplateOutlet], changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section aria-label="Controles del contenido fiscal">
+      @if (!coverageOnly) {
       <p role="status">{{ feedback.message }}</p>
       <p>{{ feedback.typeLabel }} @if (feedback.matrixVersion) { · Matriz {{ feedback.matrixVersion }} }</p>
       <p>Se evalúa este escenario del navegador. Un valor verificado no certifica el comprobante ni la salida de Zureo.</p>
+      }
+      @if (feedback.blockers.length) {
+        <details open data-print-blockers>
+          <summary>Qué bloquea la impresión ({{ feedback.blockingCount }})</summary>
+          <ul>@for (reason of feedback.blockers; track $index) { <li>{{ reason }}</li> }</ul>
+        </details>
+      }
+      @if (feedback.scenarioInputs.length) {
+        <details open data-scenario-inputs>
+          <summary>Datos que faltan en el escenario</summary>
+          <ul>@for (label of feedback.scenarioInputs; track label) { <li>{{ label }}</li> }</ul>
+          <p>Revisá los datos del comprobante o cargá otro escenario.</p>
+        </details>
+      }
+      @if (feedback.physicalReview) {
+        <details data-physical-review>
+          <summary>Qué revisar en papel</summary>
+          <p>Imprimí a tamaño real (100 %) y medí la altura de las letras y números. En la leyenda y la fecha de vencimiento del CAE verificá al menos 3 mm. En los datos generales verificá al menos 2 mm. Revisá también los márgenes y el corte.</p>
+        </details>
+      }
       @if (feedback.receiverCoverage?.length) {
         <details data-receiver-coverage>
           <summary>Cobertura del receptor en el HTML de impresión</summary>
@@ -27,6 +48,7 @@ import { FeedbackGroup, ValidationFeedback } from '../../utils/validation-feedba
           </ul>
         </details>
       }
+      @if (!coverageOnly) {
       @for (group of feedback.groups; track group.key) {
         <details [attr.data-validation-family]="group.key" [open]="hasProminent(group)">
           <summary>{{ group.title }} · {{ group.confirmed }} confirmado(s) · {{ group.pending }} pendiente(s) · {{ group.verified }} verificado(s)</summary>
@@ -40,6 +62,7 @@ import { FeedbackGroup, ValidationFeedback } from '../../utils/validation-feedba
             }
           </details>
         </details>
+      }
       }
     </section>
     <ng-template #card let-item>
@@ -69,6 +92,7 @@ import { FeedbackGroup, ValidationFeedback } from '../../utils/validation-feedba
 export class ValidationFeedbackComponent {
   readonly roleLabels = FISCAL_ROLE_LABELS;
   @Input({ required: true }) feedback!: ValidationFeedback;
+  @Input() coverageOnly = false;
   @Input() mode: 'designer' | 'preview' = 'designer';
   @Output() readonly locate = new EventEmitter<RuleResult['elements'][number]>();
   @Output() readonly preview = new EventEmitter<RuleResult>();

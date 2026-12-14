@@ -1,3 +1,5 @@
+import { hasCompletePrintedText } from './printed-text-coverage';
+import { isSecurityLegend, labelledSecurityCode, sealCaptionCandidates } from './security-legend';
 import { CFE_TYPES, FiscalFact, ValidationContext } from '../../../core/models/fiscal.model';
 import { ReportTemplate } from '../../../core/models/template.model';
 import { RenderEvidence } from '../services/render-evidence';
@@ -95,7 +97,7 @@ function inspectFiscalDocument(
     doc?.querySelector('.page') ?? undefined, paginationPending, layout);
   const reports = pages.map(page => inspectFiscalPage(template, context, doc, evidence, resourcesReady, page, paginationPending, layout));
   const report = reports[0];
-  const perPage = new Set(['EXT-03', 'QR-01', 'QR-02', 'QR-03', 'QR-04', 'TEC-04']);
+  const perPage = new Set(['ID-01', 'EXT-03', 'QR-01', 'QR-02', 'QR-03', 'QR-04', 'TEC-04']);
   report.results = report.results.flatMap(result => {
     if (perPage.has(result.id)) return reports.map((r, index) => {
       const finding = r.results.find(candidate => candidate.id === result.id)!;
@@ -125,9 +127,9 @@ function inspectFiscalPage(
     }
     return result;
   });
-  const update = (id: string, status: RuleResult['status'], message: string, elements: RuleResult['elements'] = []) => {
+  const update = (id: string, status: RuleResult['status'], message: string, elements: RuleResult['elements'] = [], action?: string) => {
     const result = results.find(r => r.id === id);
-    if (result) Object.assign(result, { status, severity: status === 'fail' ? 'error' : 'info', message, elements });
+    if (result) Object.assign(result, { status, severity: status === 'fail' ? 'error' : 'info', message, elements, ...(action ? { action } : {}) });
   };
   const finish = (): RenderedFiscalReport => ({
     ...staticReport, scope: 'rendered-browser', results,
@@ -205,10 +207,53 @@ function inspectFiscalPage(
   if (label?.textContent?.trim()) {
     update('EXT-03', 'pending', 'Se generó la hoja numerada. Falta confirmar la identificación repetida o el sello digital.');
   }
+  // Confirm new omissions only on the two inspected domestic profiles with an explicit blank support.
+  const scoped = (type === 111 && template.page.paperType === 'a4' && template.compliance?.medium === 'sheet') ||
+    (type === 101 && template.page.paperType === 'ticket-80' && template.compliance?.medium === 'roll');
+  let complete: boolean | undefined;
+  const canConfirmAbsence = () => scoped && context.printSupport?.kind === 'blank' &&
+    template.compliance?.printingMode === 'blank-paper' && fiscalValue(context.facts.issuerRegime) === 'general' && !context.diagnostics.length &&
+    fiscalValue(context.facts.exportOperation) === false && !conflicts.some(c => c.page === pageNumber) &&
+    (complete ??= hasCompletePrintedText(page, pageNumber, evidence, layout));
+
   const issuer = [context.facts.issuerName, context.facts.issuerTradeName, context.facts.issuerAddress]
     .map((fact, i) => matchingText(fiscalValue(fact), ['issuer.name', 'issuer.trade-name', 'issuer.address'][i]));
-  if (issuer.every((node): node is Element => !!node)) update('ID-01', 'pass',
-    'Razón social, nombre comercial y domicilio fiscal coinciden con el origen.', issuer.flatMap(address));
+  const name = fiscalValue(context.facts.issuerName);
+  // Also accept a literal or a resolved formula in the header. A coincident value in another role is ambiguous.
+  if (!issuer[0] && name) issuer[0] = textNodes.find(node => {
+    if (!node.closest('.section-header') ||
+        normalize(node.textContent ?? '').replace(/^RAZ[ÓO]N SOCIAL\s*:\s*/, '') !== normalize(name)) return false;
+    const field = template.sections.header.elements.find(el => el.id === node.getAttribute('data-render-element'));
+    if (!field || field.fiscalRoles?.some(role => role !== 'issuer.name')) return false;
+    return field.type === 'text' || field.fiscalRoles?.includes('issuer.name') ||
+      (field.type === 'dataField' && field.binding.source === 'fiscal.issuerName') ||
+      (field.type === 'formula' && field.expression.trim() === 'fiscal.issuerName');
+  });
+  const trade = context.facts.issuerTradeName;
+  if (issuer[0] && issuer[2] && (issuer[1] || (trade.state === 'unknown' && !trade.candidates.length))) {
+    update('ID-01', 'pass', issuer[1] ? 'Razón social, nombre comercial y domicilio fiscal coinciden con el origen.' :
+      'Razón social y domicilio coinciden con el origen. El escenario no aporta nombre comercial.',
+      issuer.flatMap(node => node ? address(node) : []));
+  } else if (!name) {
+    update('ID-01', 'pending', 'Falta una razón social inequívoca en los datos del emisor.',
+      [], 'Revisar la razón social en los datos del escenario.');
+  } else if (!issuer[0]) {
+    const comparable = (value: string) => normalize(value).replace(/[^\p{L}\p{N}]/gu, '');
+    const possibleName = comparable(page.textContent ?? '').includes(comparable(name));
+    const ambiguousHeader = textNodes.some(node => {
+      if (!node.closest('.section-header')) return false;
+      const roles = evidence.elements.find(el => el.id === node.getAttribute('data-render-element'))?.roles ?? [];
+      return roles.includes('issuer.name') || (!roles.length &&
+        !/^(SERIE|NÚMERO|PAGO|FECHA DE EMISIÓN)$/.test(normalize(node.textContent ?? '')));
+    });
+    if (!possibleName && !ambiguousHeader && canConfirmAbsence()) {
+      update('ID-01', 'fail', 'Falta la razón social del emisor en esta hoja de papel en blanco. Valor esperado: ' + name,
+        [], 'Incorporar la razón social del emisor en la cabecera y volver a comprobar la salida.');
+    } else {
+      update('ID-01', 'pending', 'No se pudo confirmar la razón social del emisor en esta hoja.',
+        [], 'Revisar el texto impreso, los datos de origen y el soporte declarado.');
+    }
+  }
   const date = fiscalValue(context.facts.issueDate)?.slice(0, 10);
   const printedDate = matchingText(date, 'document.date') || matchingText(date?.split('-').reverse().join('/'), 'document.date');
   if (printedDate) update('CON-01', 'pass', 'La fecha de emisión visible coincide con el origen.', address(printedDate));
@@ -272,9 +317,41 @@ function inspectFiscalPage(
     }
   }
   const shortCode = fiscalValue(context.facts.signatureHash)?.slice(0, 6);
-  const printedCode = shortCode?.length === 6 ? matchingText(shortCode, 'security.code') : undefined;
-  if (printedCode && printedCode.getBoundingClientRect().top >= box.bottom - epsilon) {
-    update('QR-04', 'pass', 'Los seis caracteres del hash se ven debajo del QR.', [...target, ...address(printedCode)]);
+  const codes = textNodes.filter(node => labelledSecurityCode(node.textContent ?? '') !== undefined || evidence.elements.some(el =>
+    el.id === node.getAttribute('data-render-element') && el.roles.includes('security.code')));
+  const code = codes.length === 1 ? codes[0] : undefined;
+  if (shortCode?.length === 6 && code && code.getBoundingClientRect().top >= box.bottom - epsilon) {
+    const footer = owner.closest('.section-footer');
+    const captions = footer && footer.contains(code) ? sealCaptionCandidates(footer, qr, code) : [];
+    const combined = labelledSecurityCode(code.textContent ?? '');
+    const legend = combined ? code : captions.find(node => textNodes.includes(node) && isSecurityLegend(node.textContent ?? ''));
+    const matchesHash = (combined ?? code.textContent?.trim()) === shortCode;
+    const possibleOtherLegend = () => nodes.some(node => {
+      if (node === code || !node.matches('.element-text,.element-formula,.element-datafield')) return false;
+      const wording = normalize(node.textContent ?? '');
+      if (!wording) return false;
+      const source = template.sections.footer.elements.find(el => el.id === node.getAttribute('data-render-element'));
+      if (isSecurityLegend(wording) || (source && isSecurityLegend(source.name))) return true;
+      if (!footer?.contains(node) || node.getBoundingClientRect().top < box.bottom - epsilon || source?.fiscalRoles?.length) return false;
+      // The other fixed captions below the symbol in these two recipes have identifiable purposes.
+      // Unfamiliar free text could be another abbreviation, even when it sits after the hash.
+      return !/^(FECHA EMISOR|CAE|NÚMERO DE CAE|RANGO(?: AUTORIZADO)?|FECHA DE VENCIMIENTO|PUEDE VERIFICAR COMPROBANTE EN(?: WWW\.DGI\.GUB\.UY)?)$/.test(wording);
+    });
+    const elements = [...target, ...address(code), ...(legend && legend !== code ? address(legend) : [])];
+    if (matchesHash && legend) {
+      update('QR-04', 'pass', 'La leyenda y los seis primeros caracteres del hash están visibles debajo del QR.', elements);
+    } else if (!matchesHash && legend && canConfirmAbsence() && !page.textContent?.includes(shortCode)) {
+      update('QR-04', 'fail', 'El código impreso debajo del QR difiere de los seis primeros caracteres del hash.', elements,
+        'Corregir el campo de código de seguridad según el hash del comprobante.');
+    } else if (matchesHash && footer?.contains(code) && !captions.length &&
+        !possibleOtherLegend() &&
+        canConfirmAbsence()) {
+      update('QR-04', 'fail', 'El hash está impreso. Falta la leyenda del código de seguridad debajo del QR.', elements,
+        'Agregar «Código de seguridad» o una abreviatura identificable junto al código, debajo del QR.');
+    } else {
+      update('QR-04', 'pending', matchesHash ? 'Hash verificado. Revisá la leyenda o su abreviatura y su ubicación debajo del QR.' :
+        'No se pudo verificar la correspondencia del código impreso con el hash.', elements);
+    }
   }
   const modules = Number(qr.getAttribute('data-qr-modules'));
   const quiet = Number(qr.getAttribute('data-qr-quiet-modules'));

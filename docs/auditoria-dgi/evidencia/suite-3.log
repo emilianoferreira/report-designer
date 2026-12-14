@@ -1,0 +1,11 @@
+  ReportDesigner.Domain -> /workspace/report-designer/backend-dotnet/src/ReportDesigner.Domain/bin/Debug/net10.0/ReportDesigner.Domain.dll
+  ReportDesigner.Application -> /workspace/report-designer/backend-dotnet/src/ReportDesigner.Application/bin/Debug/net10.0/ReportDesigner.Application.dll
+  ReportDesigner.Infrastructure -> /workspace/report-designer/backend-dotnet/src/ReportDesigner.Infrastructure/bin/Debug/net10.0/ReportDesigner.Infrastructure.dll
+  LabelPrinting -> /workspace/report-designer/backend-dotnet/tests/LabelPrinting/bin/Debug/net10.0/LabelPrinting.dll
+  ReportDesigner.Api -> /workspace/report-designer/backend-dotnet/src/ReportDesigner.Api/bin/Debug/net10.0/ReportDesigner.Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:31.59

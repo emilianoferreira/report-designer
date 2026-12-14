@@ -114,3 +114,16 @@ Por decisión del usuario, la entrega 4 queda pendiente hasta contar con un ento
 La condición para retomarla es disponer de un mecanismo que ejecute el HTML z-code exportado y permita observar el HTML resultante con los mismos datos de ejemplo. Esa ejecución deberá verificar posiciones, dimensiones, visibilidad, bindings, fórmulas y orden de los bloques en ambas anchuras, con cero, uno y cinco artículos. La correspondencia se contrastará con el lienzo, Vista Previa y HTML resuelto antes de habilitar la opción.
 
 La validación ejecutada en las entregas 1 a 3 cubre el navegador y la compatibilidad del z-code histórico. La ejecución en el motor Zureo queda asociada a la entrega 4.
+
+## Fallo preexistente de detección de superposición
+
+La prueba [`detects overlap when the same opaque border box is fully visible`](../../src/app/features/template-designer/utils/rendered-layout-inspector.spec.ts#L54) comprueba que una caja opaca con borde, totalmente visible y de 2 × 2 px, genere un conflicto de tipo `overlap` con estado `fail`. La medición de la caja coincide con lo esperado, pero la condición que busca ese conflicto devuelve `false`. Jasmine informa `Expected false to be true.` en la línea 58.
+
+La suite completa de Angular en Windows con Chrome Headless 158 dio el mismo resultado en el commit base `1ceef0c` y en el cierre del refinamiento visual de la interfaz. En ambos casos pasaron **627 de 628 pruebas**. El fallo queda registrado para una revisión del detector de superposición.
+
+Para reproducirlo, ejecutá la suite desde la raíz del repositorio con el mismo entorno.
+
+```powershell
+$env:CHROME_BIN = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+node node_modules/@angular/cli/bin/ng.js test --watch=false --browsers=ChromeHeadless --progress=false
+```

@@ -5,6 +5,8 @@
  */
 import {
   Component,
+  EventEmitter,
+  Output,
   OnInit,
   OnDestroy,
   ChangeDetectionStrategy,
@@ -48,6 +50,7 @@ type TabKey = 'general' | 'style' | 'data';
 })
 export class PropertiesPanelComponent implements OnInit, OnDestroy {
   selectedElement: TemplateElement | null = null;
+  @Output() readonly reviewFiscal = new EventEmitter<void>();
   selectedElements: TemplateElement[] = [];
   multiSelectMode = false;
   mixedFields = new Set<string>();
@@ -572,7 +575,8 @@ export class PropertiesPanelComponent implements OnInit, OnDestroy {
     if (this.posX === element.position.x && this.posY === element.position.y &&
         this.width === element.size.width && this.height === element.size.height) return;
     this.templateState.updateElement(this.activeSection, element.id, {
-      position: { x: this.posX, y: this.posY }, size: { width: this.width, height: this.height }
+      position: { ...element.position, x: this.posX, y: this.posY },
+      size: { ...element.size, width: this.width, height: this.height }
     });
   }
 

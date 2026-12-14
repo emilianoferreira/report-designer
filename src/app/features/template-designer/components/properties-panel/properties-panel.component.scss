@@ -1,3 +1,5 @@
+@use '../../../../shared/styles/designer-theme' as theme;
+
 /**
  * Properties Panel Styles
  * Right sidebar with element property editing
@@ -12,7 +14,8 @@
 
 .properties-panel {
   padding: 0;
-  font-size: 12px;
+  font-size: var(--designer-font-meta);
+  color: var(--designer-text);
 }
 
 // ─── Header ───
@@ -20,18 +23,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--designer-space-2);
   padding: 10px 12px;
-  border-bottom: 1px solid #e0e0e0;
-  background: #fafafa;
+  border-bottom: 1px solid var(--designer-border);
+  background: var(--designer-background);
 }
 
 .element-type-badge {
-  font-size: 11px;
+  font-size: var(--designer-font-meta);
   font-weight: 600;
-  color: #6A1B9A;
-  background: #F3E5F5;
+  color: var(--designer-brand-dark);
+  background: var(--designer-tint);
   padding: 2px 8px;
-  border-radius: 10px;
+  border-radius: var(--designer-radius-control);
+  overflow-wrap: anywhere;
 
   &.multi {
     background: #EDE7F6;
@@ -45,9 +51,9 @@
 }
 
 .action-btn {
-  width: 24px;
-  height: 24px;
-  border: 1px solid #ddd;
+  width: var(--designer-control-compact);
+  height: var(--designer-control-compact);
+  border: 1px solid var(--designer-control-border);
   border-radius: 4px;
   background: #fff;
   cursor: pointer;
@@ -68,6 +74,13 @@
   }
 }
 
+.fiscal-controls-btn {
+  @include theme.action;
+  @include theme.secondary-action;
+  min-height: var(--designer-control-compact);
+  margin: 8px 12px;
+}
+
 // ─── Tabs ───
 .tabs {
   display: flex;
@@ -79,9 +92,9 @@
   padding: 8px;
   border: none;
   background: none;
-  font-size: 11px;
+  font-size: var(--designer-font-meta);
   font-weight: 500;
-  color: #757575;
+  color: var(--designer-muted);
   cursor: pointer;
   border-bottom: 2px solid transparent;
   transition: all 0.15s;
@@ -92,8 +105,9 @@
   }
 
   &.active {
-    color: #4b0534;
-    border-bottom-color: #4b0534;
+    color: var(--designer-brand-dark);
+    border-bottom-color: var(--designer-brand-dark);
+    font-weight: 600;
   }
 }
 
@@ -114,18 +128,17 @@
 
 .field-label {
   display: block;
-  font-size: 10px;
+  font-size: var(--designer-font-meta);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  color: #757575;
+  color: var(--designer-muted);
   margin-bottom: 4px;
 }
 
 .field-input {
   width: 100%;
   padding: 5px 8px;
-  border: 1px solid #ddd;
+  min-height: var(--designer-control-compact);
+  border: 1px solid var(--designer-control-border);
   border-radius: 4px;
   font-size: 12px;
   color: #333;
@@ -145,7 +158,7 @@
   }
 
   &.mixed {
-    color: #9e9e9e;
+    color: var(--designer-muted);
     font-style: italic;
   }
 }
@@ -166,8 +179,8 @@
 
 .field-hint {
   display: block;
-  font-size: 10px;
-  color: #9e9e9e;
+  font-size: var(--designer-font-meta);
+  color: var(--designer-muted);
   margin-top: 2px;
 }
 
@@ -258,15 +271,9 @@
 
 // ─── No Selection ───
 .no-selection {
-  padding: 32px 16px;
+  padding: var(--designer-space-6) var(--designer-space-4);
   text-align: center;
-  color: #9e9e9e;
-}
-
-.no-selection-icon {
-  font-size: 36px;
-  margin-bottom: 12px;
-  opacity: 0.3;
+  color: var(--designer-muted);
 }
 
 .no-selection p {
@@ -275,19 +282,18 @@
   line-height: 1.5;
 }
 
-.hint {
-  font-size: 11px;
-  color: #bdbdbd;
-}
-
 // ─── Empty State ───
 .empty-state {
   padding: 16px;
   text-align: center;
-  color: #9e9e9e;
+  color: var(--designer-muted);
 
   p {
     margin: 0;
     font-size: 12px;
   }
+}
+
+:is(button, input, select, textarea, [data-report-inspector-focus]):focus-visible {
+  @include theme.focus-ring;
 }

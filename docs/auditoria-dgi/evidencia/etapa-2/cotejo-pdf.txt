@@ -1,0 +1,12 @@
+T-DOC · 25.2 · p. 60 · INFORMACIÓN DE DESCUENTOS O RECARGOS
+T-DOC · 25.2 · p. 65 · INFORMACIÓN DE REFERENCIA
+T-DOC · 25.2 · p. 69 · Tipo moneda
+T-DOC · 25.2 · p. 74 · ANEXO-ADENDA
+T-DOC · 25.2 · p. 80 · Impresión en varias hojas
+T-DOC · 25.2 · p. 81 · IDENTIFICACIÓN DEL EMISOR, IDENTIFICACIÓN DEL COMPROBANTE
+T-DOC · 25.2 · p. 83 · CUERPO DEL COMPROBANTE, Descuentos y/o Recargos, Referencias
+T-DOC · 25.2 · p. 84 · Sello digital, Código de seguridad, forma abreviada
+T-DOC · 25.2 · p. 85 · ADENDA
+T-MULTI · a4 · hoja 1/2 · leyenda y seis caracteres · datos CAE ausentes
+T-MULTI · a4 · hoja 2/2 · leyenda y seis caracteres · datos CAE presentes
+T-MULTI · ticket-80 · hoja 1/1 · leyenda y seis caracteres · datos CAE presentes

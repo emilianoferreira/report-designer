@@ -5,30 +5,26 @@
  */
 
 :host {
-  @include theme.tokens;
-  display: block;
-  width: 100vw;
-  height: 100vh;
+  @include theme.ui-tokens;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
 }
 
 .designer-layout {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   background: #f5f5f5;
 }
 
 // ─── Header ───
 .designer-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  @include theme.editor-header;
   height: 48px;
-  min-height: 48px;
-  padding: 0 16px;
-  background: var(--designer-brand);
-  color: #fff;
   z-index: 100;
 }
 
@@ -91,37 +87,7 @@
 }
 
 // ─── View Mode Toggle ───
-.view-toggle {
-  display: flex;
-  background: #66164b;
-  border-radius: 6px;
-  padding: 2px;
-  gap: 2px;
-}
-
-.toggle-btn {
-  padding: 6px 20px;
-  border: none;
-  border-radius: 5px;
-  background: transparent;
-  color: #eee;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-
-  &:hover:not(.active) {
-    color: #c1c1c1;
-    background: rgba(255, 255, 255, 0.105);
-  }
-
-  &.active {
-    background: #eeeeeef2;
-    color: #4b0534;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-  }
-}
+.view-toggle { @include theme.editor-modes; }
 
 .header-right {
   display: flex;
@@ -207,20 +173,53 @@
 
 // Left panel (Toolbox)
 .panel-left {
-  width: 192px;
-  min-width: 192px;
-  background: #fff;
-  border-right: none;
-  flex-direction: row;
+  @include theme.editor-side-panel(left);
+  [hidden] { display: none !important; }
+}
 
-  &.collapsed {
-    width: auto;
-    min-width: auto;
+.left-panel-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--designer-border);
+  flex: none;
 
-    .panel-content {
-      display: none;
-    }
+  button {
+    flex: 1 1 auto;
+    min-height: 28px;
+    padding: 2px 5px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--designer-text);
+    font-size: 12px;
   }
+
+  button:hover { background: #f5f5f5; }
+  button[aria-pressed='true'] {
+    background: var(--designer-tint);
+    border-color: var(--designer-brand);
+    color: var(--designer-brand-dark);
+  }
+}
+
+.left-panel-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.fiscal-status.has-violations {
+  background: #fff0f0;
+  color: #861f29;
+  border-color: #fff0f0;
+  font-weight: 700;
+}
+
+.fiscal-status:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 // Center panel (Canvas)
@@ -232,20 +231,8 @@
 
 // Right panel (Properties)
 .panel-right {
-  width: 260px;
-  min-width: 260px;
-  background: #fff;
-  border-left: none;
-  flex-direction: row;
-
-  &.collapsed {
-    width: auto;
-    min-width: auto;
-
-    .panel-content {
-      display: none;
-    }
-  }
+  @include theme.editor-side-panel(right);
+  &.collapsed .panel-content { display: none; }
 }
 
 // Full-width panel (Preview)
@@ -307,33 +294,32 @@
 }
 
 // ─── Help Modal ───
-.help-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .help-modal {
-  display: flex;
   width: 800px;
   max-width: 90vw;
-  height: 560px;
-  max-height: 80vh;
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  padding: 0;
+  border: 0;
+  background: var(--designer-surface);
+  color: var(--designer-text);
+  border-radius: var(--designer-radius-surface);
+  box-shadow: var(--designer-shadow-overlay);
   overflow: hidden;
+
+  &::backdrop { background: var(--designer-scrim); }
+  :is(a, button):focus-visible { @include theme.focus-ring; }
+}
+
+.help-layout {
+  display: flex;
+  height: min(560px, 80vh);
 }
 
 .help-sidebar {
   width: 180px;
   min-width: 180px;
-  background: #f5f0fa;
-  border-right: 1px solid #e0d4ee;
+  overflow-y: auto;
+  background: var(--designer-background);
+  border-right: 1px solid var(--designer-border);
   display: flex;
   flex-direction: column;
   padding: 16px 0;
@@ -375,6 +361,9 @@
     color: #fff;
     font-weight: 600;
   }
+
+  &:focus-visible { outline-offset: -3px; }
+  &.active:focus-visible { --designer-focus: #fff; }
 }
 
 .help-content {

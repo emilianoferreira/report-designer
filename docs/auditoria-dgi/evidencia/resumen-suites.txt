@@ -1,0 +1,14 @@
+1 PASS npm run build
+2 PASS ./node_modules/.bin/ng test --watch=false --browsers=ChromeHeadless
+3 PASS dotnet build backend-dotnet/ReportDesigner.slnx --no-restore
+4 PASS dotnet run --project backend-dotnet/tests/LabelPrinting/LabelPrinting.csproj --no-build
+PASS fiscal-profile/regression.cjs
+PASS fiscal-profile/content-feedback.cjs
+PASS wysiwyg/geometry.cjs
+PASS wysiwyg/interactions.cjs
+PASS wysiwyg/blocks-and-pages.cjs
+PASS wysiwyg/prepared-html.cjs
+PASS price-labels/report-compatibility.cjs
+FAIL price-labels/regression.cjs
+FAIL price-labels/print-batch.cjs
+PASS report-guided-a4.mjs

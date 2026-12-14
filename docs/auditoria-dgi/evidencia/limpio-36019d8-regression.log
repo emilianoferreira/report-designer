@@ -1,0 +1,19 @@
+PASS: grouped move/resize history, cancel, redo branching, keyboard editing isolation, grid/element snaps, guides, zoomed rulers, page history and history after save.
+PASS: numeric draft validation, missing prices, invalid barcode, copy bounds, broken images and recovery.
+PASS: friendly bindings, advanced custom path, simulation cases and element navigation.
+PASS: shared image background/border/radius/opacity, selection handles, multiline text, physical zoom, image fits and exported HTML.
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'Mi borrador'
+- 'Mi borrador (copia)'
+              ^
+
+    at /dev/shm/dgi-etiquetas.qAZXHj/36019d8/e2e/price-labels/regression.cjs:263:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Mi borrador',
+  expected: 'Mi borrador (copia)',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

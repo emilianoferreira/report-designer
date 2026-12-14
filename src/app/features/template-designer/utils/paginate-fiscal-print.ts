@@ -1,3 +1,4 @@
+import { isSecurityLegend, labelledSecurityCode, sealCaptionCandidates } from './security-legend';
 import { ReportTemplate } from '../../../core/models/template.model';
 import { mmToPx } from './coordinate-utils';
 
@@ -51,9 +52,17 @@ export function paginateFiscalPrint(doc: Document, template: ReportTemplate): Pr
     .filter(element => element.querySelector('svg[data-qr-modules]') && element.getBoundingClientRect().height > 0);
   if (seals.length === 1) {
     const codeIds = new Set(template.sections.footer.elements.filter(element => element.fiscalRoles?.includes('security.code')).map(element => element.id));
-    for (const element of Array.from(footer.querySelectorAll<HTMLElement>('[data-render-element]'))) {
-      if (codeIds.has(element.dataset['renderElement'] ?? '') && element.getBoundingClientRect().height > 0 && !seals.includes(element)) seals.push(element);
+    const codes = Array.from(footer.querySelectorAll<HTMLElement>('[data-render-element]')).filter(el =>
+      el.getBoundingClientRect().height > 0 && (codeIds.has(el.dataset['renderElement'] ?? '') ||
+        labelledSecurityCode(el.textContent ?? '') !== undefined));
+    if (codes.length === 1) {
+      const candidates = sealCaptionCandidates(footer, seals[0], codes[0]);
+      // Preserve a uniquely named but unfamiliar caption for review, without copying other footer fields.
+      const captions = candidates.filter(el => isSecurityLegend(el.textContent ?? '') || template.sections.footer.elements.some(
+        source => source.id === el.getAttribute('data-render-element') && isSecurityLegend(source.name)));
+      seals.push(...captions);
     }
+    seals.push(...codes);
   }
   const sealTop = seals.length ? Math.min(...seals.map(seal => seal.offsetTop)) : 0;
   let sealHeight = 0;

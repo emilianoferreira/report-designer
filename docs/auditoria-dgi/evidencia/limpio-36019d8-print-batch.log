@@ -1,0 +1,42 @@
+PASS: historical custom sheet, thermal pagination, diagnostics, same print document, PDF dimensions and incompatible roll.
+PASS: API catalog, pagination, deduplication, quantities, list changes, missing/zero prices, manual refresh failure, snapshot export, late responses, expired session and disabled provider.
+PASS: resume batch after editing or browser Back, resolve the same price list, and verify the updated mold in A4 and thermal HTML/PDF.
+PASS: library profile metadata, duplicate label and revision-checked deletion with keyboard confirmation.
+PASS: A4 preset guided setup, save-and-prepare and batch export.
+PASS: guided setup to export by keyboard at 1280×720.
+A [Error]: expect(locator).toBeVisible() failed
+
+Locator: getByRole('button', { name: 'Agregar CODE1', exact: true })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "to.be.visible" with timeout 5000ms
+  - waiting for getByRole('button', { name: 'Agregar CODE1', exact: true })
+
+    at Proxy.<anonymous> (/workspace/report-designer/node_modules/playwright/lib/matchers/expect.js:213:24)
+    at tabTo (/dev/shm/dgi-etiquetas.qAZXHj/36019d8/e2e/price-labels/print-batch.cjs:406:26)
+    at /dev/shm/dgi-etiquetas.qAZXHj/36019d8/e2e/price-labels/print-batch.cjs:466:10 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator: getByRole('button', { name: 'Agregar CODE1', exact: true })\n" +
+      'Expected: visible\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      '  - Expect "to.be.visible" with timeout 5000ms\n' +
+      "  - waiting for getByRole('button', { name: 'Agregar CODE1', exact: true })\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      '  - Expect "to.be.visible" with timeout 5000ms',
+      "  - waiting for getByRole('button', { name: 'Agregar CODE1', exact: true })"
+    ],
+    timeout: 5000
+  }
+}
