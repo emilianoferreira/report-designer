@@ -1,14 +1,16 @@
+> Perfil anterior. Consultar [Docker MySQL](../../deployment/G5.md) y [recuperación MySQL](../../deployment/G6.md) para los ensayos actuales.
+
 # Etapa 9: preproducción HTTPS aislada
 
 Ejecutar en Linux/WSL con Docker/Compose locales, Node, OpenSSL, dependencias npm de raíz y server, Chromium Linux y `certutil` (Ubuntu: paquete libnss3-tools):
 
 ```sh
-npm run test:preproduction
+npm run test:preproduction:legacy
 ```
 
 Revisar espacio libre tanto en Linux como en el disco anfitrión de WSL. No se hace prune ni se borra caché ajena. No hay parámetros para grabar snapshots. La suite de etapa 8 sigue disponible con `npm run test:security`; ambos entrypoints comparten `e2e/support/run-isolated.mjs`.
 
-El runner utiliza `deployment/compose.yaml` y el [overlay de preproducción](../../deployment/preproduction.compose.yaml), con un override efímero que añade PostgreSQL 16/TLS y puertos de diagnóstico de APIs solo en loopback. El perfil preparado para el operador no publica web ni las APIs. La configuración pública y los secretos reales no se leen. Proyecto `stage9-<id>`, base `stage0_<uuid>`, volumen y usuarios propios; no se conecta ninguna base existente.
+El runner utiliza `deployment/legacy.compose.yaml` y el [overlay de preproducción](../../deployment/legacy.preproduction.compose.yaml), con un override efímero que añade PostgreSQL 16/TLS y puertos de diagnóstico de APIs solo en loopback. El perfil preparado para el operador no publica web ni las APIs. La configuración pública y los secretos reales no se leen. Proyecto `stage9-<id>`, base `stage0_<uuid>`, volumen y usuarios propios; no se conecta ninguna base existente.
 
 La CA efímera firma certificados separados para PostgreSQL y HTTPS. Las APIs verifican TLS/hostname de la base; el gateway termina HTTPS. El cliente de prueba utiliza una CA explícita y rejectUnauthorized=true. El proceso Node de Playwright recibe NODE_EXTRA_CA_CERTS al iniciar; solo los procesos Chromium de esta prueba utilizan un directorio temporal con NSS y la CA de prueba. No se modifica la confianza del host ni del navegador personal. Un segundo navegador sin esa confianza debe rechazar el certificado. No se desactiva la verificación TLS ni se utilizan excepciones de certificado.
 

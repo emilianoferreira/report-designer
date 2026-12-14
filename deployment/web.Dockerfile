@@ -2,7 +2,7 @@ FROM node:22-bookworm-slim AS build
 WORKDIR /src
 ENV NG_CLI_ANALYTICS=false
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci --engine-strict --no-audit --no-fund
 COPY angular.json tsconfig*.json ./
 COPY src/ src/
 COPY contracts/fiscal-paper.json contracts/

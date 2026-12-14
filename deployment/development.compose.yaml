@@ -1,0 +1,78 @@
+# Development only. Bootstrap scripts run once on an empty project volume.
+services:
+  web:
+    ports: ["127.0.0.1:${HTTP_PORT:-8080}:8080"]
+  api-dotnet:
+    environment:
+      DOTNET_ENVIRONMENT: Development
+      ASPNETCORE_ENVIRONMENT: Development
+      Auth__SecureCookie: "false"
+      LabelPrinting__Provider: Demo
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  mysql:
+    image: mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+    restart: unless-stopped
+    networks: [data]
+    environment:
+      MYSQL_DATABASE: designer_dev
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/root_password
+      MYSQL_ROOT_HOST: localhost
+    command:
+      - --default-time-zone=+00:00
+      - --max-allowed-packet=134217728
+      - --require-secure-transport=ON
+      - --ssl-ca=/run/secrets/mysql-ca.pem
+      - --ssl-cert=/run/secrets/mysql_cert
+      - --ssl-key=/run/secrets/mysql_key
+    secrets:
+      - root_password
+      - { source: mysql_ca, target: mysql-ca.pem }
+      - mysql_cert
+      - mysql_key
+      - client
+      - { source: grants, target: /docker-entrypoint-initdb.d/004-grants.sql }
+    volumes:
+      - dev-data:/var/lib/mysql
+      - ../database/mysql/001-schema.sql:/docker-entrypoint-initdb.d/001.sql:ro
+      - ../database/mysql/002-json-precision.sql:/docker-entrypoint-initdb.d/002.sql:ro
+      - ../database/mysql/003-study-seed.sql:/docker-entrypoint-initdb.d/003.sql:ro
+    healthcheck:
+      test: [CMD, mysql, --defaults-extra-file=/run/secrets/client, "--execute=SELECT id FROM designer_dev.companies LIMIT 1"]
+      interval: 5s
+      timeout: 4s
+      start_period: 30s
+      retries: 5
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  provision:
+    profiles: [tools]
+    environment:
+      SSL_CERT_FILE: /run/secrets/mysql-ca.pem
+    image: ${IMAGE_PREFIX:-report-designer}/provision:${RELEASE_TAG:?Set a release tag}
+    build: { context: .., dockerfile: deployment/api-dotnet.Dockerfile, target: provision }
+    depends_on:
+      mysql: { condition: service_healthy }
+    networks: [data]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    secrets:
+      - provision
+      - { source: mysql_ca, target: mysql-ca.pem }
+
+networks:
+  data: { internal: true }
+volumes:
+  dev-data: {}
+secrets:
+  root_password: { file: "${SECRETS_DIR}/root" }
+  mysql_cert: { file: "${SECRETS_DIR}/mysql.pem" }
+  mysql_key: { file: "${SECRETS_DIR}/mysql.key" }
+  client: { file: "${SECRETS_DIR}/client.cnf" }
+  grants: { file: "${SECRETS_DIR}/grants.sql" }
+  provision: { file: "${SECRETS_DIR}/provision" }

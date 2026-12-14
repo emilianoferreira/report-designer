@@ -1,4 +1,4 @@
-name: report-designer
+name: report-designer-mysql
 
 x-runtime: &runtime
   restart: unless-stopped
@@ -14,16 +14,16 @@ services:
     <<: *runtime
     image: ${IMAGE_PREFIX:-report-designer}/web:${RELEASE_TAG:?Set an immutable release tag}
     build: { context: .., dockerfile: deployment/web.Dockerfile }
-    ports: ["${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-8080}:8080"]
-    environment:
-      API_UPSTREAM: ${API_UPSTREAM:-api-dotnet:8080}
-      NGINX_ENVSUBST_FILTER: ^API_UPSTREAM$
+    networks: [front, application]
+    read_only: true
+    tmpfs:
+      - /tmp:uid=101,gid=101,mode=1777
+      - /etc/nginx/conf.d:uid=101,gid=101,mode=0755
     depends_on:
       api-dotnet: { condition: service_healthy }
-      api-nestjs: { condition: service_healthy }
     healthcheck:
       test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/health/live"]
-      interval: 15s
+      interval: 5s
       timeout: 5s
       retries: 3
 
@@ -32,56 +32,36 @@ services:
     image: ${IMAGE_PREFIX:-report-designer}/api-dotnet:${RELEASE_TAG:?Set an immutable release tag}
     build: { context: .., dockerfile: deployment/api-dotnet.Dockerfile }
     read_only: true
+    networks: [application, data]
     tmpfs: [/tmp]
     environment:
+      SSL_CERT_FILE: /run/secrets/mysql-ca.pem
+      Database__Provider: MySql
+      InvoiceData__TimeZone: America/Montevideo
+      LabelPrinting__Provider: Disabled
       ASPNETCORE_ENVIRONMENT: Production
       DOTNET_ENVIRONMENT: Production
       ASPNETCORE_HTTP_PORTS: "8080"
       Http__MaxRequestBodyBytes: "33554432"
-      Auth__SecureCookie: ${AUTH_SECURE_COOKIE:-true}
+      Auth__SecureCookie: "true"
       AllowedHosts: "${PUBLIC_HOST:?Set the public hostname};localhost;127.0.0.1"
     secrets:
-      - { source: dotnet_connection, target: ConnectionStrings__Postgres }
-      - { source: pg_ca, target: pg-ca.pem }
+      - { source: dotnet_connection, target: ConnectionStrings__MySql }
+      - { source: mysql_ca, target: mysql-ca.pem }
     healthcheck:
       test: [CMD, curl, --fail, --silent, "http://127.0.0.1:8080/health/ready"]
-      interval: 15s
+      interval: 5s
       timeout: 5s
       start_period: 20s
-      retries: 6
+      retries: 3
 
-  api-nestjs:
-    <<: *runtime
-    image: ${IMAGE_PREFIX:-report-designer}/api-nestjs:${RELEASE_TAG:?Set an immutable release tag}
-    build: { context: .., dockerfile: deployment/api-nestjs.Dockerfile }
-    read_only: true
-    tmpfs: [/tmp]
-    environment:
-      NODE_ENV: production
-      PORT: "3000"
-      JSON_BODY_LIMIT: 32mb
-      AUTH_SECURE_COOKIE: ${AUTH_SECURE_COOKIE:-true}
-      DB_HOST: ${DB_HOST:?Set the existing PostgreSQL hostname}
-      DB_PORT: ${DB_PORT:-5432}
-      DB_NAME: ${DB_NAME:?Set the existing database name}
-      DB_USERNAME: ${DB_USERNAME:?Set the application database user}
-      PGSSLMODE: verify-full
-      NODE_EXTRA_CA_CERTS: /run/secrets/pg-ca.pem
-    secrets:
-      - { source: nestjs_password, target: DB_PASSWORD }
-      - { source: pg_ca, target: pg-ca.pem }
-    healthcheck:
-      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 15s
-      timeout: 5s
-      start_period: 20s
-      retries: 6
+networks:
+  front: {}
+  application: { internal: true }
+  data: {}
 
-# PostgreSQL is deliberately external. No database service, data volume, seed or reset command.
 secrets:
   dotnet_connection:
-    file: ${SECRETS_DIR:-./secrets}/ConnectionStrings__Postgres
-  nestjs_password:
-    file: ${SECRETS_DIR:-./secrets}/DB_PASSWORD
-  pg_ca:
-    file: ${SECRETS_DIR:-./secrets}/pg-ca.pem
+    file: ${SECRETS_DIR:?Set private directory}/ConnectionStrings__MySql
+  mysql_ca:
+    file: ${SECRETS_DIR:?Set private directory}/mysql-ca.pem

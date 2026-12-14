@@ -1,14 +1,6 @@
-# Overlay for compose.yaml. PostgreSQL stays external; use a separate preproduction database.
 services:
-  web:
-    ports: !reset []
-  api-dotnet:
-    environment:
-      Auth__SecureCookie: "true"
-  api-nestjs:
-    environment:
-      AUTH_SECURE_COOKIE: "true"
   gateway:
+    networks: [front]
     image: nginxinc/nginx-unprivileged:1.30-alpine
     restart: unless-stopped
     init: true

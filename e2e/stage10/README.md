@@ -1,7 +1,9 @@
+> Perfil anterior. Consultar [Docker MySQL](../../deployment/G5.md) y [recuperación MySQL](../../deployment/G6.md) para los ensayos actuales.
+
 # Etapa 10: ensayo de release y recuperación, sin producción
 
 ```sh
-npm run test:release
+npm run test:release:legacy
 ```
 
 La revisión de guardas sin Docker ni conexiones se puede repetir con `node e2e/stage10/check-plan.mjs`; también forma parte del entrypoint de esta etapa.
@@ -10,7 +12,7 @@ Requisitos Linux/WSL: Docker/Compose locales, Node y dependencias npm de raíz/s
 
 ## Qué se verifica
 
-Se usa el perfil `compose.yaml` + `production.compose.yaml` con referencias **locales de prueba**, sin registro o imágenes de producción. La configuración a revisar permanece bloqueada por sus campos pendientes. No hay comando de despliegue en el runner ni en el workflow.
+Se usa el perfil `legacy.compose.yaml` + `legacy.production.compose.yaml` con referencias **locales de prueba**, sin registro o imágenes de producción. La configuración a revisar permanece bloqueada por sus campos pendientes. No hay comando de despliegue en el runner ni en el workflow.
 
 1. Crear las tablas originales y de autenticación, usuarios sintéticos y marcador de base descartable. Ejecutar los controles HTTPS de etapa 9 y las 297 peticiones de seguridad. Las 18 pruebas NestJS autenticadas se ejecutan contra este origen aislado.
 2. Crear checkpoints A4/ticket/etiqueta, incluida una extensión JSON de 1 MiB. Cerrar escrituras con el modo de mantenimiento del gateway y verificar 503 y ausencia de cambios en todas las tablas.

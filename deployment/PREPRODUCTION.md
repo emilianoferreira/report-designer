@@ -1,3 +1,5 @@
+> **Histórico.** Para Angular, ASP.NET Core y MySQL consultar [Docker G5](G5.md). Esta guía conserva los perfiles anteriores.
+
 # Preproducción — etapa 9
 
 Perfil preparado y verificable localmente, sin despliegue en producción. Reutiliza las imágenes Angular/Nginx, ASP.NET Core y NestJS y añade un gateway HTTPS sin privilegios. Ambas APIs permanecen activas sobre el mismo **PostgreSQL exclusivo de preproducción**. No contiene servicio de base, migraciones automáticas, semillas o usuarios predeterminados.
@@ -19,12 +21,12 @@ Archivos:
 
 | Archivo | Uso |
 |---|---|
-| `compose.yaml` + `preproduction.compose.yaml` | Aplicación y gateway HTTPS; cookies Secure forzadas en ambas APIs |
-| `preproduction.env.example` | Configuración pública independiente y etiquetas de imágenes |
+| `legacy.compose.yaml` + `legacy.preproduction.compose.yaml` | Aplicación y gateway HTTPS; cookies Secure forzadas en ambas APIs |
+| `legacy.preproduction.env.example` | Configuración pública independiente y etiquetas de imágenes |
 | `nginx/preproduction.conf.template` | TLS 1.2/1.3, HTTP limitado, HSTS y proxy sin reintentos |
 | `PREPRODUCTION.md` | Preparación, aceptación y retorno |
 
-Copiar `deployment/preproduction.env.example` a `deployment/preproduction.env` y preparar `deployment/preproduction-secrets/` fuera de Git. Ambas rutas están ignoradas y excluidas del contexto de build. Puede utilizarse un directorio privado externo mediante rutas absolutas. Las rutas relativas de Compose se resuelven respecto de `deployment/`, el directorio del primer archivo Compose.
+Copiar `deployment/legacy.preproduction.env.example` a `deployment/preproduction.env` y preparar `deployment/preproduction-secrets/` fuera de Git. Ambas rutas están ignoradas y excluidas del contexto de build. Puede utilizarse un directorio privado externo mediante rutas absolutas. Las rutas relativas de Compose se resuelven respecto de `deployment/`, el directorio del primer archivo Compose.
 
 - `PUBLIC_HOST`: hostname sin esquema, puerto ni ruta. Debe coincidir con DNS y SAN del certificado. `HTTPS_PORT`/`REDIRECT_PORT` son los puertos externos; los listeners internos son 8443/8080. El redirect utiliza ese hostname fijo, no el Host arbitrario de la petición.
 - `PREPRODUCTION_BIND`: 127.0.0.1 por defecto para acceso local/túnel. Para un host de preproducción compartido, configurar una interfaz privada y sus reglas de red antes de habilitar acceso.
@@ -48,9 +50,9 @@ El perfil no restaura ni copia datos de producción. Para una futura aceptación
 Estos comandos son el procedimiento para el entorno que configure el operador; no se ejecutaron contra un servidor remoto. Desde la raíz:
 
 ```sh
-docker compose -p report-designer-preproduction --env-file deployment/preproduction.env -f deployment/compose.yaml -f deployment/preproduction.compose.yaml config --quiet
-docker compose -p report-designer-preproduction --env-file deployment/preproduction.env -f deployment/compose.yaml -f deployment/preproduction.compose.yaml build
-docker compose -p report-designer-preproduction --env-file deployment/preproduction.env -f deployment/compose.yaml -f deployment/preproduction.compose.yaml up -d --no-build --wait
+docker compose -p report-designer-preproduction --env-file deployment/preproduction.env -f deployment/legacy.compose.yaml -f deployment/legacy.preproduction.compose.yaml config --quiet
+docker compose -p report-designer-preproduction --env-file deployment/preproduction.env -f deployment/legacy.compose.yaml -f deployment/legacy.preproduction.compose.yaml build
+docker compose -p report-designer-preproduction --env-file deployment/preproduction.env -f deployment/legacy.compose.yaml -f deployment/legacy.preproduction.compose.yaml up -d --no-build --wait
 ```
 
 Antes de permitir acceso, confirmar por separado hostname/certificado, base, usuarios y etiquetas de imágenes. Consultar `ps`, `/health/ready` por HTTPS con verificación de certificados y los logs acotados de cada servicio. No utilizar `curl -k`, `NODE_TLS_REJECT_UNAUTHORIZED=0` o `ignoreHTTPSErrors` para aceptar el entorno. Para una CA privada, distribuir confianza de forma explícita según la política de la organización.
@@ -66,7 +68,7 @@ No considerar healthy como reinicio automático o disponibilidad garantizada. La
 3. Recrear únicamente web:
 
 ```sh
-docker compose -p report-designer-preproduction --env-file deployment/preproduction.env -f deployment/compose.yaml -f deployment/preproduction.compose.yaml up -d --no-build --no-deps --force-recreate --wait web
+docker compose -p report-designer-preproduction --env-file deployment/preproduction.env -f deployment/legacy.compose.yaml -f deployment/legacy.preproduction.compose.yaml up -d --no-build --no-deps --force-recreate --wait web
 ```
 
 4. Esperar `/health/ready` por HTTPS. El gateway conserva su contenedor/certificado y actualiza DNS; la misma cookie y sesión deben funcionar con NestJS. Recargar y guardar documentos escritos por .NET y verificar SQL, versión y exports.
@@ -77,7 +79,7 @@ Puede existir una interrupción breve, incluida la actualización DNS; no se pro
 ## Aceptación local automatizada
 
 ```sh
-npm run test:preproduction
+npm run test:preproduction:legacy
 ```
 
 La [suite de etapa 9](../e2e/stage9/README.md) crea un proyecto Docker aleatorio con PostgreSQL/TLS, certificados, identidades y confianza de navegador temporales, y elimina sus recursos al terminar. No lee `preproduction.env`, secretos reales o producción. El workflow manual preparado en el repositorio ejecuta esa misma suite y conserva evidencia; no publica ni despliega imágenes.
