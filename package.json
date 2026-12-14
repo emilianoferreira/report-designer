@@ -8,6 +8,7 @@
     "study:stop": "node scripts/study-lab.mjs stop",
     "study:status": "node scripts/study-lab.mjs status",
     "study:api": "node scripts/study-lab.mjs api",
+    "study:verify": "node scripts/study-verify.mjs",
     "study:sql": "node scripts/study-lab.mjs sql",
     "ng": "ng",
     "start": "ng serve",
@@ -37,7 +38,8 @@
     "test:preproduction": "node e2e/stage9/run.mjs",
     "test:release": "node e2e/stage10/run.mjs",
     "release:review": "node deployment/operations/prepare-release.mjs",
-    "auth:provision": "node scripts/provision-user.mjs",
+    "auth:provision": "dotnet run --project backend-dotnet/tools/ProvisionMySqlUser --no-launch-profile -p:RestoreLockedMode=true",
+    "auth:provision:postgres": "node scripts/provision-user.mjs",
     "test:price-labels": "npm run build && node e2e/price-labels/regression.cjs && node e2e/price-labels/print-batch.cjs && node e2e/price-labels/report-compatibility.cjs"
   },
   "private": true,
