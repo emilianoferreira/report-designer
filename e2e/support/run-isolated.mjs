@@ -81,7 +81,7 @@ const composeEnv = { ...process.env, RELEASE_TAG: project, IMAGE_PREFIX: project
   TLS_CERT_FILE:path.join(secrets,'https-fullchain.pem'),TLS_KEY_FILE:path.join(secrets,'https-private.key'),PRODUCTION_BIND:'127.0.0.1',MAINTENANCE_MODE:'0',
   WEB_IMAGE:`${project}/web:${project}`,DOTNET_IMAGE:`${project}/api-dotnet:${project}`,NESTJS_IMAGE:`${project}/api-nestjs:${project}`,GATEWAY_IMAGE:'nginxinc/nginx-unprivileged:1.30-alpine' };
 const composeArgs = ['compose', '--project-name', project, '--env-file', publicEnv,
-  '-f', path.join(root, 'deployment/compose.yaml'), ...(withHttps ? ['-f',path.join(root,withRecovery?'deployment/production.compose.yaml':'deployment/preproduction.compose.yaml')] : []), '-f', override];
+  '-f', path.join(root, 'deployment/legacy.compose.yaml'), ...(withHttps ? ['-f',path.join(root,withRecovery?'deployment/legacy.production.compose.yaml':'deployment/legacy.preproduction.compose.yaml')] : []), '-f', override];
 const compose = (name, args, options = {}) => execute(name, docker, [...composeArgs, ...args], { env: composeEnv, ...options });
 const webUrl = withHttps ? `https://127.0.0.1:${httpsPort}` : `http://127.0.0.1:${webPort}`;
 const httpUrl = `http://127.0.0.1:${redirectPort}`;
@@ -263,7 +263,7 @@ try {
       await execute('tag-'+name,docker,['tag',image.id,project+'/'+name+':'+project]);
     }
   } else if (withRecovery) {
-    const buildArgs=['compose','--project-name',project,'--env-file',publicEnv,'-f',path.join(root,'deployment/compose.yaml'),'-f',path.join(root,'deployment/preproduction.compose.yaml'),'-f',override,'build'];
+    const buildArgs=['compose','--project-name',project,'--env-file',publicEnv,'-f',path.join(root,'deployment/legacy.compose.yaml'),'-f',path.join(root,'deployment/legacy.preproduction.compose.yaml'),'-f',override,'build'];
     await execute('image-builds',docker,buildArgs,{env:composeEnv});
   } else await compose('image-builds', ['build']);
   await execute('postgres-pull', docker, ['pull', 'postgres:16-bookworm']);
