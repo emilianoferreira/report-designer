@@ -15,7 +15,7 @@ node e2e/fiscal-profile/regression.cjs
 ```
 
 Para ejecutar A4–A6 y Lotes Demo después de compilar, usar `npm run test:mysql`
-con Node 22.17. No compilar mientras las pruebas usan las DLL. A5 usa el
+con Node 22 desde 22.15.0 (verificado en 22.17.0). No compilar mientras las pruebas usan las DLL. A5 usa el
 contenedor temporal A4, autenticación real y dos instancias .NET. Carga las
 diez tablas sintéticas de `reference.json`, con números como texto y fechas UTC
 con seis decimales. Ejecuta las 345 solicitudes de seguridad contra esas instancias.

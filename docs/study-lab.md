@@ -1,7 +1,7 @@
 # Laboratorio local .NET / MySQL
 
 Solo datos sintéticos. No utiliza los despliegues existentes ni PostgreSQL.
-Requisitos: Node 22, SDK .NET 10, VS Code con C#, Docker/Compose en WSL
+Requisitos: Node 22 desde 22.15.0, SDK .NET 10, VS Code con C#, Docker/Compose en WSL
 (Ubuntu predeterminada en Windows). Ejecutar desde la raíz del repositorio.
 
 La inicialización funciona desde cualquier rama que incluya este script. Cambiar
