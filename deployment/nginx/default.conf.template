@@ -1,5 +1,7 @@
 upstream api_backend {
-    server ${API_UPSTREAM};
+    zone api_backend 64k;
+    resolver 127.0.0.11 valid=2s ipv6=off;
+    server ${API_UPSTREAM} resolve;
     keepalive 16;
 }
 
@@ -25,7 +27,7 @@ server {
         proxy_next_upstream off;
         proxy_intercept_errors off;
     }
-    location /api {
+    location ^~ /api {
         proxy_pass http://api_backend;
         proxy_http_version 1.1;
         proxy_set_header Connection "";

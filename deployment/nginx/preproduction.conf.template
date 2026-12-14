@@ -1,4 +1,4 @@
-# Docker DNS must be refreshed when web is recreated to select the other backend.
+# Docker DNS must be refreshed when web is recreated.
 resolver 127.0.0.11 valid=2s ipv6=off;
 resolver_timeout 3s;
 map $request_method $release_mutation {

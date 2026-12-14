@@ -1,5 +1,5 @@
 .git
-.local/study
+.local
 **/node_modules
 **/bin
 **/obj
@@ -24,3 +24,5 @@ deployment/operations.local.json
 **/*.key
 **/*.pfx
 **/*.pem
+**/*.cnf
+**/ConnectionStrings__*
