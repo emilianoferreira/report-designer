@@ -25,17 +25,29 @@ cuando se usa la consola.
 2. Días siguientes: `npm run study:up` y `npm run study:status`.
 3. En VS Code, abrir la carpeta raíz, seleccionar **Estudio .NET + MySQL**
    en Ejecutar y depurar, pulsar **F5**. Esperar el mensaje de escucha en 5080.
-   Alternativa sin depurador: `npm run study:api`. No ejecutar ambas simultáneamente.
+   Alternativas sin depurador disponibles con `npm run server` y `npm run study:api`. Ejecutar una sola instancia.
 4. Consultar `http://127.0.0.1:5080/health/ready`: debe responder 200.
 5. Al terminar: **Shift+F5** (o Ctrl+C en el arranque por consola), después
    `npm run study:stop`. Después Ctrl+C en la terminal study:hold. El volumen conserva datos y certificados.
 6. Volver a levantar con el paso 2. No ejecutar `db:reset`, `down -v` ni prune.
 
 El perfil lee `.local/study/api.env`; no cambia appsettings ni User Secrets globales.
+MySQL se selecciona de forma predeterminada. Los perfiles privados antiguos con
+`Database__Provider=MySql` siguen funcionando sin regenerarlos. En consola,
+`npm run server` reutiliza el archivo si no hay proveedor ni conexión explícitos
+en el entorno. Para trabajar con otra base, ver la [guía .NET](../backend-dotnet/README.md).
 Las credenciales generadas están en `.local/study/credentials.txt`. Toda esa carpeta
 es privada, está ignorada por Git y excluida del contexto Docker. No compartirla.
 El volumen es `report-designer-study_mysql-data`; puerto 127.0.0.1:3307.
 No borrar la carpeta privada: contiene el marcador de propiedad y las credenciales.
+
+## Verificación repetible
+
+Con la API del laboratorio activa, `npm run study:verify` inicia sesión, crea un
+molde propio, guarda su diseño y verifica la persistencia. **Detiene, inicia y
+recrea el contenedor del laboratorio**, conservando el volumen. Cerrar las demás
+sesiones de trabajo antes de ejecutarlo. Al finalizar elimina solo el molde
+creado por el ensayo. La verificación es opcional para el uso diario.
 
 ## Postman
 

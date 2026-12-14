@@ -30,9 +30,9 @@ Las vistas previas utilizan datos de ejemplo. La aplicación requiere una API co
 | Área | Tecnologías |
 |---|---|
 | Interfaz | Angular, TypeScript y RxJS |
-| Backend predeterminado | ASP.NET Core, Entity Framework Core y Npgsql |
+| Backend predeterminado | ASP.NET Core 10 y Entity Framework Core |
 | Backend alternativo | NestJS y TypeORM |
-| Base de datos | PostgreSQL |
+| Base de datos local | MySQL 8.4 |
 | Códigos gráficos | JsBarcode y QRCode |
 | Pruebas | Playwright, Karma/Jasmine y Jest/Supertest |
 
@@ -42,7 +42,7 @@ El arrastre y el redimensionado utilizan eventos nativos del mouse (`mousedown`,
 
 - Node.js 22 y npm.
 - .NET SDK 10 para el backend predeterminado.
-- PostgreSQL configurado para desarrollo; las pruebas de integración utilizan PostgreSQL 16.
+- Docker Compose para el laboratorio MySQL. Las comparaciones históricas y el despliegue anterior aún utilizan PostgreSQL.
 - Google Chrome para las regresiones del diseñador de etiquetas. También se puede indicar un navegador Chromium mediante `CHROME_BIN`.
 - Docker y Linux o WSL para las suites de integración que los requieren.
 
@@ -60,14 +60,14 @@ Restaurar las dependencias del backend predeterminado:
 dotnet restore backend-dotnet/ReportDesigner.slnx --locked-mode
 ```
 
-Configurar la conexión a una base de desarrollo mediante variables de entorno o el almacén local de secretos del backend. ASP.NET Core utiliza `ConnectionStrings__Postgres`. Los valores dependen del entorno y no deben incorporarse al repositorio.
+En Windows, mantener `npm run study:hold` en otra terminal. Para una instalación nueva ejecutar `npm run study:setup`. Si ya existe el [laboratorio MySQL](docs/study-lab.md), usar `npm run study:up`. La cuenta de estudio se guarda en `.local/study/credentials.txt`. Conservar esa carpeta privada y el volumen.
 
-Preparar el esquema y una cuenta de acceso según la [guía del backend](backend-dotnet/README.md). No hay credenciales de acceso predeterminadas. Utilizar una base de desarrollo independiente para los datos de ejemplo y las pruebas.
+MySQL es el proveedor predeterminado. Para una base propia, ver la [guía del backend](backend-dotnet/README.md). No hace falta instalar dependencias de `server/` para el desarrollo habitual.
 
 Iniciar la API y el frontend en terminales separadas:
 
 ```sh
-# Terminal 1: API
+# Terminal 1, API o perfil F5 «Estudio .NET + MySQL»
 npm run server
 ```
 
@@ -76,7 +76,7 @@ npm run server
 npm start
 ```
 
-Abrir la dirección local que indique Angular e iniciar sesión con la cuenta configurada.
+Abrir la dirección local que indique Angular e iniciar sesión con la cuenta configurada. Al terminar, detener la API y ejecutar `npm run study:stop` antes de cerrar la terminal de WSL.
 
 Para trabajar con el backend alternativo, instalar sus dependencias con `npm ci --prefix server`, configurar su entorno local e iniciar `npm run server:nestjs` y `npm run start:nestjs` en terminales separadas. Reiniciar el frontend al cambiar de perfil.
 
@@ -85,6 +85,7 @@ Para trabajar con el backend alternativo, instalar sus dependencias con `npm ci 
 | Comando | Alcance |
 |---|---|
 | `npm run build` | Compilación del frontend |
+| `npm run test:mysql` | A4–A6 y Lotes Demo en contenedores aislados, con [compilaciones previas](e2e/mysql-a5/README.md) |
 | `npm test` | Pruebas unitarias del frontend |
 | `npm run test:price-labels` | Compilación y regresiones de etiquetas en navegador |
 | `npm run test:backend` | Pruebas del backend alternativo; requiere su entorno de pruebas |

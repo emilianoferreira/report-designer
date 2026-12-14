@@ -37,4 +37,4 @@ del log antes de retirar recursos. Los resultados y backup locales se conservan.
 `evidence/report.json` contiene las comprobaciones MySQL. `postgres-security.json`
 registra las 345 solicitudes de la regresión histórica. Para ejecutar el contrato
 de seguridad en dos instancias .NET sobre MySQL, usar [A5](../mysql-a5/README.md).
-Ver [informe](../../docs/mysql-a4-report.md) y [configuración opt-in](../../database/mysql/README.md).
+Ver [informe](../../docs/mysql-a4-report.md) y [configuración de MySQL](../../database/mysql/README.md).

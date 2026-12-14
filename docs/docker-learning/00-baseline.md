@@ -1,5 +1,9 @@
 # Línea base local para aprender Docker
 
+Desde G4, en el código actual se usa MySQL de forma predeterminada. El diagrama
+conserva la situación original del ejercicio. Los archivos privados anteriores
+siguen siendo válidos.
+
 ## Referencia del 13 de diciembre de 2026
 
 Rama `codex/ui-consistencia-auditoria`, commit `722b19333723ab1a428ee6ca12a12d5acf93bbc0`,
@@ -76,7 +80,7 @@ Mantener disponibles los contratos de la raíz, incluido fiscal-paper.json.
 
 | Variable | Uso |
 |---|---|
-| Database__Provider | MySql explícito. Postgres por omisión |
+| Database__Provider | Desde G4 se puede omitir para MySQL. Postgres requiere selección explícita |
 | ConnectionStrings__MySql | Cuenta study_app, base report_designer_study, TLS VerifyCA y SslCa legible |
 | InvoiceData__TimeZone | America/Montevideo con servidor SQL en UTC |
 | DOTNET_ENVIRONMENT y ASPNETCORE_ENVIRONMENT | Development local, también con binarios Release |

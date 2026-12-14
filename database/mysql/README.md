@@ -1,8 +1,9 @@
-# MySQL — alcance A5
+# MySQL — desarrollo local
 
-Esquema, autenticación y persistencia de negocio experimental de la rama `codex/mysql-migration`.
-La aplicación predeterminada continúa usando PostgreSQL. No ejecutar estos scripts
-sobre una base del usuario para probar la migración: usar el harness aislado.
+MySQL es el motor predeterminado de la API. Para empezar con datos sintéticos
+usar el [laboratorio](../../docs/study-lab.md). Reservar estos scripts para bases
+nuevas. Usar el ensayo aislado de [G2](../../docs/consolidacion/g2-equivalencia.md)
+para comparar motores.
 
 `001-schema.sql` crea 14 tablas InnoDB en una base **vacía** seleccionada previamente,
 con 18 claves foráneas explícitas, índices, restricciones y columnas del esquema
@@ -29,19 +30,18 @@ Decisiones de representación:
 - No se traduce el índice GIN ni la función PL/pgSQL. El constructor .NET de A2
   alimenta el endpoint MySQL; PostgreSQL conserva build_invoice_data().
 
-## Conexión opt-in
+## Conexión de desarrollo
 
 Sólo para una instancia separada de desarrollo:
 
 ```powershell
-$env:Database__Provider = 'MySql'
-$env:InvoiceData__TimeZone = 'America/Montevideo' # debe coincidir con SHOW TimeZone en PostgreSQL
+$env:InvoiceData__TimeZone = 'America/Montevideo' # valor por defecto en Development
 $env:ConnectionStrings__MySql = 'Server=127.0.0.1;Port=PUERTO_AISLADO;Database=BASE_AISLADA;User ID=rd_auth;Password=SECRETO;SslMode=VerifyCA;SslCa=RUTA_CA'
 dotnet run --project backend-dotnet/src/ReportDesigner.Api
 ```
 
-No se modifica appsettings ni Docker predeterminados. Ausencia de `Database:Provider`
-equivale a `Postgres`; un valor desconocido falla al iniciar. MySQL requiere
+La ausencia de `Database:Provider` equivale a `MySql`. Un valor desconocido impide
+el arranque. La API y la herramienta de provisión requieren
 `VerifyCA` o `VerifyFull`. VerifyCA prueba confianza en CA, no hostname/SAN; para una
 instalación real corresponde un certificado válido para el nombre y VerifyFull.
 Las cookies conservan la política existente: Secure por defecto fuera de Development.
@@ -57,8 +57,7 @@ Permisos del usuario de aplicación A5, sobre **su propia base**:
 
 No necesita CREATE, ALTER, DROP ni GRANT. `/health/ready` verifica conexión y
 acceso a tablas de autenticación y negocio; no sustituye la suite de aceptación
-ni certifica por sí solo que se aplicó 002. Las rutas de negocio están habilitadas
-sólo en esta configuración opt-in. El harness utiliza SELECT sobre su base aislada
+ni certifica por sí solo que se aplicó 002. El ensayo utiliza SELECT sobre su base aislada
 completa; para instalaciones limitarlo a las tablas listadas.
 
 ## Provisión administrativa explícita
@@ -71,14 +70,17 @@ con TLS verificado y un JSON de hasta 64 Ki caracteres por stdin:
 {"email":"operador@example.test","password":"CONTRASEÑA_PRIVADA","companies":[{"id":"UUID_EMPRESA_EXISTENTE","role":"editor"}]}
 ```
 
-Ejecutar la DLL compilada pasando ese JSON por stdin, sin contraseña como argumento.
+Desde la raíz, configurar `AUTH_MYSQL_CONNECTION` en el entorno privado del
+operador y pasar el JSON mediante `Get-Content -Raw C:\ruta-privada\usuario.json | npm run auth:provision`.
+No entregar esa conexión al proceso de la API. El laboratorio crea su propia cuenta
+en el primer arranque y no necesita este paso.
 El operador debe disponer de SELECT en companies y SELECT/INSERT/UPDATE/DELETE en
 auth_users, auth_memberships y auth_sessions. Se conserva el ID al reprovisionar por
 email; se reemplazan membresías y contraseña y se revocan sesiones dentro de una
 transacción. Empresa inexistente/inactiva o entrada inválida revierten la operación.
 Sólo se imprime el ID o un error genérico, nunca el secreto ni la conexión.
 
-El script PostgreSQL `scripts/provision-user.mjs` permanece intacto. Elegir el
-administrador correspondiente al motor: no existe escritura dual ni sincronización.
+La herramienta anterior queda en `npm run auth:provision:postgres` para las
+comparaciones históricas. No hay escritura dual ni sincronización.
 
 Reproducción automática y pruebas: [harness A5](../../e2e/mysql-a5/README.md).
