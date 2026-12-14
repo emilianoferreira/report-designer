@@ -1,12 +1,12 @@
 <!-- Preview Component - Shows rendered HTML output + export/copy hub -->
-<div class="preview-container">
+<div class="preview-container editor-preview">
 
   <div class="preview-toolbar">
-    <div class="toolbar-row">
-      <div class="toolbar-group">
-        <button class="toolbar-btn" (click)="zoomOut()" aria-label="Alejar la vista previa">−</button>
+    <div class="preview-controls">
+      <div class="toolbar-group" role="group" aria-label="Zoom de la vista previa">
+        <button class="toolbar-btn zoom-action" (click)="zoomOut()" aria-label="Alejar la vista previa">−</button>
         <span class="zoom-label">{{ (zoom * 100) | number:'1.0-0' }}%</span>
-        <button class="toolbar-btn" (click)="zoomIn()" aria-label="Acercar la vista previa">+</button>
+        <button class="toolbar-btn zoom-action" (click)="zoomIn()" aria-label="Acercar la vista previa">+</button>
       </div>
 
       <div class="toolbar-group">
@@ -18,16 +18,17 @@
         </select>
       </div>
 
-      <div class="toolbar-group">
+      <div class="toolbar-group" role="group" aria-label="Formato de vista previa">
         <span class="toolbar-label">Vista:</span>
         <button class="toolbar-btn" [class.active]="viewMode === 'render'" [attr.aria-pressed]="viewMode === 'render'" (click)="setViewMode('render')">Render</button>
         <button class="toolbar-btn" [class.active]="viewMode === 'html'" [attr.aria-pressed]="viewMode === 'html'" (click)="setViewMode('html')">HTML</button>
         <button class="toolbar-btn" [class.active]="viewMode === 'json'" [attr.aria-pressed]="viewMode === 'json'" (click)="setViewMode('json')">JSON</button>
       </div>
 
-      <details class="output-options">
+      <div class="toolbar-group preview-actions" role="group" aria-label="Impresión y exportación">
+      <details class="output-options" [appFloatingDisclosure]="outputPanel">
         <summary class="toolbar-btn">Descargar o copiar</summary>
-        <div class="output-menu">
+        <div #outputPanel class="output-menu">
           <div class="toolbar-group">
             <span class="toolbar-label">Descargar</span>
             <button class="toolbar-btn" (click)="exportHtmlRendered()" [disabled]="!outputReady" title="Descargar HTML con datos resueltos">HTML render</button>
@@ -48,8 +49,9 @@
           {{ copyStatusMessage }}
         </span>
       }
-      <button class="toolbar-btn primary" (click)="printPreview()" [disabled]="printing || !!paginationPending"
+      <button class="toolbar-btn print-action" (click)="printPreview()" [disabled]="printing || !!paginationPending"
         aria-describedby="report-output-summary">Imprimir prueba</button>
+      </div>
     </div>
   </div>
   <div class="print-summary">
@@ -60,7 +62,7 @@
       @if (outputReady) { · {{ pageCount }} {{ pageCount === 1 ? 'página' : 'páginas' }} }
     </p>
     @if (viewMode === 'render' && pageCount > 0) {
-      <nav class="page-navigation" aria-label="Páginas del comprobante">
+      <nav class="page-navigation preview-pagination" aria-label="Páginas del comprobante">
         <span role="status" tabindex="-1" #pageStatus>Página {{ currentPage }} de {{ pageCount }}</span>
         @if (pageCount > 1) {
           <button class="toolbar-btn" (click)="showPage(currentPage - 1)" [disabled]="currentPage === 1">Página anterior</button>
@@ -78,15 +80,15 @@
   @if (!reportPending && !previewReady) {
     <button class="toolbar-btn" type="button" (click)="renderPreview()">Reintentar preparación</button>
   }
-  <div class="preview-diagnostics" [class.has-blockers]="feedback?.state === 'block'">
+  <div class="preview-diagnostics">
     @if (renderedReport; as report) {
       <details #printValidation class="renderer-context print-validation" name="report-preview-details">
         <summary>
-          Validación de impresión ·
+          Validación de impresión
           @if (feedback?.state === 'block') {
-            <strong>Impresión bloqueada ({{ feedback?.blockingCount }})</strong>
+            <strong class="preview-state is-error">Impresión bloqueada ({{ feedback?.blockingCount }})</strong>
           } @else {
-            {{ report.status === 'violations' ? 'Hallazgos detectados' : 'Cobertura incompleta' }}
+            <span class="preview-state is-review">{{ report.status === 'violations' ? 'Hallazgos detectados' : 'Cobertura incompleta' }}</span>
           }
         </summary>
         <p>{{ validation?.scenario$?.value === 'json' ? 'Datos JSON importados en memoria.' : 'Escenario de ejemplo.' }} Se evalúa únicamente esta salida.</p>

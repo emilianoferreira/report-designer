@@ -1,0 +1,7 @@
+PASS: print, download and clipboard HTML match; PDF verified for 210 mm.
+PASS: short, long and unbroken descriptions fit 58 mm tickets.
+PASS: print, download and clipboard HTML match; PDF verified for 58 mm.
+PASS: short, long and unbroken descriptions fit 80 mm tickets.
+PASS: print, download and clipboard HTML match; PDF verified for 80 mm.
+PASS: grouped A4 blocks print, download and copy while pagination is pending.
+PASS: slow and failed image blocks stale HTML; retry uses the latest scenario.

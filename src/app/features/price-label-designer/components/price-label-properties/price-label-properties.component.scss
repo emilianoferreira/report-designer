@@ -46,32 +46,9 @@
   gap: 6px;
 }
 
-.icon-btn,
-.button-row button {
-  border: 1px solid var(--designer-control-border);
-  border-radius: 5px;
-  background: #fff;
-  color: #424242;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 6px 9px;
-
-  &:hover {
-    background: #f4f7f9;
-  }
-
-  &.active {
-    background: var(--designer-brand);
-    color: #fff;
-    border-color: var(--designer-brand);
-  }
-
-  &.danger {
-    color: #b42318;
-    border-color: #f0c8c3;
-  }
-}
+.icon-btn, .button-row button { @include theme.editor-tools; }
+.icon-btn { @include theme.icon-action; }
+.icon-btn.danger:hover { color: var(--designer-danger); background: var(--designer-danger-tint); }
 
 .panel-section {
   padding: 14px 0;
@@ -105,23 +82,12 @@ label {
   cursor: pointer;
 }
 
-input,
-select,
-textarea {
-  width: 100%;
-  border: 1px solid var(--designer-control-border);
-  border-radius: 5px;
-  padding: 7px 8px;
-  font: inherit;
-  font-weight: 400;
-  color: #424242;
-  background: #fff;
+:is(input:not([type='checkbox']), select, textarea) {
+  @include theme.field(var(--designer-control-compact));
+  padding: var(--designer-space-1) var(--designer-space-2);
 }
 
-input[type='color'] {
-  height: 34px;
-  padding: 3px;
-}
+input[type='color'] { height: var(--designer-control-compact); padding: 3px; }
 
 textarea {
   resize: vertical;
@@ -137,7 +103,7 @@ textarea {
 .checkbox-label {
   flex-direction: row;
   align-items: center;
-  min-height: 34px;
+  min-height: var(--designer-control-compact);
 
   input {
     width: auto;
@@ -172,8 +138,6 @@ textarea {
 .panel-section { padding: 12px; }
 .panel-section h3 { font-size: var(--designer-font-meta); font-weight: 600; color: var(--designer-muted); }
 label { font-size: var(--designer-font-meta); font-weight: 500; }
-input, select, textarea { padding: 5px 7px; border-radius: 4px; }
 .tabs { display: flex; border-bottom: 1px solid var(--designer-border); }
 .tabs button { flex: 1; padding: 8px 4px; border: 0; border-bottom: 2px solid transparent; background: var(--designer-surface); color: var(--designer-muted); font-size: var(--designer-font-meta); }
 .tabs button.active { color: var(--designer-brand-dark); border-bottom-color: var(--designer-brand); font-weight: 600; }
-.icon-btn { width: 28px; height: 28px; padding: 0; font-size: 16px; }

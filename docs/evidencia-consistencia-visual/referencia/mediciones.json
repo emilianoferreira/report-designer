@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "comprobanteY": 199,
+    "previaY": 205,
+    "lienzoEtiqueta": 618,
+    "desbordeTabla": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "comprobanteY": 199,
+    "previaY": 205,
+    "lienzoEtiqueta": 930,
+    "desbordeTabla": 0
+  },
+  {
+    "width": 2560,
+    "height": 1440,
+    "comprobanteY": 199,
+    "previaY": 205,
+    "lienzoEtiqueta": 1290,
+    "desbordeTabla": 0
+  }
+]

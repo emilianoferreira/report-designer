@@ -1,0 +1,22 @@
+PASS: historical custom sheet, thermal pagination, diagnostics, same print document, PDF dimensions and incompatible roll.
+PASS: API catalog, pagination, deduplication, quantities, list changes, missing/zero prices, manual refresh failure, snapshot export, late responses, expired session and disabled provider.
+PASS: resume batch after editing or browser Back, resolve the same price list, and verify the updated mold in A4 and thermal HTML/PDF.
+PASS: library profile metadata, duplicate label and revision-checked deletion with keyboard confirmation.
+PASS: A4 preset guided setup, save-and-prepare and batch export.
+H-06 búsqueda {
+  width: 1280,
+  query: 'Articulo',
+  list: 'General',
+  focus: 'query',
+  items: [ 'CODE1', 'CODE2' ]
+}
+PASS: guided setup to export by keyboard at 1280×720.
+H-06 búsqueda {
+  width: 1600,
+  query: 'Articulo',
+  list: 'General',
+  focus: 'query',
+  items: [ 'CODE1', 'CODE2' ]
+}
+PASS: guided setup to export by keyboard at 1600×900.
+PASS: conflict copy retains the batch and previews the new saved mold.

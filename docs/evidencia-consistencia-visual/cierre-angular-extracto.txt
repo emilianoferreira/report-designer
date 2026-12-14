@@ -1,0 +1,6 @@
+Chrome Headless 158.0.0.0 (Windows 10) Rendered layout and painted content detects overlap when the same opaque border box is fully visible FAILED
+	Expected false to be true.
+	    at <Jasmine>
+	    at UserContext.apply (src/app/features/template-designer/utils/rendered-layout-inspector.spec.ts:58:99)
+
+TOTAL: 1 FAILED, 630 SUCCESS

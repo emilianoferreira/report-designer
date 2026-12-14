@@ -25,23 +25,13 @@
 
 .toolbar-group {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--designer-space-1);
 }
 
-.toolbar-btn {
-  @include theme.action;
-  @include theme.secondary-action;
-  min-height: var(--designer-control-compact);
-  padding-inline: 6px;
-  white-space: nowrap;
-
-  &.active {
-    color: var(--designer-brand-dark);
-    background: var(--designer-tint);
-    border-color: var(--designer-brand);
-  }
-}
+.toolbar-btn { @include theme.editor-tools; }
+.toolbar-icon { @include theme.icon-action; }
 
 .zoom-label {
   font-size: var(--designer-font-meta);

@@ -43,15 +43,16 @@ import { RECEIVER_OMISSION_RULE } from '../../utils/receiver-omissions';
 import { buildValidationFeedback, printFailureLabel, ValidationFeedback } from '../../utils/validation-feedback';
 import { ValidationFeedbackComponent } from '../validation-feedback/validation-feedback.component';
 import { FiscalAdviceComponent } from '../fiscal-advice/fiscal-advice.component';
+import { FloatingDisclosureDirective } from '../../../../shared/directives/floating-disclosure.directive';
 
 export type PreviewViewMode = 'render' | 'html' | 'json';
 
 @Component({
   selector: 'app-preview',
   standalone: true,
-  imports: [CommonModule, FormsModule, FiscalAdviceComponent, ValidationFeedbackComponent],
+  imports: [CommonModule, FormsModule, FiscalAdviceComponent, ValidationFeedbackComponent, FloatingDisclosureDirective],
   templateUrl: './preview.component.html',
-  styleUrl: './preview.component.scss',
+  styleUrls: ['./preview.component.scss', '../../../../shared/styles/designer-preview-controls.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PreviewComponent implements OnInit, OnDestroy {

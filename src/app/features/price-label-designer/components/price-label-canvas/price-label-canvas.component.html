@@ -1,13 +1,13 @@
 <div class="canvas-shell">
   <div class="canvas-toolbar">
     <div class="toolbar-group">
-      <button class="toolbar-btn" [disabled]="!history.canUndo" (click)="history.undo()" title="Deshacer (Ctrl+Z)" aria-label="Deshacer">↩</button>
-      <button class="toolbar-btn" [disabled]="!history.canRedo" (click)="history.redo()" title="Rehacer (Ctrl+Y / Ctrl+Shift+Z)" aria-label="Rehacer">↪</button>
+      <button class="toolbar-btn toolbar-icon" [disabled]="!history.canUndo" (click)="history.undo()" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><app-editor-icon name="undo" /></button>
+      <button class="toolbar-btn toolbar-icon" [disabled]="!history.canRedo" (click)="history.redo()" title="Rehacer (Ctrl+Y / Ctrl+Shift+Z)" aria-label="Rehacer"><app-editor-icon name="redo" /></button>
     </div>
     <div class="toolbar-group">
-      <button class="toolbar-btn" (click)="zoomOut()" title="Alejar">-</button>
+      <button class="toolbar-btn toolbar-icon" aria-label="Alejar" (click)="zoomOut()" title="Alejar"><app-editor-icon name="minus" /></button>
       <span class="zoom-label">{{ (zoom * 100) | number:'1.0-0' }}%</span>
-      <button class="toolbar-btn" (click)="zoomIn()" title="Acercar">+</button>
+      <button class="toolbar-btn toolbar-icon" aria-label="Acercar" (click)="zoomIn()" title="Acercar"><app-editor-icon name="plus" /></button>
       <button class="toolbar-btn" (click)="resetZoom()" title="Restaurar zoom al 100%">1:1</button>
     </div>
     <div class="toolbar-group precision-controls">

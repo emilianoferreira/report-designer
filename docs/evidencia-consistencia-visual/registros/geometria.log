@@ -1,0 +1,58 @@
+PASS: canvas/preview DOM geometry, known coordinates, margins, zoom and read-only opening. [
+  {
+    paper: 'a4',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'a5',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'ticket-58',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 17,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'ticket-80',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 17,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'custom',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'historical-a4',
+    anchor: [ 42.5, 48.171875, 302.359375, 37.78125 ],
+    pages: 1,
+    measuredNodes: 18,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'historical-ticket-80',
+    anchor: [ 16.046875, 21.71875, 264.5625, 37.78125 ],
+    pages: 1,
+    measuredNodes: 12,
+    tolerancePx: 0.25
+  },
+  {
+    paper: 'fiscal-pages',
+    anchor: [ 31.171875, 44.40625, 302.359375, 37.78125 ],
+    pages: 3,
+    measuredNodes: 42,
+    tolerancePx: 0.25
+  }
+]

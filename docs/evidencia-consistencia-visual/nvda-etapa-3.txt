@@ -1,0 +1,44 @@
+NVDA 2026.3.2 portátil · Chrome · build de Lotes (etapa 3)
+13 verificaciones con datos sintéticos
+
+nombre, rol y valor de origen
+Speaking [LangChangeCommand ('es'), 'Origen de datos', 'cuadro combinado', 'contraído', 'tiene auto completado', 'editable', CancellableSpeech (still valid), 'seleccionado company.Nombre']
+
+apertura y opción activa
+Speaking [LangChangeCommand ('es'), 'Actual: company.Nombre']
+Speaking [LangChangeCommand ('es'), 'Origen de datos', 'lista', CancellableSpeech (still valid)]
+Speaking [LangChangeCommand ('es'), 'Datos fiscales (si el comprobante los aporta)', 'agrupación', CancellableSpeech (still valid)]
+Speaking [LangChangeCommand ('es'), 'Razón social del emisor fiscal.issuerName', 'sin seleccionar', '1 de 76', CancellableSpeech (still valid)]
+
+búsqueda vacía
+Speaking [LangChangeCommand ('es'), 'No hay campos que coincidan. ']
+
+Escape y conservación del valor
+Speaking [LangChangeCommand ('es'), 'Se conservó la selección: company.Nombre ']
+
+selección confirmada
+Speaking [LangChangeCommand ('es'), 'Seleccionado: Razón Social ']
+
+nombre y rol de Agregar rol
+Speaking [LangChangeCommand ('es'), 'Agregar rol', 'cuadro combinado', 'contraído', 'tiene auto completado', 'editable', CancellableSpeech (still valid), 'Buscar o seleccionar rol', CancellableSpeech (still valid), 'en blanco']
+
+rol asignado identificado
+Speaking [LangChangeCommand ('es'), 'Quitar rol RUT del emisor', 'botón']
+
+nombre de descarga y copia
+Speaking [LangChangeCommand ('es'), 'principal región', LangChangeCommand ('en'), 'Descargar o copiar', LangChangeCommand ('es'), 'botón', 'contraído']
+
+acción dentro del panel de salida
+Speaking [LangChangeCommand ('en'), 'HTML render', LangChangeCommand ('es'), 'botón', 'Descargar HTML con datos resueltos']
+
+retorno al disparador de salida
+Speaking [LangChangeCommand ('en'), 'Descargar o copiar', LangChangeCommand ('es'), 'botón', 'contraído']
+
+nombre de calibración
+Speaking [LangChangeCommand ('es'), 'principal región', LangChangeCommand ('en'), 'Calibración', LangChangeCommand ('es'), 'botón', 'contraído']
+
+destino de calibración
+Speaking [LangChangeCommand ('es'), 'Moldes de calibración', 'agrupación', LangChangeCommand ('en'), 'Calibración A4 · hoja de control', LangChangeCommand ('es'), 'enlace']
+
+retorno a calibración
+Speaking [LangChangeCommand ('en'), 'Calibración', LangChangeCommand ('es'), 'botón', 'contraído']

@@ -8,7 +8,7 @@
     <div class="panel-header">
       <span class="element-type-badge multi">{{ selectedElements.length }} elementos</span>
       <div class="panel-actions">
-        <button class="action-btn danger" (click)="deleteAllSelected()" title="Eliminar todos">✕</button>
+        <button class="action-btn danger" (click)="deleteAllSelected()" title="Eliminar todos" aria-label="Eliminar elementos seleccionados"><app-editor-icon name="delete" /></button>
       </div>
     </div>
 
@@ -34,30 +34,37 @@
         <div class="multi-info">
           <span class="field-hint">Posición y nombre individuales no editables en selección múltiple.</span>
         </div>
+        @if (mixedFields.has('width') || mixedFields.has('height')) {
+          <p class="field-hint" id="report-mixed-size">Varios valores. Escribí una medida para aplicarla a todos.</p>
+        }
 
         <!-- Size -->
         <div class="field-row">
           <div class="field-group half">
-            <label class="field-label">Ancho (mm)</label>
+            <label class="field-label" for="report-multi-width">Ancho (mm)</label>
             <input
+              id="report-multi-width"
               type="number"
               class="field-input"
               [class.mixed]="mixedFields.has('width')"
-              [(ngModel)]="width"
-              (blur)="onMultiFieldChange('width')"
+              [value]="mixedFields.has('width') ? '' : width"
+              (change)="commitMixedDimension('width', $event)"
+              [attr.aria-describedby]="mixedFields.has('width') ? 'report-mixed-size' : null"
               [placeholder]="mixedFields.has('width') ? '— Varios —' : ''"
               step="0.1"
               min="1"
             />
           </div>
           <div class="field-group half">
-            <label class="field-label">Alto (mm)</label>
+            <label class="field-label" for="report-multi-height">Alto (mm)</label>
             <input
+              id="report-multi-height"
               type="number"
               class="field-input"
               [class.mixed]="mixedFields.has('height')"
-              [(ngModel)]="height"
-              (blur)="onMultiFieldChange('height')"
+              [value]="mixedFields.has('height') ? '' : height"
+              (change)="commitMixedDimension('height', $event)"
+              [attr.aria-describedby]="mixedFields.has('height') ? 'report-mixed-size' : null"
               [placeholder]="mixedFields.has('height') ? '— Varios —' : ''"
               step="0.1"
               min="1"
@@ -73,8 +80,8 @@
         @if (allHaveFont) {
           <!-- Font Family -->
           <div class="field-group">
-            <label class="field-label">Fuente</label>
-            <select
+            <label class="field-label" for="report-multi-font-family">Fuente</label>
+            <select id="report-multi-font-family"
               class="field-input"
               [class.mixed]="mixedFields.has('fontFamily')"
               [(ngModel)]="fontFamily"
@@ -92,8 +99,8 @@
           <!-- Font Size & Color -->
           <div class="field-row">
             <div class="field-group half">
-              <label class="field-label">Tamaño</label>
-              <select
+              <label class="field-label" for="report-multi-font-size">Tamaño (pt)</label>
+              <select id="report-multi-font-size"
                 class="field-input"
                 [class.mixed]="mixedFields.has('fontSize')"
                 [(ngModel)]="fontSize"
@@ -108,8 +115,8 @@
               </select>
             </div>
             <div class="field-group half">
-              <label class="field-label">Color</label>
-              <input
+              <label class="field-label" for="report-multi-font-color">Color</label>
+              <input id="report-multi-font-color"
                 type="color"
                 class="field-input color-input"
                 [(ngModel)]="fontColor"
@@ -120,40 +127,40 @@
 
           <!-- Bold / Italic -->
           <div class="field-group">
-            <label class="field-label">Estilo</label>
-            <div class="button-group">
+            <span class="field-label" id="report-group-multi-text-style">Estilo</span>
+            <div class="button-group" role="group" aria-labelledby="report-group-multi-text-style">
               <button
                 class="style-btn"
                 [class.active]="fontWeight === 'bold'"
                 [class.mixed]="mixedFields.has('fontWeight')"
-                (click)="toggleBoldMulti()"
+                (click)="toggleBoldMulti()" aria-label="Negrita" [attr.aria-pressed]="mixedFields.has('fontWeight') ? 'mixed' : fontWeight === 'bold'"
               ><strong>N</strong></button>
               <button
                 class="style-btn"
                 [class.active]="fontStyle === 'italic'"
                 [class.mixed]="mixedFields.has('fontStyle')"
-                (click)="toggleItalicMulti()"
+                (click)="toggleItalicMulti()" aria-label="Cursiva" [attr.aria-pressed]="mixedFields.has('fontStyle') ? 'mixed' : fontStyle === 'italic'"
               ><em>I</em></button>
             </div>
           </div>
 
           <!-- Text Alignment -->
           <div class="field-group">
-            <label class="field-label">Alineación</label>
-            <div class="button-group">
-              <button class="style-btn" [class.active]="textAlign === 'left'" (click)="setAlignmentMulti('left')">≡←</button>
-              <button class="style-btn" [class.active]="textAlign === 'center'" (click)="setAlignmentMulti('center')">≡↔</button>
-              <button class="style-btn" [class.active]="textAlign === 'right'" (click)="setAlignmentMulti('right')">≡→</button>
-              <button class="style-btn" [class.active]="textAlign === 'justify'" (click)="setAlignmentMulti('justify')">≡≡</button>
+            <span class="field-label" id="report-group-multi-alignment">Alineación</span>
+            <div class="button-group" role="group" aria-labelledby="report-group-multi-alignment">
+              <button class="style-btn" [class.active]="textAlign === 'left'" (click)="setAlignmentMulti('left')" aria-label="Alinear a la izquierda" [attr.aria-pressed]="textAlign === 'left'">≡←</button>
+              <button class="style-btn" [class.active]="textAlign === 'center'" (click)="setAlignmentMulti('center')" aria-label="Centrar" [attr.aria-pressed]="textAlign === 'center'">≡↔</button>
+              <button class="style-btn" [class.active]="textAlign === 'right'" (click)="setAlignmentMulti('right')" aria-label="Alinear a la derecha" [attr.aria-pressed]="textAlign === 'right'">≡→</button>
+              <button class="style-btn" [class.active]="textAlign === 'justify'" (click)="setAlignmentMulti('justify')" aria-label="Justificar" [attr.aria-pressed]="textAlign === 'justify'">≡≡</button>
             </div>
           </div>
         }
 
         <!-- Background Color -->
         <div class="field-group">
-          <label class="field-label">Fondo</label>
+          <label class="field-label" for="report-multi-background">Fondo</label>
           <div class="field-row compact">
-            <input
+            <input id="report-multi-background"
               type="color"
               class="field-input color-input"
               [(ngModel)]="backgroundColor"
@@ -165,9 +172,9 @@
 
         <!-- Opacity -->
         <div class="field-group">
-          <label class="field-label">Opacidad</label>
+          <label class="field-label" for="report-multi-opacity">Opacidad</label>
           <div class="field-row compact">
-            <input
+            <input id="report-multi-opacity"
               type="range"
               class="field-range"
               [(ngModel)]="opacity"
@@ -190,12 +197,12 @@
     <div class="panel-header">
       <span class="element-type-badge" tabindex="-1" data-report-inspector-focus>{{ elementTypeLabel }} · {{ name }}</span>
       <div class="panel-actions">
-        <button class="action-btn" (click)="duplicateElement()" title="Duplicar" aria-label="Duplicar elemento">⧉</button>
+        <button class="action-btn" (click)="duplicateElement()" title="Duplicar" aria-label="Duplicar elemento"><app-editor-icon name="copy" /></button>
         <button class="action-btn" (click)="toggleLock()" [title]="locked ? 'Desbloquear' : 'Bloquear'"
           [attr.aria-label]="locked ? 'Desbloquear elemento' : 'Bloquear elemento'">
-          {{ locked ? '🔒' : '🔓' }}
+          <app-editor-icon [name]="locked ? 'lock' : 'unlock'" />
         </button>
-        <button class="action-btn danger" (click)="deleteElement()" title="Eliminar" aria-label="Eliminar elemento">✕</button>
+        <button class="action-btn danger" (click)="deleteElement()" title="Eliminar" aria-label="Eliminar elemento"><app-editor-icon name="delete" /></button>
       </div>
     </div>
 
@@ -316,8 +323,8 @@
         <!-- Font Family -->
         @if (selectedElement.type !== 'line' && selectedElement.type !== 'rectangle' && selectedElement.type !== 'image') {
           <div class="field-group">
-            <label class="field-label">Fuente</label>
-            <select
+            <label class="field-label" for="report-font-family">Fuente</label>
+            <select id="report-font-family"
               class="field-input"
               [(ngModel)]="fontFamily"
               (change)="onFieldChange()"
@@ -331,8 +338,8 @@
           <!-- Font Size & Style -->
           <div class="field-row">
             <div class="field-group half">
-              <label class="field-label">Tamaño</label>
-              <select
+              <label class="field-label" for="report-font-size">Tamaño (pt)</label>
+              <select id="report-font-size"
                 class="field-input"
                 [(ngModel)]="fontSize"
                 (change)="onFieldChange()"
@@ -343,8 +350,8 @@
               </select>
             </div>
             <div class="field-group half">
-              <label class="field-label">Color</label>
-              <input
+              <label class="field-label" for="report-font-color">Color</label>
+              <input id="report-font-color"
                 type="color"
                 class="field-input color-input"
                 [(ngModel)]="fontColor"
@@ -355,29 +362,29 @@
 
           <!-- Bold / Italic -->
           <div class="field-group">
-            <label class="field-label">Estilo</label>
-            <div class="button-group">
+            <span class="field-label" id="report-group-text-style">Estilo</span>
+            <div class="button-group" role="group" aria-labelledby="report-group-text-style">
               <button
                 class="style-btn"
                 [class.active]="fontWeight === 'bold'"
-                (click)="toggleBold()"
+                (click)="toggleBold()" aria-label="Negrita" [attr.aria-pressed]="fontWeight === 'bold'"
               ><strong>N</strong></button>
               <button
                 class="style-btn"
                 [class.active]="fontStyle === 'italic'"
-                (click)="toggleItalic()"
+                (click)="toggleItalic()" aria-label="Cursiva" [attr.aria-pressed]="fontStyle === 'italic'"
               ><em>I</em></button>
             </div>
           </div>
 
           <!-- Text Alignment -->
           <div class="field-group">
-            <label class="field-label">Alineación</label>
-            <div class="button-group">
-              <button class="style-btn" [class.active]="textAlign === 'left'" (click)="setAlignment('left')">≡←</button>
-              <button class="style-btn" [class.active]="textAlign === 'center'" (click)="setAlignment('center')">≡↔</button>
-              <button class="style-btn" [class.active]="textAlign === 'right'" (click)="setAlignment('right')">≡→</button>
-              <button class="style-btn" [class.active]="textAlign === 'justify'" (click)="setAlignment('justify')">≡≡</button>
+            <span class="field-label" id="report-group-alignment">Alineación</span>
+            <div class="button-group" role="group" aria-labelledby="report-group-alignment">
+              <button class="style-btn" [class.active]="textAlign === 'left'" (click)="setAlignment('left')" aria-label="Alinear a la izquierda" [attr.aria-pressed]="textAlign === 'left'">≡←</button>
+              <button class="style-btn" [class.active]="textAlign === 'center'" (click)="setAlignment('center')" aria-label="Centrar" [attr.aria-pressed]="textAlign === 'center'">≡↔</button>
+              <button class="style-btn" [class.active]="textAlign === 'right'" (click)="setAlignment('right')" aria-label="Alinear a la derecha" [attr.aria-pressed]="textAlign === 'right'">≡→</button>
+              <button class="style-btn" [class.active]="textAlign === 'justify'" (click)="setAlignment('justify')" aria-label="Justificar" [attr.aria-pressed]="textAlign === 'justify'">≡≡</button>
             </div>
           </div>
         }
@@ -385,8 +392,8 @@
         <!-- Shape Properties (rectangle/ellipse/triangle/diamond) -->
         @if (selectedElement.type === 'rectangle') {
           <div class="field-group">
-            <label class="field-label">Forma</label>
-            <select
+            <label class="field-label" for="report-shape">Forma</label>
+            <select id="report-shape"
               class="field-input"
               [(ngModel)]="shapeType"
               (change)="onFieldChange()"
@@ -399,9 +406,9 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label">Relleno</label>
+            <label class="field-label" for="report-fill">Relleno</label>
             <div class="field-row compact">
-              <input
+              <input id="report-fill"
                 type="color"
                 class="field-input color-input"
                 [(ngModel)]="shapeFillColor"
@@ -412,9 +419,9 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label">Borde color</label>
+            <label class="field-label" for="report-border-color">Borde color</label>
             <div class="field-row compact">
-              <input
+              <input id="report-border-color"
                 type="color"
                 class="field-input color-input"
                 [(ngModel)]="shapeStrokeColor"
@@ -426,8 +433,8 @@
 
           <div class="field-row">
             <div class="field-group half">
-              <label class="field-label">Grosor</label>
-              <input
+              <label class="field-label" for="report-border-width">Grosor</label>
+              <input id="report-border-width"
                 type="number"
                 class="field-input"
                 [(ngModel)]="shapeStrokeWidth"
@@ -438,8 +445,8 @@
               />
             </div>
             <div class="field-group half">
-              <label class="field-label">Estilo borde</label>
-              <select
+              <label class="field-label" for="report-border-style">Estilo borde</label>
+              <select id="report-border-style"
                 class="field-input"
                 [(ngModel)]="shapeStrokeStyle"
                 (change)="onFieldChange()"
@@ -455,9 +462,9 @@
         <!-- Background Color -->
         @if (selectedElement.type !== 'rectangle') {
           <div class="field-group">
-            <label class="field-label">Fondo</label>
+            <label class="field-label" for="report-background">Fondo</label>
             <div class="field-row compact">
-              <input
+              <input id="report-background"
                 type="color"
                 class="field-input color-input"
                 [(ngModel)]="backgroundColor"
@@ -470,9 +477,9 @@
 
         <!-- Opacity -->
         <div class="field-group">
-          <label class="field-label">Opacidad</label>
+          <label class="field-label" for="report-opacity">Opacidad</label>
           <div class="field-row compact">
-            <input
+            <input id="report-opacity"
               type="range"
               class="field-range"
               [(ngModel)]="opacity"
@@ -506,26 +513,10 @@
 
         @if (selectedElement.type === 'dataField') {
           <div class="field-group">
-            <label class="field-label" for="report-field-search">Buscar campo</label>
-            <input id="report-field-search" class="field-input" type="search" [(ngModel)]="fieldQuery" />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="report-field-source">Origen de datos</label>
-            <select
-              id="report-field-source"
-              class="field-input"
-              [(ngModel)]="bindingSource"
-              (change)="onFieldChange()"
-            >
-              <option value="" disabled>— Seleccionar campo —</option>
-              @for (cat of filteredBindings; track cat.label) {
-                <optgroup [label]="cat.label">
-                  @for (field of cat.fields; track field.path) {
-                    <option [value]="field.path">{{ field.description }}</option>
-                  }
-                </optgroup>
-              }
-            </select>
+            <label class="field-label" id="report-field-source-label" for="report-field-source">Origen de datos</label>
+            <app-searchable-select inputId="report-field-source" [options]="bindingOptions"
+              placeholder="Buscar o seleccionar campo" emptyMessage="No hay campos que coincidan."
+              [(ngModel)]="bindingSource" (ngModelChange)="onFieldChange()" />
           </div>
 
           <div class="field-group">
@@ -559,8 +550,8 @@
 
         @if (selectedElement.type === 'formula') {
           <div class="field-group">
-            <label class="field-label">Expresión</label>
-            <textarea
+            <label class="field-label" for="report-expression">Expresión</label>
+            <textarea id="report-expression"
               class="field-input field-textarea mono"
               [(ngModel)]="formulaExpression"
               (blur)="onFieldChange()"
@@ -573,8 +564,8 @@
 
         @if (selectedElement.type === 'image') {
           <div class="field-group">
-            <label class="field-label">URL de imagen</label>
-            <input
+            <label class="field-label" for="report-image-url">URL de imagen</label>
+            <input id="report-image-url"
               type="text"
               class="field-input"
               [(ngModel)]="imageUrl"
@@ -586,8 +577,8 @@
 
         @if (selectedElement.type === 'qrCode') {
           <div class="field-group">
-            <label class="field-label">Datos del QR</label>
-            <input
+            <label class="field-label" for="report-qr-data">Datos del QR</label>
+            <input id="report-qr-data"
               type="text"
               class="field-input mono"
               [(ngModel)]="qrDataBinding"
@@ -598,8 +589,8 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label">Nivel de corrección</label>
-            <select
+            <label class="field-label" for="report-qr-correction">Nivel de corrección</label>
+            <select id="report-qr-correction"
               class="field-input"
               [(ngModel)]="qrErrorCorrection"
               (change)="onFieldChange()"
@@ -612,8 +603,8 @@
 
           <div class="field-row">
             <div class="field-group half">
-              <label class="field-label">Color frente</label>
-              <input
+              <label class="field-label" for="report-qr-foreground">Color frente</label>
+              <input id="report-qr-foreground"
                 type="color"
                 class="field-input color-input"
                 [(ngModel)]="qrForegroundColor"
@@ -621,8 +612,8 @@
               />
             </div>
             <div class="field-group half">
-              <label class="field-label">Color fondo</label>
-              <input
+              <label class="field-label" for="report-qr-background">Color fondo</label>
+              <input id="report-qr-background"
                 type="color"
                 class="field-input color-input"
                 [(ngModel)]="qrBackgroundColor"
@@ -634,8 +625,8 @@
 
         @if (selectedElement.type === 'barcode') {
           <div class="field-group">
-            <label class="field-label">Datos del código</label>
-            <input
+            <label class="field-label" for="report-barcode-data">Datos del código</label>
+            <input id="report-barcode-data"
               type="text"
               class="field-input mono"
               [(ngModel)]="barcodeDataBinding"
@@ -646,8 +637,8 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label">Tipo de código</label>
-            <select
+            <label class="field-label" for="report-barcode-type">Tipo de código</label>
+            <select id="report-barcode-type"
               class="field-input"
               [(ngModel)]="barcodeType"
               (change)="onFieldChange()"
@@ -659,8 +650,8 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label">Mostrar texto</label>
-            <div class="button-group">
+            <span class="field-label" id="report-group-barcode-show-text">Mostrar texto</span>
+            <div class="button-group" role="group" aria-labelledby="report-group-barcode-show-text">
               <button
                 class="style-btn"
                 [class.active]="barcodeShowText"

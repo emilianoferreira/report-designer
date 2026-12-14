@@ -54,7 +54,11 @@
 }
 
 .btn-new, .btn-secondary, .btn-open, .catalog-link, .form-btn, .card-action {
-  @include theme.action;
+  @include theme.action(var(--catalog-action-height, var(--designer-control-default)));
+}
+
+.btn-new, .list-header .btn-secondary, .form-btn {
+  --catalog-action-height: var(--designer-control-prominent);
 }
 
 .btn-new {
@@ -133,7 +137,21 @@
   background: var(--designer-surface);
   box-shadow: var(--designer-shadow-overlay);
 
+  &:popover-open { @include theme.floating-panel; }
   a { justify-content: flex-start; }
+}
+
+.calibration-group {
+  display: grid;
+  gap: var(--designer-space-1);
+
+  & + & { margin-block-start: var(--designer-space-1); }
+  p {
+    margin: 0;
+    color: var(--designer-muted);
+    font-size: var(--designer-font-meta);
+    font-weight: 600;
+  }
 }
 
 .catalog-state {
@@ -152,9 +170,7 @@
 }
 
 .catalog-state.error {
-  border-inline-start: 3px solid var(--designer-danger);
-  background: var(--designer-danger-tint);
-  color: var(--designer-danger);
+  @include theme.error-notice;
 }
 
 .empty-state {
@@ -213,21 +229,9 @@
 .card-menu { gap: var(--designer-space-1); }
 
 .card-action {
-  width: var(--designer-control-compact);
-  min-height: var(--designer-control-compact);
-  padding: 0;
-  background: transparent;
-  color: var(--designer-muted);
-
-  svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.35;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+  --catalog-action-height: var(--designer-control-compact);
+  @include theme.icon-action;
+  @include theme.secondary-action;
 
   &:hover:not(:disabled) { background: var(--designer-tint); }
   &.delete:hover:not(:disabled) {
@@ -250,13 +254,6 @@
   line-height: 1.4;
 }
 
-.card-description {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
 .card-date { margin-bottom: var(--designer-space-3); }
 
 .card-footer {
@@ -274,41 +271,48 @@
   &:hover:not(:disabled) { background: var(--designer-tint); }
 }
 
-.delete-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: var(--designer-space-4);
-  background: var(--designer-scrim);
+.delete-modal {
+  @include theme.dialog-surface;
+  width: min(30rem, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+
+  &::backdrop { background: var(--designer-scrim); }
 }
 
-.delete-modal {
-  width: min(100%, 25rem);
-  padding: var(--designer-space-6);
-  border-radius: var(--designer-radius-surface);
-  background: var(--designer-surface);
-  box-shadow: var(--designer-shadow-overlay);
-}
+.delete-content { padding: var(--designer-space-6); }
 
 .delete-title {
   margin: 0 0 var(--designer-space-3);
   font-size: var(--designer-font-title);
 }
 
+.delete-name {
+  margin: 0 0 var(--designer-space-2);
+  font-size: var(--designer-font-body);
+  font-weight: 600;
+}
+
 .delete-text {
-  margin: 0 0 var(--designer-space-6);
+  margin: 0 0 var(--designer-space-4);
   color: var(--designer-muted);
   line-height: 1.5;
 }
 
 .delete-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--designer-space-2);
+  @include theme.dialog-actions;
 }
 
 .form-btn.danger {
   @include theme.filled-action(var(--designer-danger), var(--designer-danger-hover));
 }
+
+.delete-progress {
+  margin: 0;
+  color: var(--designer-muted);
+  font-size: var(--designer-font-meta);
+  text-align: end;
+  &:not(:empty) { margin-block-start: var(--designer-space-2); }
+}
+
+:is(.form-btn, .card-action)[aria-disabled='true'] { opacity: .55; cursor: not-allowed; }

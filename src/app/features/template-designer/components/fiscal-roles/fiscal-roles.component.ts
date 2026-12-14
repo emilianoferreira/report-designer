@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
 import { FiscalRole, FISCAL_ROLE_LABELS } from '../../../../core/models/fiscal.model';
 import { TemplateElement } from '../../../../core/models/template.model';
 import { TemplateStateService } from '../../services/template-state.service';
 import { suggestFiscalRoles } from '../../utils/fiscal-roles';
+import { SearchableOption, SearchableSelectComponent } from '../../../../shared/components/searchable-select/searchable-select.component';
 
 @Component({
-  selector: 'app-fiscal-roles', standalone: true, imports: [FormsModule],
+  selector: 'app-fiscal-roles', standalone: true, imports: [SearchableSelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <fieldset>
@@ -17,14 +17,10 @@ import { suggestFiscalRoles } from '../../utils/fiscal-roles';
           <button type="button" (click)="remove(role)" [attr.aria-label]="'Quitar rol ' + label(role)">Quitar</button>
         </div>
       } @empty { <p>Sin roles asignados.</p> }
-      <label>Agregar rol
-        <select #roleSelect aria-label="Agregar rol" [ngModel]="''" (ngModelChange)="add($event); roleSelect.value = ''">
-          <option value="">Seleccionar…</option>
-          @for (option of options; track option.value) {
-            <option [value]="option.value" [disabled]="element.fiscalRoles?.includes(option.value)">{{ option.label }}</option>
-          }
-        </select>
-      </label>
+      <label id="report-fiscal-role-label" for="report-fiscal-role">Agregar rol</label>
+      <app-searchable-select inputId="report-fiscal-role" [options]="options" [action]="true"
+        placeholder="Buscar o seleccionar rol" emptyMessage="No hay roles que coincidan."
+        (optionSelected)="add($event)" />
       @for (role of suggestions; track role) {
         <p>Sugerencia por el campo vinculado: {{ label(role) }}.
           <button type="button" (click)="add(role)">Asignar sugerencia</button>
@@ -35,23 +31,31 @@ import { suggestFiscalRoles } from '../../utils/fiscal-roles';
   styles: `
     fieldset { margin: 0 0 18px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; min-width: 0; }
     legend { font-weight: 600; } p { font-size: 12px; line-height: 1.5; }
-    label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
-    select { width: 100%; min-width: 0; padding: 6px; }
+    label { display: block; margin-bottom: 4px; font-size: 12px; }
     .assigned { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; font-size: 12px; }
     button { cursor: pointer; background: white; border: 1px solid #b5c2d2; border-radius: 3px; padding: 4px; color: #273444; }
   `
 })
-export class FiscalRolesComponent {
+export class FiscalRolesComponent implements OnChanges {
   @Input({ required: true }) element!: TemplateElement;
   @Input({ required: true }) section!: 'header' | 'detail' | 'footer';
-  readonly options = Object.entries(FISCAL_ROLE_LABELS).map(([value, label]) => ({ value: value as FiscalRole, label }));
+  private readonly roles = Object.entries(FISCAL_ROLE_LABELS).map(([value, label]) => ({ value: value as FiscalRole, label }));
+  options: SearchableOption[] = [];
+
+  ngOnChanges(): void {
+    this.options = this.roles.map(({ value, label }) => {
+      const disabled = this.element.fiscalRoles?.includes(value) ?? false;
+      return { value, label, description: value, disabled, disabledLabel: disabled ? 'Ya asignado' : undefined };
+    });
+  }
   constructor(private state: TemplateStateService) {}
   get suggestions(): FiscalRole[] { return suggestFiscalRoles(this.element); }
   label(role: FiscalRole): string {
     return Object.prototype.hasOwnProperty.call(FISCAL_ROLE_LABELS, role) ? FISCAL_ROLE_LABELS[role] : `${role} (no reconocido)`;
   }
-  add(role: FiscalRole): void {
-    if (!Object.prototype.hasOwnProperty.call(FISCAL_ROLE_LABELS, role)) return;
+  add(value: string): void {
+    if (!Object.prototype.hasOwnProperty.call(FISCAL_ROLE_LABELS, value)) return;
+    const role = value as FiscalRole;
     const current = this.state.getElement(this.section, this.element.id);
     if (!current || current.fiscalRoles?.includes(role)) return;
     this.state.updateElement(this.section, current.id, { fiscalRoles: [...(current.fiscalRoles ?? []), role] });

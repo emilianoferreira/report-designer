@@ -82,11 +82,14 @@ h2 {
 
 .print-panel .batch-notice { margin-block: var(--designer-space-2); }
 
-.print-setup {
+.setup-fields {
   display: grid;
-  grid-template-columns: minmax(260px, 2fr) minmax(0, 3fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
   gap: var(--designer-space-3);
 }
+
+.setup-field { min-width: 0; }
 
 .print-panel {
   min-width: 0;
@@ -104,6 +107,10 @@ h2 {
   font-size: var(--designer-font-meta);
   font-weight: 600;
 }
+
+.setup-fields label { margin-top: 0; }
+.setup-field > label { margin-bottom: var(--designer-space-1); }
+.setup-field > select { width: 100%; }
 
 button {
   @include theme.action;
@@ -143,28 +150,18 @@ input, select {
 .jump-button { color: var(--designer-brand-dark); }
 
 .search-results {
-  max-height: 11rem;
+  max-height: 15rem;
   overflow: auto;
-  padding: 3px;
+  padding: var(--designer-space-1);
+  margin-block-start: var(--designer-space-2);
+
+  table { min-width: 0; table-layout: fixed; }
+  tbody th { width: auto; }
+  .numeric { width: 24%; }
+  .result-action { width: 8rem; text-align: end; }
+  button { inline-size: 7rem; }
 }
 
-.search-results ul, .row-diagnostics {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.search-results li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: var(--designer-space-2);
-  padding-block: var(--designer-space-1);
-  border-bottom: 1px solid var(--designer-border);
-  font-size: var(--designer-font-control);
-}
-
-.result-article { overflow-wrap: anywhere; }
 .article-code {
   display: block;
   margin-top: 2px;
@@ -212,7 +209,7 @@ tr:focus-within > td, tr:focus-within > th { background: var(--designer-backgrou
   align-items: center;
   gap: var(--designer-space-1);
 
-  button { width: 28px; padding: 0; }
+  button { width: var(--designer-control-default); padding: 0; }
   input { width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
 }
 
@@ -223,7 +220,9 @@ tr:focus-within > td, tr:focus-within > th { background: var(--designer-backgrou
 
 summary { cursor: pointer; font-weight: 600; }
 .row-diagnostics {
-  margin-block-start: var(--designer-space-1);
+  margin: var(--designer-space-1) 0 0;
+  padding: 0;
+  list-style: none;
   color: var(--designer-text);
 
   li + li { margin-top: var(--designer-space-1); }
@@ -245,7 +244,4 @@ summary { cursor: pointer; font-weight: 600; }
 
 @media (max-width: 760px) {
   :host { padding-inline: var(--designer-space-3); }
-  .print-setup { grid-template-columns: 1fr; }
-  .search-results li { grid-template-columns: minmax(0, 1fr) auto; }
-  .search-results li button { grid-column: 2; }
 }

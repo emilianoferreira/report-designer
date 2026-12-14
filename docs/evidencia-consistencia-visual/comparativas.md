@@ -1,0 +1,27 @@
+# Comparativas archivadas
+
+Selección de capturas de las revisiones aprobadas. Los PNG conservan los bytes y las dimensiones originales. La etapa 2 documenta los controles desplegados. Los ensayos reproducibles generan las demás vistas y estados.
+
+| Etapa | Escenario | 1366 × 768 | 1920 × 1080 | 2560 × 1440 |
+|---|---|---|---|---|
+| 1 | Catálogo de Reportes | [Antes](capturas/etapa-1/antes-reportes-1366.png) · [Después](capturas/etapa-1/despues-reportes-1366.png) | [Antes](capturas/etapa-1/antes-reportes-1920.png) · [Después](capturas/etapa-1/despues-reportes-1920.png) | [Antes](capturas/etapa-1/antes-reportes-2560.png) · [Después](capturas/etapa-1/despues-reportes-2560.png) |
+| 1 | Confirmación de Etiquetas | [Antes](capturas/etapa-1/antes-eliminar-etiquetas-1366.png) · [Después](capturas/etapa-1/despues-eliminar-etiquetas-1366.png) | [Antes](capturas/etapa-1/antes-eliminar-etiquetas-1920.png) · [Después](capturas/etapa-1/despues-eliminar-etiquetas-1920.png) | [Antes](capturas/etapa-1/antes-eliminar-etiquetas-2560.png) · [Después](capturas/etapa-1/despues-eliminar-etiquetas-2560.png) |
+| 2 | Origen de datos | [Después](capturas/etapa-2/despues-campos-1366.png) | [Después](capturas/etapa-2/despues-campos-1920.png) | [Después](capturas/etapa-2/despues-campos-2560.png) |
+| 2 | Asignación de roles | [Después](capturas/etapa-2/despues-roles-1366.png) | [Después](capturas/etapa-2/despues-roles-1920.png) | [Después](capturas/etapa-2/despues-roles-2560.png) |
+| 2 | Menú de calibración | [Después](capturas/etapa-2/despues-calibracion-1366.png) | [Después](capturas/etapa-2/despues-calibracion-1920.png) | [Después](capturas/etapa-2/despues-calibracion-2560.png) |
+| 2 | Panel de exportación | [Después](capturas/etapa-2/despues-exportacion-1366.png) | [Después](capturas/etapa-2/despues-exportacion-1920.png) | [Después](capturas/etapa-2/despues-exportacion-2560.png) |
+| 3 | Búsqueda y adición de artículos | [Antes](capturas/etapa-3/antes-busqueda-1366.png) · [Después](capturas/etapa-3/despues-busqueda-1366.png) | [Antes](capturas/etapa-3/antes-busqueda-1920.png) · [Después](capturas/etapa-3/despues-busqueda-1920.png) | [Antes](capturas/etapa-3/antes-busqueda-2560.png) · [Después](capturas/etapa-3/despues-busqueda-2560.png) |
+| 3 | Revisión bloqueada | [Antes](capturas/etapa-3/antes-bloqueado-1366.png) · [Después](capturas/etapa-3/despues-bloqueado-1366.png) | [Antes](capturas/etapa-3/antes-bloqueado-1920.png) · [Después](capturas/etapa-3/despues-bloqueado-1920.png) | [Antes](capturas/etapa-3/antes-bloqueado-2560.png) · [Después](capturas/etapa-3/despues-bloqueado-2560.png) |
+| 4 | Cabecera de Reportes durante el guardado | [Antes](capturas/etapa-4/antes-guardando-reportes-1366.png) · [Después](capturas/etapa-4/despues-guardando-reportes-1366.png) | [Antes](capturas/etapa-4/antes-guardando-reportes-1920.png) · [Después](capturas/etapa-4/despues-guardando-reportes-1920.png) | [Antes](capturas/etapa-4/antes-guardando-reportes-2560.png) · [Después](capturas/etapa-4/despues-guardando-reportes-2560.png) |
+| 4 | Inspector de Etiquetas | [Antes](capturas/etapa-4/antes-inspector-etiquetas-1366.png) · [Después](capturas/etapa-4/despues-inspector-etiquetas-1366.png) | [Antes](capturas/etapa-4/antes-inspector-etiquetas-1920.png) · [Después](capturas/etapa-4/despues-inspector-etiquetas-1920.png) | [Antes](capturas/etapa-4/antes-inspector-etiquetas-2560.png) · [Después](capturas/etapa-4/despues-inspector-etiquetas-2560.png) |
+| 5 | Incumplimiento DGI | [Antes](capturas/etapa-5/antes-dgi-incumplimiento-1366.png) · [Después](capturas/etapa-5/despues-dgi-incumplimiento-1366.png) | [Antes](capturas/etapa-5/antes-dgi-incumplimiento-1920.png) · [Después](capturas/etapa-5/despues-dgi-incumplimiento-1920.png) | [Antes](capturas/etapa-5/antes-dgi-incumplimiento-2560.png) · [Después](capturas/etapa-5/despues-dgi-incumplimiento-2560.png) |
+| 5 | Diagnóstico en la vista previa de Etiquetas | [Antes](capturas/etapa-5/antes-etiquetas-diagnostico-1366.png) · [Después](capturas/etapa-5/despues-etiquetas-diagnostico-1366.png) | [Antes](capturas/etapa-5/antes-etiquetas-diagnostico-1920.png) · [Después](capturas/etapa-5/despues-etiquetas-diagnostico-1920.png) | [Antes](capturas/etapa-5/antes-etiquetas-diagnostico-2560.png) · [Después](capturas/etapa-5/despues-etiquetas-diagnostico-2560.png) |
+| 6 | Eliminación en curso | [Antes](capturas/etapa-6/antes-eliminar-etiqueta-en-curso-1366.png) · [Después](capturas/etapa-6/despues-eliminar-etiqueta-en-curso-1366.png) | [Antes](capturas/etapa-6/antes-eliminar-etiqueta-en-curso-1920.png) · [Después](capturas/etapa-6/despues-eliminar-etiqueta-en-curso-1920.png) | [Antes](capturas/etapa-6/antes-eliminar-etiqueta-en-curso-2560.png) · [Después](capturas/etapa-6/despues-eliminar-etiqueta-en-curso-2560.png) |
+| 6 | Calibración térmica | [Antes](capturas/etapa-6/antes-thermal-50x30-1366.png) · [Después](capturas/etapa-6/despues-thermal-50x30-1366.png) | [Antes](capturas/etapa-6/antes-thermal-50x30-1920.png) · [Después](capturas/etapa-6/despues-thermal-50x30-1920.png) | [Antes](capturas/etapa-6/antes-thermal-50x30-2560.png) · [Después](capturas/etapa-6/despues-thermal-50x30-2560.png) |
+
+## Ventana estrecha
+
+- [Antes](capturas/etapa-4/antes-cabecera-reportes-853.png) · 853 × 480 px CSS a DPR 1,5.
+- [Después](capturas/etapa-4/despues-cabecera-reportes-853.png) · 853 × 480 px CSS a DPR 1,5.
+
+[Huellas SHA-256 de las capturas](capturas.sha256) · [Informe de cierre](../cierre-consistencia-visual.md)

@@ -22,139 +22,17 @@
 }
 
 // ─── Header ───
-.designer-header {
-  @include theme.editor-header;
-  height: 48px;
-  z-index: 100;
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-}
-
-.back-btn {
-  width: 28px;
-  height: 28px;
-  border: 1px solid #b1b1b1;
-  border-radius: 4px;
-  background: transparent;
-  color: #eee;
-  font-size: 14px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s;
-  margin-right: 4px;
-
-  &:hover {
-    background: #66164b;
-    color: #fff;
-    border-color: #4b0534;
-  }
-}
-
-.dirty-indicator {
-  color: #FFD54F;
-  font-size: 10px;
-  margin-left: 4px;
-}
-
-.app-logo {
-  font-weight: 700;
-  font-size: 16px;
-  color: #eee;
-  letter-spacing: 0.5px;
-}
-
-.header-separator {
-  color: #eee;
-}
-
+.designer-header { z-index: 100; }
+.dirty-indicator { color: #ffd54f; font-size: var(--designer-font-meta); }
+.header-separator { color: var(--designer-tint); }
 .template-name {
-  font-size: 13px;
-  color: #D1C4E9;
-}
-
-.header-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
-}
-
-// ─── View Mode Toggle ───
-.view-toggle { @include theme.editor-modes; }
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  justify-content: flex-end;
-}
-
-.header-btn {
-  padding: 5px 14px;
-  border: 1px solid #71084e;
-  border-radius: 4px;
-  background: transparent;
-  color: #D1C4E9;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.15s;
+  min-width: 0;
+  color: var(--designer-tint);
+  font-size: var(--designer-font-control);
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
-
-  &:hover {
-    background: #66164b;
-    border-color: #4b0534;
-    color: #fff;
-  }
-
-  &.primary {
-    background: #4b0534;
-    border-color: #4b0534;
-    color: #fff;
-
-    &:hover {
-      background: #4b0534;
-    }
-  }
-
-  &.info-btn {
-    border-color: #eee;
-    color: #eee;
-
-    &:hover {
-      background: #66164b;
-      color: #fff;
-    }
-  }
-
-  &.save-btn {
-    background: transparent;
-    border-color: #eee;
-    color: #eee;
-    cursor: default;
-
-    &.has-changes {
-      background: #66BB6A;
-      border-color: #43A047;
-      color: #fff;
-      cursor: pointer;
-
-      &:hover {
-        background: #43A047;
-      }
-    }
-
-    &:disabled {
-      opacity: 0.6;
-    }
-  }
+  &:focus-visible { @include theme.focus-ring; white-space: normal; overflow-wrap: anywhere; }
 }
 
 // ─── Body (3 columns or full-width) ───
@@ -174,6 +52,7 @@
 // Left panel (Toolbox)
 .panel-left {
   @include theme.editor-side-panel(left);
+  &.showing-dgi:not(.collapsed) { flex-basis: clamp(13rem, 22vw, 19rem); }
   [hidden] { display: none !important; }
 }
 
@@ -256,8 +135,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  min-width: 16px;
+  flex: 0 0 var(--designer-control-compact);
   background: #f0f0f0;
   cursor: pointer;
 }
@@ -273,25 +151,6 @@
 }
 
 // ─── Collapse toggle buttons ───
-.panel-toggle {
-  width: 14px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  color: #bdbdbd;
-  font-size: 8px;
-  cursor: pointer;
-  padding: 0;
-  line-height: 1;
-  transition: color 0.15s;
-
-  &:hover {
-    color: #616161;
-  }
-}
 
 // ─── Help Modal ───
 .help-modal {

@@ -1,3 +1,4 @@
+import { EditorIconComponent } from '../../../../shared/components/editor-icon.component';
 import { ValidationSessionService } from '../../services/validation-session.service';
 import { DesignValidationComponent } from '../design-validation/design-validation.component';
 /**
@@ -33,6 +34,7 @@ type ViewMode = 'design' | 'preview' | 'fiscal' | 'results';
   standalone: true,
   providers: [ValidationSessionService],
   imports: [
+    EditorIconComponent,
     DesignValidationComponent,
     CommonModule,
     RouterLink,
@@ -44,7 +46,7 @@ type ViewMode = 'design' | 'preview' | 'fiscal' | 'results';
     StaticFiscalResultsComponent
   ],
   templateUrl: './designer-page.component.html',
-  styleUrl: './designer-page.component.scss',
+  styleUrls: ['../../../../shared/styles/designer-editor-controls.scss', './designer-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DesignerPageComponent implements OnInit, OnDestroy, HasUnsavedChanges {

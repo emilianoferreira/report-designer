@@ -1,0 +1,16 @@
+@use './designer-theme' as theme;
+
+.designer-header { @include theme.editor-header; }
+.view-toggle { @include theme.editor-modes; }
+
+.designer-header .header-btn, .template-menu > summary, .back-btn {
+  @include theme.editor-header-action;
+}
+
+.back-btn {
+  @include theme.icon-action(false);
+  min-height: var(--designer-control-compact);
+}
+
+.save-btn { @include theme.editor-save; }
+.panel-toggle { @include theme.editor-panel-toggle; }

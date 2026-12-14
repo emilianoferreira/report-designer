@@ -1,3 +1,4 @@
+import { EditorIconComponent } from '../../../../shared/components/editor-icon.component';
 import { CommonModule } from '@angular/common';
 import {
   Component,
@@ -22,7 +23,7 @@ type BindingOption = { path: string; label: string };
 @Component({
   selector: 'app-price-label-properties',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [EditorIconComponent, CommonModule, FormsModule],
   templateUrl: './price-label-properties.component.html',
   styleUrl: './price-label-properties.component.scss'
 })

@@ -23,6 +23,7 @@
     "db:reset": "cd server && npm run db:reset",
     "test:e2e": "cd e2e && npx playwright test",
     "test:dgi": "node e2e/fiscal-profile/run-integration.mjs",
+    "test:ui": "node e2e/ui-check.cjs",
     "test:e2e:headed": "cd e2e && npx playwright test --headed",
     "test:backend": "cd server && npm run test:e2e",
     "test:migration": "node e2e/stage8/run.mjs",
@@ -41,6 +42,7 @@
   "private": true,
   "dependencies": {
     "@angular/animations": "^18.2.0",
+    "@angular/cdk": "18.2.14",
     "@angular/common": "^18.2.0",
     "@angular/compiler": "^18.2.0",
     "@angular/core": "^18.2.0",

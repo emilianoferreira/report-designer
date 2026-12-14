@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Diálogos",
+    "status": "PASS"
+  },
+  {
+    "name": "Diagnóstico DGI",
+    "status": "PASS"
+  },
+  {
+    "name": "Calibración",
+    "status": "PASS"
+  }
+]

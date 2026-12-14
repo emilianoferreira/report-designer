@@ -1,3 +1,7 @@
+@use '@angular/cdk' as cdk;
+
+@include cdk.overlay();
+
 /* Global styles for Zureo Report Designer */
 
 *,

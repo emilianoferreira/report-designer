@@ -26,16 +26,21 @@
   <main class="list-content">
     <div class="catalog-body">
       <div class="catalog-toolbar">
-        <nav class="catalog-navigation" aria-label="Catálogos de moldes">
+        <nav #activeCatalogNavigation class="catalog-navigation" aria-label="Catálogos de moldes">
           <a class="catalog-link" routerLink="/templates" [attr.aria-current]="isLabelCatalog ? null : 'page'">Reportes</a>
           <a class="catalog-link" routerLink="/templates/labels" [attr.aria-current]="isLabelCatalog ? 'page' : null">Etiquetas</a>
         </nav>
         @if (isLabelCatalog && canEdit) {
-          <details class="calibration">
+          <details class="calibration" [appFloatingDisclosure]="calibrationPanel">
             <summary class="btn-secondary">Calibración</summary>
-            <div class="calibration-options" role="group" aria-label="Moldes de calibración">
-              @for (calibration of calibrations; track calibration.id) {
-                <a class="btn-secondary" routerLink="/price-labels/new" [queryParams]="{ calibration: calibration.id }">{{ calibration.name }}</a>
+            <div #calibrationPanel class="calibration-options" role="group" aria-label="Moldes de calibración">
+              @for (group of calibrationGroups; track group.name) {
+                <div class="calibration-group" role="group" [attr.aria-label]="group.name">
+                  <p>{{ group.name }}</p>
+                  @for (calibration of group.formats; track calibration.id) {
+                    <a class="btn-secondary" routerLink="/price-labels/new" [queryParams]="{ calibration: calibration.id }">{{ calibration.name }}</a>
+                  }
+                </div>
               }
             </div>
           </details>
@@ -59,7 +64,7 @@
       @if (visibleReports.length || visibleLabels.length) {
         <div class="mold-grid">
           @for (mold of visibleReports; track mold.id) {
-            <article class="mold-card report-card" (dblclick)="openDesigner(mold)">
+            <article class="mold-card report-card" [attr.aria-labelledby]="'report-card-' + mold.id" (dblclick)="openDesigner(mold)">
               <div class="card-header">
                 <span class="card-doctype">{{ getDocTypeLabel(mold.documentType) }}</span>
                 @if (canEdit) { <div class="card-menu">
@@ -77,7 +82,7 @@
                   </button>
                 </div> }
               </div>
-              <h2 class="card-name">{{ mold.name }}</h2>
+              <h2 class="card-name" [id]="'report-card-' + mold.id">{{ mold.name }}</h2>
               @if (mold.template.page; as page) {
                 <p class="card-description">{{ reportPaperSummary(page) }}</p>
               }
@@ -93,9 +98,9 @@
             </article>
           }
           @for (label of visibleLabels; track label.id) {
-            <article class="mold-card">
+            <article class="mold-card" [attr.aria-labelledby]="'label-card-' + label.id">
               <div class="card-header">
-                <span class="card-doctype">Etiqueta</span>
+                <span class="card-doctype">{{ label.calibration ? 'Patrón de calibración' : 'Etiqueta' }}</span>
                 @if (canEdit) {
                   <div class="card-menu">
                     <button class="card-action" title="Duplicar" aria-label="Duplicar etiqueta"
@@ -103,13 +108,13 @@
                       <ng-container *ngTemplateOutlet="duplicateIcon" />
                     </button>
                     <button #deleteLabelButton class="card-action delete" title="Eliminar" aria-label="Eliminar etiqueta"
-                      [disabled]="labelActionPending" (click)="requestLabelDelete(label, deleteLabelButton)">
+                      [attr.aria-disabled]="labelActionPending || null" (click)="requestLabelDelete(label, deleteLabelButton)">
                       <ng-container *ngTemplateOutlet="deleteIcon" />
                     </button>
                   </div>
                 }
               </div>
-              <h2 class="card-name">{{ label.name }}</h2>
+              <h2 class="card-name" [id]="'label-card-' + label.id">{{ label.name }}</h2>
               @if (label.label; as size) {
                 <p class="card-description">{{ size.width }} × {{ size.height }} mm · {{ labelSupports(label) }}</p>
               }
@@ -144,21 +149,25 @@
 
   <!-- Delete Confirmation Modal -->
   @if (confirmDeleteId) {
-    <div class="delete-overlay" (click)="cancelDelete()">
-      <div class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-mold-title"
-        (click)="$event.stopPropagation()" (keydown.escape)="cancelDelete()"
+      <dialog #deleteDialog class="delete-modal" aria-labelledby="delete-mold-title"
+        aria-describedby="delete-mold-name delete-mold-description"
+        (click)="$event.target === deleteDialog && cancelDelete()" (cancel)="cancelDelete($event)"
         (keydown)="cycleDeleteFocus($event, cancelDeleteButton, confirmDeleteButton)">
-        <h3 class="delete-title" id="delete-mold-title">Eliminar molde</h3>
-        @if (labelToDelete) { <p>{{ labelToDelete.name }}</p> }
-        <p class="delete-text">
-          Esta acción eliminará el molde y su diseño de forma permanente. No se puede deshacer.
-        </p>
-        <div class="delete-actions">
-          <button #cancelDeleteButton class="form-btn cancel" [disabled]="labelActionPending" (click)="cancelDelete()">Cancelar</button>
-          <button #confirmDeleteButton class="form-btn danger" [disabled]="labelActionPending" (click)="confirmDelete()">Eliminar</button>
+        <div class="delete-content">
+          <h2 class="delete-title" id="delete-mold-title">Eliminar molde</h2>
+          <p class="delete-name" id="delete-mold-name">{{ deleteMoldName }}</p>
+          <p class="delete-text" id="delete-mold-description">
+            Esta acción eliminará el molde y su diseño de forma permanente. No se puede deshacer.
+          </p>
+          <div class="delete-actions">
+            <button #cancelDeleteButton type="button" class="form-btn cancel" autofocus
+              [attr.aria-disabled]="labelActionPending || null" (click)="cancelDelete()">Cancelar</button>
+            <button #confirmDeleteButton type="button" class="form-btn danger"
+              [attr.aria-disabled]="labelActionPending || null" (click)="confirmDelete()">Eliminar</button>
+          </div>
+          <p class="delete-progress" role="status">{{ labelActionPending ? 'Eliminando molde…' : '' }}</p>
         </div>
-      </div>
-    </div>
+      </dialog>
   }
 </div>
 

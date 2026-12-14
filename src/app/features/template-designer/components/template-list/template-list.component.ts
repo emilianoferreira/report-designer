@@ -15,11 +15,12 @@ import { PriceLabelStorageService } from '../../../price-label-designer/services
 import { isThermalCalibration, labelCalibrations } from '../../../price-label-designer/data/label-calibration';
 import { labelSheetName } from '../../../price-label-designer/utils/label-layout';
 import { reportPaperSummary } from '../../utils/coordinate-utils';
+import { FloatingDisclosureDirective } from '../../../../shared/directives/floating-disclosure.directive';
 
 @Component({
   selector: 'app-template-list',
   standalone: true,
-  imports: [CommonModule, MoldFormComponent, RouterLink],
+  imports: [CommonModule, MoldFormComponent, RouterLink, FloatingDisclosureDirective],
   templateUrl: './template-list.component.html',
   styleUrl: './template-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -30,7 +31,10 @@ export class TemplateListComponent implements OnInit, OnDestroy {
   loading = true;
   catalogPending = false;
   catalogError = '';
-  readonly calibrations = labelCalibrations;
+  readonly calibrationGroups = [
+    { name: 'Hoja A4', formats: labelCalibrations.filter(format => !isThermalCalibration(format.id)) },
+    { name: 'Rollo térmico', formats: labelCalibrations.filter(format => isThermalCalibration(format.id)) }
+  ];
   readonly reportPaperSummary = reportPaperSummary;
   showForm = false;
   editingMold: TemplateMold | null = null;
@@ -39,10 +43,16 @@ export class TemplateListComponent implements OnInit, OnDestroy {
   private reportToDelete?: TemplateMold;
   private metadataRevision?: number;
   labelToDelete?: { name: string; revision: number };
+  get deleteMoldName(): string | undefined {
+    return this.labelToDelete?.name ?? this.reportToDelete?.name;
+  }
   labelActionPending = false;
   labelActionError = '';
-  @ViewChild('cancelDeleteButton') set cancelDeleteButton(button: ElementRef<HTMLButtonElement> | undefined) {
-    button?.nativeElement.focus();
+  @ViewChild('activeCatalogNavigation', { static: true }) private catalogNavigation?: ElementRef<HTMLElement>;
+  private deleteDialog?: HTMLDialogElement;
+  @ViewChild('deleteDialog') set deleteDialogRef(dialog: ElementRef<HTMLDialogElement> | undefined) {
+    this.deleteDialog = dialog?.nativeElement;
+    this.deleteDialog?.showModal();
   }
 
   private sub = new Subscription();
@@ -268,18 +278,27 @@ export class TemplateListComponent implements OnInit, OnDestroy {
     }
   }
 
-  cancelDelete(): void {
+  cancelDelete(event?: Event): void {
+    event?.preventDefault();
     if (this.labelActionPending) return;
+    const stillListed = this.labelToDelete
+      ? this.labels.some(label => label.id === this.confirmDeleteId)
+      : this.molds.some(mold => mold.id === this.confirmDeleteId);
+    this.deleteDialog?.close();
     this.confirmDeleteId = null;
     this.reportToDelete = undefined;
     this.labelToDelete = undefined;
-    if (this.deleteOpener?.isConnected) this.deleteOpener.focus({ preventScroll: true });
+    if (this.deleteOpener) {
+      const target = stillListed && this.deleteOpener.isConnected
+        ? this.deleteOpener
+        : this.catalogNavigation?.nativeElement.querySelector<HTMLElement>('[aria-current="page"]');
+      target?.focus({ preventScroll: true });
+    }
     this.deleteOpener = undefined;
   }
 
   cycleDeleteFocus(event: KeyboardEvent, cancel: HTMLButtonElement, confirm: HTMLButtonElement): void {
     if (event.key !== 'Tab') return;
-    if (this.labelActionPending) { event.preventDefault(); return; }
     if (event.shiftKey && event.target === cancel) {
       event.preventDefault();
       confirm.focus();

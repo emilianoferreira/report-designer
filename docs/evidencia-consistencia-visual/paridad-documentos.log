@@ -1,0 +1,14 @@
+PASS reporte-a4 | HTML idéntico | páginas PDF idénticas en píxeles a 120 ppp: 1
+PASS reporte-ticket | HTML idéntico | páginas PDF idénticas en píxeles a 120 ppp: 1
+PASS etiqueta-a4 | HTML idéntico | páginas PDF idénticas en píxeles a 120 ppp: 1
+PASS etiqueta-termica | HTML idéntico | páginas PDF idénticas en píxeles a 120 ppp: 4
+PASS a4-control | HTML idéntico | páginas PDF idénticas en píxeles a 120 ppp: 1
+PASS a4-grid | HTML idéntico | páginas PDF idénticas en píxeles a 120 ppp: 1
+PASS thermal-50x30 | HTML idéntico | páginas PDF idénticas en píxeles a 120 ppp: 12
+PASS thermal-60x40 | HTML idéntico | páginas PDF idénticas en píxeles a 120 ppp: 12
+PASS Lotes a4 | 1366 px | HTML idéntico
+PASS Lotes termica | 1366 px | HTML idéntico
+PASS Lotes a4 | 1920 px | HTML idéntico
+PASS Lotes termica | 1920 px | HTML idéntico
+PASS Lotes a4 | 2560 px | HTML idéntico
+PASS Lotes termica | 2560 px | HTML idéntico

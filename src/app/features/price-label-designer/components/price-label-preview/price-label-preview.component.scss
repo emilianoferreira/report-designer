@@ -32,9 +32,58 @@
 }
 
 .driver-settings { margin: 8px 12px; font-size: 13px; }
+.calibration-summary {
+  flex-shrink: 0;
+  padding: var(--designer-space-2) var(--designer-space-3);
+  background: var(--designer-info-tint);
+  color: var(--designer-info);
+
+  h2 { margin: 0; font-size: var(--designer-font-control); }
+  p { margin: var(--designer-space-1) 0 0; font-size: var(--designer-font-meta); }
+}
 .output-summary { margin: 0; font-size: var(--designer-font-meta); overflow-wrap: anywhere; }
 .output-status:not(:empty) { padding: 4px 12px; }
-.editor-diagnostics { max-height: 12rem; overflow: auto; flex-shrink: 0; padding: 0 12px; }
+.editor-diagnostics {
+  background: var(--designer-surface);
+  border-bottom: 1px solid var(--designer-border);
+  flex-shrink: 0;
+  padding-inline: var(--designer-space-3);
+  font-size: var(--designer-font-meta);
+
+  summary {
+    padding-block: var(--designer-space-1);
+    font-weight: 600;
+  }
+
+  summary strong {
+    display: inline-block;
+    margin-inline-start: var(--designer-space-1);
+    padding-inline: var(--designer-space-2);
+    border-radius: var(--designer-radius-control);
+    background: var(--designer-warning-tint);
+    color: var(--designer-warning);
+
+    &.has-errors { background: var(--designer-danger-tint); color: var(--designer-danger); }
+  }
+}
+
+.editor-issue-list {
+  max-block-size: min(12rem, 25vh);
+  overflow: auto;
+  padding: var(--designer-space-1);
+}
+
+.preview-issue {
+  padding: var(--designer-space-2);
+  overflow-wrap: anywhere;
+  border-inline-start: 3px solid var(--designer-warning);
+  background: var(--designer-warning-tint);
+  color: var(--designer-warning);
+
+  &.issue-error { @include theme.error-notice; }
+  & + & { margin-block-start: var(--designer-space-1); }
+  p { margin: var(--designer-space-1) 0; }
+}
 
 label {
   display: flex;

@@ -1,0 +1,81 @@
+@use '../../styles/designer-theme' as theme;
+
+:host { display: block; min-inline-size: 0; }
+:host(.regular) { --selector-height: var(--designer-control-default); }
+
+.announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.control {
+  position: relative;
+
+  input {
+    @include theme.field(var(--selector-height, var(--designer-control-compact)));
+    padding: var(--designer-space-1) var(--selector-height, var(--designer-control-compact)) var(--designer-space-1) var(--designer-space-2);
+    text-overflow: ellipsis;
+  }
+}
+
+.toggle {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 1px;
+  inline-size: calc(var(--selector-height, var(--designer-control-compact)) - 2px);
+  border: 0;
+  border-radius: var(--designer-radius-control);
+  background: transparent;
+  color: var(--designer-text);
+  cursor: pointer;
+}
+
+.recovery {
+  @include theme.action(var(--designer-control-compact));
+  @include theme.secondary-action;
+  margin-block-start: var(--designer-space-1);
+}
+
+:is(input, button):focus-visible { @include theme.focus-ring; }
+
+.selector-panel {
+  @include theme.ui-tokens;
+  display: flex;
+  flex-direction: column;
+  inline-size: min(24rem, calc(100vw - 16px));
+  max-inline-size: 100%;
+  min-inline-size: 100%;
+  max-block-size: min(20rem, calc(100vh - 16px));
+  overflow: hidden;
+  border: 1px solid var(--designer-control-border);
+  border-radius: var(--designer-radius-surface);
+  background: var(--designer-surface);
+  box-shadow: var(--designer-shadow-overlay);
+  color: var(--designer-text);
+  font-size: var(--designer-font-control);
+  overflow-wrap: anywhere;
+}
+
+.selector-panel > [role='listbox'] {
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.current, .group-label, .option { padding: var(--designer-space-1) var(--designer-space-2); }
+.current, .group-label { margin: 0; background: var(--designer-background); }
+.selection { max-block-size: 5rem; overflow: auto; }
+.group-label { font-weight: 600; }
+.option { cursor: pointer; }
+.description { display: block; color: var(--designer-muted); font-size: var(--designer-font-meta); }
+.option[aria-disabled='true'] { color: var(--designer-muted); cursor: default; }
+.option[aria-selected='true'] { font-weight: 600; }
+.option.active, .option:not([aria-disabled='true']):hover {
+  background: var(--designer-tint);
+  box-shadow: inset 3px 0 var(--designer-brand);
+}
+.error { color: var(--designer-danger); }

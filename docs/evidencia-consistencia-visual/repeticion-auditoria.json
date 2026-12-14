@@ -1,0 +1,110 @@
+{
+  "sourceCommit": "54666569ca12df054cf18b85df7b752fbdf43513",
+  "auditBase": "2336f116071224be025611d8e4815b4a6618a208",
+  "fiscalReference": "21136e45e25320d106c8ab6b6894adb7ae5ae1a0",
+  "command": "npm.cmd run test:ui -- tmp/ui-auditoria-repro tmp/ui-auditoria-referencia-fiscal",
+  "buildSha256": "92b4753d6eaa7bea9340c1ab19ba1c3d9bfee52bfb9b9661281ac186f1cb4103",
+  "matchesArchivedBuild": true,
+  "matchesArchivedSuiteResults": true,
+  "angular": {
+    "passed": 630,
+    "failed": 1
+  },
+  "suites": [
+    {
+      "name": "build",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "angular",
+      "status": "known-failure",
+      "exitCode": 1
+    },
+    {
+      "name": "catalogos-calibracion",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "selectores",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "lotes-distribucion",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "editores",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "vistas-previas-dgi",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "geometria",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "interacciones",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "bloques-paginas",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "html-pdf",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "fiscal",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "fiscal-guiado",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "fiscal-contenido",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "fiscal-contrato",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "etiquetas",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "lotes-impresion",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "reportes-compatibilidad",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "paridad-fiscal",
+      "status": "pass",
+      "exitCode": 0
+    }
+  ]
+}

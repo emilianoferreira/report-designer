@@ -1,3 +1,6 @@
+import { EditorIconComponent } from '../../../../shared/components/editor-icon.component';
+import { SearchableSelectComponent } from '../../../../shared/components/searchable-select/searchable-select.component';
+import { ElementOptionsPipe } from '../../../../shared/components/element-options.pipe';
 import { templateErrors } from '../../utils/label-validation';
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, Injector, OnDestroy, OnInit, ViewChild, afterNextRender } from '@angular/core';
@@ -45,6 +48,7 @@ interface ToolItem {
   selector: 'app-price-label-designer',
   standalone: true,
   imports: [
+    EditorIconComponent, SearchableSelectComponent, ElementOptionsPipe,
     CommonModule,
     FormsModule,
     PriceLabelCanvasComponent,
@@ -53,7 +57,7 @@ interface ToolItem {
     PriceLabelSetupComponent
   ],
   templateUrl: './price-label-designer.component.html',
-  styleUrl: './price-label-designer.component.scss'
+  styleUrls: ['../../../../shared/styles/designer-editor-controls.scss', './price-label-designer.component.scss']
 })
 export class PriceLabelDesignerComponent implements OnInit, OnDestroy {
   @ViewChild(PriceLabelCanvasComponent) canvas?: PriceLabelCanvasComponent;
