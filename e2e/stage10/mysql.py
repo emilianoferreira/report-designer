@@ -1,4 +1,5 @@
 """Local-only G6 rehearsal. All projects, networks and credentials are freshly generated."""
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -21,6 +22,19 @@ env = dict(os.environ, IMAGE_PREFIX=project, RELEASE_TAG="candidate", PUBLIC_HOS
            PREPRODUCTION_BIND="127.0.0.1", MAINTENANCE_MODE="0")
 env["G6_PORT"] = "18861"
 
+# Optional isolated range for hosts with exhausted Docker address pools.
+pool = os.getenv("G6_TEST_SUBNET")
+if pool:
+    network = ipaddress.IPv4Network(pool)
+    if not network.is_private or network.prefixlen != 24:
+        raise ValueError("G6_TEST_SUBNET requires an unused private /24")
+    ranges = network.subnets(new_prefix=28)
+    for side in (source, target):
+        for suffix, names in [("", ["data"]), ("web", ["front", "application"] +
+                              (["advice"] if side == source else []))]:
+            (work / (side.name + suffix + ".json")).write_text(json.dumps({"networks": {
+                name: {"ipam": {"config": [{"subnet": str(next(ranges))}]}} for name in names}}))
+
 
 def run(*cmd, **kwargs):
     return sp.run(cmd, check=True, text=True, stdout=sp.PIPE, **kwargs).stdout.strip()
@@ -42,6 +56,8 @@ def compose(side, *args, web=False, **kwargs):
         name += "web"
     else:
         files += ["-f", "deployment/development.compose.yaml"]
+    if pool:
+        files += ["-f", work / (side.name + ("web" if web else "") + ".json")]
     offset = 0 if side == source else 2
     variables = dict(env, SECRETS_DIR=str(side), TLS_KEY_FILE=str(side / "localhost.key"),
                      TLS_CERT_FILE=str(side / "localhost.pem"), HTTPS_PORT=str(18861 + offset),
