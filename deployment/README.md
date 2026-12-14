@@ -1,8 +1,10 @@
+> **Histórico.** Para Angular, ASP.NET Core y MySQL consultar [Docker G5](G5.md). Esta guía conserva los perfiles anteriores.
+
 # Preparación y validación Docker — etapas 6 a 10
 
 **Etapa 10:** [producción controlada](PRODUCTION.md) y [ficha final pendiente](production.review.json). El perfil exige imágenes revisadas y permite pausar escrituras; las herramientas respaldan por streaming cifrado y verifican restauración en una base nueva. `npm run test:release` ensaya la recuperación con datos sintéticos y el workflow manual usa esa suite. No se ejecutó ni se respaldó producción.
 
-**Etapa 9:** el [procedimiento de preproducción](PREPRODUCTION.md) configura un gateway HTTPS con `preproduction.compose.yaml`, una base separada y retorno a NestJS. `npm run test:preproduction` sigue disponible para [la aceptación HTTPS aislada](../e2e/stage9/README.md), con confianza real de certificados y cookies Secure. El workflow manual usa ahora la suite de etapa 10. No se ha desplegado en producción.
+**Etapa 9:** el [procedimiento de preproducción](PREPRODUCTION.md) configura un gateway HTTPS con `legacy.preproduction.compose.yaml`, una base separada y retorno a NestJS. `npm run test:preproduction` sigue disponible para [la aceptación HTTPS aislada](../e2e/stage9/README.md), con confianza real de certificados y cookies Secure. El workflow manual usa ahora la suite de etapa 10. No se ha desplegado en producción.
 
 **Etapa 8:** ambas APIs requieren las nuevas tablas de autenticación y aplican autorización por empresa. Consultar [migración, aprovisionamiento y aceptación aislada](../e2e/stage8/README.md). Aplicar únicamente `004-auth.sql` como cambio aditivo y aprovisionar usuarios antes de habilitar acceso; no ejecutar seed/reset sobre una base utilizada. Las instrucciones de versiones anteriores conservadas más abajo son evidencia histórica. Los alias de pruebas ejecutan ahora la suite Docker autenticada de etapa 8.
 
@@ -23,9 +25,9 @@ Navegador → gateway HTTPS/autenticación → Nginx + Angular
 | `web.Dockerfile` | npm ci + Angular production; runtime Nginx sin Node/dev server |
 | `api-dotnet.Dockerfile` | Restore con lock + publish Release; runtime ASP.NET Core Production con usuario app |
 | `api-nestjs.Dockerfile` | Nest compilado; runtime Node sin dependencias dev, usuario node |
-| `compose.yaml` | Tres servicios, healthchecks, logs acotados, secretos en archivos y API_UPSTREAM reversible |
+| `legacy.compose.yaml` | Tres servicios, healthchecks, logs acotados, secretos en archivos y API_UPSTREAM reversible |
 | `nginx/default.conf.template` | SPA, caché de chunks, index sin caché, /api sin reintentos y readiness del backend elegido |
-| `production.env.example` | Configuración pública de host, imágenes y base, sin credenciales |
+| `legacy.production.env.example` | Configuración pública de host, imágenes y base, sin credenciales |
 | `secrets.example/` | Formato de archivos privados que deben crearse fuera de Git |
 | `edge-nginx.conf.example` | Ejemplo de gateway HTTPS y autenticación HTTP del host |
 | `../.github/workflows/production-package.yml` | Workflow manual de imágenes, TLS, contratos/editor y retorno sobre PostgreSQL aislado |
@@ -37,7 +39,7 @@ El contexto Docker excluye .env, secretos, claves, node_modules, resultados y bi
 Los comandos de arranque de esta guía son para una ejecución futura aprobada. Desde la raíz del repositorio:
 
 ```sh
-cp deployment/production.env.example deployment/production.env
+cp deployment/legacy.production.env.example deployment/production.env
 mkdir -p deployment/secrets
 cp deployment/secrets.example/ConnectionStrings__Postgres.example deployment/secrets/ConnectionStrings__Postgres
 cp deployment/secrets.example/DB_PASSWORD.example deployment/secrets/DB_PASSWORD
@@ -61,8 +63,8 @@ No hay servicio PostgreSQL, volumen de datos, migración, seed ni db:reset en Co
 ## Validar y construir, sin arrancar la aplicación
 
 ```sh
-docker compose --env-file deployment/production.env -f deployment/compose.yaml config --quiet
-docker compose --env-file deployment/production.env -f deployment/compose.yaml build --pull
+docker compose --env-file deployment/production.env -f deployment/legacy.compose.yaml config --quiet
+docker compose --env-file deployment/production.env -f deployment/legacy.compose.yaml build --pull
 ```
 
 Estos comandos validan y construyen; no ejecutan `up`. La salida de `config` sin `--quiet` contiene configuración y rutas de secretos, pero no debe usarse para publicar valores privados. Conservar el SHA, lockfiles, digests de imágenes, configuración pública y evidencia de pruebas de cada release. Para transportar imágenes a otro host, usar un registro propio o docker save/load según el procedimiento del equipo; este paquete no hace push ni contiene credenciales de registro.
@@ -78,8 +80,8 @@ Para una base existente, acordar un respaldo consistente con su administrador an
 Una vez revisados los artefactos y completada la configuración, el operador podrá arrancar:
 
 ```sh
-docker compose --env-file deployment/production.env -f deployment/compose.yaml up -d --no-build
-docker compose --env-file deployment/production.env -f deployment/compose.yaml ps
+docker compose --env-file deployment/production.env -f deployment/legacy.compose.yaml up -d --no-build
+docker compose --env-file deployment/production.env -f deployment/legacy.compose.yaml ps
 curl --fail http://127.0.0.1:8080/health/live
 curl --fail http://127.0.0.1:8080/health/ready
 ```
@@ -97,7 +99,7 @@ Nginx conserva estados/cuerpos de /api y no convierte errores en index.html. No 
 3. Recrear solo el proxy con la misma imagen:
 
 ```sh
-docker compose --env-file deployment/production.env -f deployment/compose.yaml up -d --no-build --no-deps --force-recreate web
+docker compose --env-file deployment/production.env -f deployment/legacy.compose.yaml up -d --no-build --no-deps --force-recreate web
 curl --fail http://127.0.0.1:8080/health/ready
 ```
 

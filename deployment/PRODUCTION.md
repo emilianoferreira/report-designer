@@ -1,3 +1,5 @@
+> **Histórico.** Para Angular, ASP.NET Core y MySQL consultar [Docker G5](G5.md). Esta guía conserva los perfiles anteriores.
+
 # Producción controlada — etapa 10, pendiente de revisión
 
 Este paquete **prepara** el despliegue; no lo ejecuta. No se conectó una base real, no se tomó un respaldo de producción ni se cambió tráfico. El ensayo usa datos sintéticos en un proyecto Docker y restaura en una base nueva. Servidor, DNS, credenciales, imágenes publicadas y destino de respaldo reales deben revisarse antes de ejecutar los pasos operativos.
@@ -24,11 +26,11 @@ Este comando es offline: lista campos pendientes y fases, no conecta PostgreSQL,
 | Restauración | Destino aislado, rol administrativo, disponibilidad de extensiones/locales y evidencia del ensayo |
 | Operación | Ventana, responsables, procedimiento de pausa/drenaje de **todos** los escritores, RPO/RTO y criterios de retorno |
 
-Después de la revisión, completar `deployment/release.env` a partir de [release.env.example](release.env.example). Está ignorado por Git. Conservar la ficha pública revisada y los hashes de la evidencia; no incluir contraseñas, claves privadas, passfiles o dumps en el repositorio. La copia local editable de la ficha puede llamarse production.review.local.json, también ignorada.
+Después de la revisión, completar `deployment/release.env` a partir de [legacy.release.env.example](legacy.release.env.example). Está ignorado por Git. Conservar la ficha pública revisada y los hashes de la evidencia; no incluir contraseñas, claves privadas, passfiles o dumps en el repositorio. La copia local editable de la ficha puede llamarse production.review.local.json, también ignorada.
 
 ## Perfil de release
 
-`compose.yaml` + `production.compose.yaml` mantienen PostgreSQL externo, fuerzan cookies Secure y retiran los puertos públicos de web/APIs. El gateway reutiliza TLS/DNS/proxy de la etapa 9. Los campos de imagen son obligatorios y el overlay elimina sus builds; la ejecución propuesta utiliza --no-build --pull never.
+`legacy.compose.yaml` + `legacy.production.compose.yaml` mantienen PostgreSQL externo, fuerzan cookies Secure y retiran los puertos públicos de web/APIs. El gateway reutiliza TLS/DNS/proxy de la etapa 9. Los campos de imagen son obligatorios y el overlay elimina sus builds; la ejecución propuesta utiliza --no-build --pull never.
 
 El estado inicial es NestJS autenticado y MAINTENANCE_MODE=1. Este modo permite GET/HEAD/OPTIONS, pero rechaza mutaciones con 503 antes de llegar al backend, con no-store/Retry-After. Solo el valor explícito 0 abre escrituras; valores inválidos cierran el acceso. No congela procesos externos, trabajos SQL, conexiones directas ni el gateway anterior: el procedimiento de drenaje debe cubrirlos por separado. Recrear el gateway carga el cambio y puede interrumpir conexiones; esperar el fin de las escrituras y revisar resultados ambiguos, sin reintentos automáticos.
 
@@ -76,9 +78,9 @@ El respaldo puede tomarse con un rol de lectura completo; la validación requier
 5. Con configuración ya aprobada, validar Compose, disponer de imágenes por digest y arrancar en mantenimiento sobre NestJS. Las órdenes siguientes son un procedimiento futuro, no se ejecutaron contra producción:
 
 ```sh
-docker compose -p report-designer-production --env-file deployment/release.env -f deployment/compose.yaml -f deployment/production.compose.yaml config --quiet
-docker compose -p report-designer-production --env-file deployment/release.env -f deployment/compose.yaml -f deployment/production.compose.yaml pull
-docker compose -p report-designer-production --env-file deployment/release.env -f deployment/compose.yaml -f deployment/production.compose.yaml up -d --no-build --pull never --wait
+docker compose -p report-designer-production --env-file deployment/release.env -f deployment/legacy.compose.yaml -f deployment/legacy.production.compose.yaml config --quiet
+docker compose -p report-designer-production --env-file deployment/release.env -f deployment/legacy.compose.yaml -f deployment/legacy.production.compose.yaml pull
+docker compose -p report-designer-production --env-file deployment/release.env -f deployment/legacy.compose.yaml -f deployment/legacy.production.compose.yaml up -d --no-build --pull never --wait
 ```
 
 6. Validar salud/HTTPS, 401 sin sesión y rechazo de escrituras en mantenimiento. Limitar el acceso a operadores mientras se prepara la aceptación; no confundir healthy con aceptación funcional.

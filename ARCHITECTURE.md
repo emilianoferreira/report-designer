@@ -91,7 +91,7 @@ La [etapa 7](e2e/stage7/README.md) construye y ejecuta esas imágenes con Docker
 | Proxy dev → API .NET | [`proxy.conf.cjs`](./proxy.conf.cjs) | `/api` → `127.0.0.1:5080` o ASPNETCORE_API_URL |
 | Proxy de retorno NestJS | [`proxy.nestjs.conf.cjs`](./proxy.nestjs.conf.cjs) | Perfil nestjs → `127.0.0.1:3000` o NESTJS_API_URL |
 | API ASP.NET Core | [`backend-dotnet/README.md`](./backend-dotnet/README.md) | Mapa de capas, controladores, persistencia y pruebas de paridad |
-| Producción | [`deployment/compose.yaml`](./deployment/compose.yaml) | Angular/Nginx, .NET, NestJS y secretos; base externa |
+| Docker G5 | [Perfiles](./deployment/G5.md) | Angular/Nginx, ASP.NET Core y MySQL local o externo. Gateway HTTPS con MySQL externo |
 | Proxy de producción | [`deployment/nginx/default.conf.template`](./deployment/nginx/default.conf.template) | /api, SPA, caché, readiness y retorno por API_UPSTREAM |
 
 **Backend NestJS conservado para retorno**

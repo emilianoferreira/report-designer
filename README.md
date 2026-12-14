@@ -42,7 +42,7 @@ El arrastre y el redimensionado utilizan eventos nativos del mouse (`mousedown`,
 
 - Node.js 22.15.0 o posterior de la serie 22 y npm. La guarda de `test:mysql` requiere [module.registerHooks](https://nodejs.org/download/release/v22.15.0/docs/api/module.html#moduleregisterhooksoptions).
 - .NET SDK 10 para el backend predeterminado.
-- Docker Compose para el laboratorio MySQL. Las comparaciones históricas y el despliegue anterior aún utilizan PostgreSQL.
+- Docker Compose para el laboratorio MySQL y el [entorno completo G5](deployment/G5.md). Las comparaciones históricas y el despliegue anterior aún utilizan PostgreSQL.
 - Google Chrome para las regresiones del diseñador de etiquetas. También se puede indicar un navegador Chromium mediante `CHROME_BIN`.
 - Docker y Linux o WSL para las suites de integración que los requieren.
 
