@@ -120,6 +120,7 @@ export async function checkGuidedEFacturaA4(page, origin) {
   assert.notEqual(copy.id, guided.id);
   await expect(page).toHaveURL(origin + '/designer/' + copy.id);
   await expect(scenario).toHaveValue('fiscal-single');
+  await page.getByRole('button', { name: 'Control DGI', exact: true }).click();
   const seal = template.sections.footer.elements.find(element => element.type === 'qrCode');
   await page.locator(`[data-element-id="${seal.id}"]`).click();
   await page.keyboard.press('Delete');
