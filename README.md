@@ -1,101 +1,96 @@
 # Report Designer
 
-Aplicación para diseñar plantillas de impresión de reportes, comprobantes y etiquetas de productos. Permite editar elementos visualmente, previsualizar el resultado con datos de ejemplo y exportar las plantillas.
+Editor web para crear, guardar y reutilizar moldes de reportes, comprobantes y etiquetas. Cada persona inicia sesión y trabaja con los permisos de la empresa activa.
 
-## Funcionalidades
+- **Reportes y comprobantes.** Diseños A4 y ticket de 80 mm, campos de datos, imágenes, códigos de barras y QR, controles DGI y asistencia fiscal opcional con IA.
+- **Etiquetas y lotes.** Medidas en milímetros, grilla, precios, copias por artículo, paginación y calibración. El perfil Docker de desarrollo usa datos Demo para Lotes. La integración comercial permanece deshabilitada en producción.
+- **Salida.** Vista previa, impresión y exportación de HTML y JSON.
 
-### Diseñador de reportes
+## Arquitectura
 
-- Plantillas para documentos de hoja completa y tickets.
-- Elementos de texto, campos de datos, imágenes, formas, códigos de barras y QR.
-- Paneles de herramientas y propiedades, selección múltiple y ayudas de alineación.
-- Vista previa y exportación de HTML y JSON.
+```mermaid
+flowchart LR
+    U["Navegador · Angular 18"] -->|HTTPS| G["Nginx · gateway TLS"]
+    G --> W["Nginx · web"]
+    U -->|HTTP local en Docker| W
+    W -->|"/api y /health/ready"| A["ASP.NET Core 10"]
+    A -->|"Entity Framework Core y MySQL Connector/NET · TLS"| D[("MySQL 8.4")]
+    A -.->|"HTTPS opcional"| I["Asistencia fiscal · OpenAI"]
+```
 
-### Diseñador de etiquetas
+Nginx sirve Angular y reenvía las peticiones a la API. Docker aloja MySQL en desarrollo. En producción la base es externa y solo el gateway publica puertos. Al ejecutar Angular fuera de Docker, el [proxy local](proxy.conf.cjs) dirige `/api` a la API en el puerto 5080.
 
-- Interfaz consistente con el diseñador de reportes y paneles laterales plegables.
-- Configuración de tamaño, márgenes, filas, columnas y separaciones en milímetros.
-- Texto, precios, imágenes y códigos de barras reales en el lienzo.
-- Propiedades organizadas en General, Estilo y Datos.
-- Deshacer y rehacer, con un paso por arrastre o redimensionado.
-- Reglas, grilla y ajuste a bordes y centros de otros elementos.
-- Validación de dimensiones, paginación y copias por artículo.
-- Protección de cambios pendientes y conservación de ediciones durante el guardado.
-- Impresión desde la vista previa y exportación de HTML y JSON.
+**Componentes legacy.** NestJS y TypeORM siguen disponibles hasta G7. PostgreSQL queda pendiente de retirada en G8. El desarrollo habitual usa ASP.NET Core y MySQL.
 
-Las vistas previas utilizan datos de ejemplo. La aplicación requiere una API configurada y una sesión autenticada para acceder a los diseñadores y guardar plantillas; no ofrece persistencia alternativa en localStorage.
+## Elegir un entorno
 
-## Tecnologías
+Ejecutar desde la raíz de un clon Git. Los dos entornos tienen datos y credenciales independientes.
 
-| Área | Tecnologías |
-|---|---|
-| Interfaz | Angular, TypeScript y RxJS |
-| Backend predeterminado | ASP.NET Core 10 y Entity Framework Core |
-| Backend alternativo | NestJS y TypeORM |
-| Base de datos local | MySQL 8.4 |
-| Códigos gráficos | JsBarcode y QRCode |
-| Pruebas | Playwright, Karma/Jasmine y Jest/Supertest |
+| Entorno | Requisitos |
+| --- | --- |
+| Desarrollo local y depuración | Node.js 22 desde 22.15.0 con npm, SDK .NET 10 y Docker con Compose v2 para MySQL. En Windows, WSL con Ubuntu. Para depurar, VS Code con la extensión C# y Chrome. |
+| Aplicación completa en Docker | Linux o WSL, Docker con Compose v2 compatible con `!override`, Git, Python 3 y OpenSSL. Las imágenes incluyen Node y .NET. |
 
-El arrastre y el redimensionado utilizan eventos nativos del mouse (`mousedown`, `mousemove` y `mouseup`). RxJS se utiliza para distribuir los cambios de estado entre componentes y gestionar las respuestas HTTP.
-
-## Requisitos de desarrollo
-
-- Node.js 22.15.0 o posterior de la serie 22 y npm. La guarda de `test:mysql` requiere [module.registerHooks](https://nodejs.org/download/release/v22.15.0/docs/api/module.html#moduleregisterhooksoptions).
-- .NET SDK 10 para el backend predeterminado.
-- Docker Compose para el laboratorio MySQL y el [entorno completo G5](deployment/G5.md). Las comparaciones históricas y el despliegue anterior aún utilizan PostgreSQL.
-- Google Chrome para las regresiones del diseñador de etiquetas. También se puede indicar un navegador Chromium mediante `CHROME_BIN`.
-- Docker y Linux o WSL para las suites de integración que los requieren.
-
-## Instalación y ejecución local
-
-Desde la carpeta del repositorio, instalar las dependencias del frontend:
+### Desarrollo local con el laboratorio de estudio
 
 ```sh
 npm ci
-```
-
-Restaurar las dependencias del backend predeterminado:
-
-```sh
 dotnet restore backend-dotnet/ReportDesigner.slnx --locked-mode
 ```
 
-En Windows, mantener `npm run study:hold` en otra terminal. Para una instalación nueva ejecutar `npm run study:setup`. Si ya existe el [laboratorio MySQL](docs/study-lab.md), usar `npm run study:up`. La cuenta de estudio se guarda en `.local/study/credentials.txt`. Conservar esa carpeta privada y el volumen.
+1. En Windows, mantener `npm run study:hold` abierto en otra terminal durante la sesión.
+2. Para un laboratorio nuevo ejecutar `npm run study:setup`. Si ya existe, usar `npm run study:up`. Comprobar con `npm run study:status`.
+3. Ejecutar `npm run server` y, en otra terminal, `npm start`. Abrir [Angular local](http://localhost:4200) y usar la cuenta de `.local/study/credentials.txt`. La [salud de la API](http://127.0.0.1:5080/health/ready) debe responder 200.
+4. Para detener, cerrar Angular y la API con Ctrl+C, ejecutar `npm run study:stop` y terminar el proceso de `study:hold`. Conservar `.local/study` y el volumen.
 
-MySQL es el proveedor predeterminado. Para una base propia, ver la [guía del backend](backend-dotnet/README.md). No hace falta instalar dependencias de `server/` para el desarrollo habitual.
+**Depuración en VS Code.** Con MySQL activo, abrir la raíz del repositorio y elegir **Estudio .NET + MySQL** en **Ejecutar y depurar**. Pulsar F5 para compilar e iniciar la API con `.local/study/api.env`. Para el frontend usar el perfil **ng serve**. Los perfiles de [launch.json](.vscode/launch.json) sustituyen los arranques por consola de cada servicio. Colocar puntos de interrupción y detener la depuración con Mayús+F5 antes de parar MySQL.
 
-Iniciar la API y el frontend en terminales separadas:
+### Aplicación completa en Docker
 
-```sh
-# Terminal 1, API o perfil F5 «Estudio .NET + MySQL»
-npm run server
+En Bash, preparar las variables y la función para esta terminal. Usar una carpeta privada nueva en Linux para la primera instalación.
+
+```bash
+export PUBLIC_HOST=localhost RELEASE_TAG=$(git rev-parse --short HEAD)
+export SECRETS_DIR="$HOME/designer-dev-private"
+dev() {
+  docker compose --env-file /dev/null -p designer-dev -f deployment/compose.yaml \
+    -f deployment/development.compose.yaml "$@"
+}
 ```
 
-```sh
-# Terminal 2: frontend
-npm start
+Solo la primera vez, generar credenciales, compilar y crear la cuenta de prueba.
+
+```bash
+python3 deployment/init-dev.py "$SECRETS_DIR"
+dev --profile tools build
+dev up -d --wait --no-build
+dev run --rm --no-deps -T provision < "$SECRETS_DIR/user.json"
 ```
 
-Abrir la dirección local que indique Angular e iniciar sesión con la cuenta configurada. Al terminar, detener la API y ejecutar `npm run study:stop` antes de cerrar la terminal de WSL.
+Abrir [la aplicación en Docker](http://localhost:8080) con las credenciales de `$SECRETS_DIR/user.json`. Usar `dev ps` para ver el estado y `dev stop` para detener. En otra sesión, repetir el bloque de variables y función, y ejecutar `dev up -d --wait --no-build`. Tras cambiar de revisión, volver a compilar antes de iniciar. No repetir el alta ni compartir los secretos.
 
-Para trabajar con el backend alternativo, instalar sus dependencias con `npm ci --prefix server`, configurar su entorno local e iniciar `npm run server:nestjs` y `npm run start:nestjs` en terminales separadas. Reiniciar el frontend al cambiar de perfil.
+## Pruebas
 
-## Verificación
+Con Node y las dependencias de `npm ci` instaladas, elegir el control según el cambio.
 
 | Comando | Alcance |
-|---|---|
-| `npm run build` | Compilación del frontend |
-| `npm run test:mysql` | A4–A6 y Lotes Demo en contenedores aislados, con [compilaciones previas](e2e/mysql-a5/README.md) |
-| `npm test` | Pruebas unitarias del frontend |
-| `npm run test:price-labels` | Compilación y regresiones de etiquetas en navegador |
-| `npm run test:backend` | Pruebas del backend alternativo; requiere su entorno de pruebas |
-| `npm run test:security` | Integración autenticada en un entorno aislado; requiere Docker y Linux/WSL |
+| --- | --- |
+| `npm run build` | Compila Angular. |
+| `npm test` | Pruebas unitarias en Chrome. Ctrl+C termina el modo interactivo. |
+| `npm run test:mysql` | Persistencia, seguridad, diseñador y Lotes Demo. Revisar las [compilaciones previas](e2e/mysql-a5/README.md). |
+| `npm run test:preproduction` | Ensayo Docker aislado con HTTPS y recreación de servicios. Ver [requisitos G5](deployment/G5.md). |
+| `npm run test:release` | Respaldo, restauración y retorno de versión con datos sintéticos. Ver [requisitos G6](deployment/G6.md). |
 
-Las regresiones de etiquetas sirven la aplicación compilada desde archivos locales y simulan la API en memoria. Verifican edición, historial, atajos, alineación, guardado, códigos de barras y paginación PDF. No requieren credenciales ni conexión a una base de datos y no sustituyen las pruebas con una impresora física o un backend real.
+Siguen abiertas las [incidencias G1-01, G1-02 y G1-03](docs/consolidacion/g1-linea-base.md) sobre superposición, alta intermitente de moldes y visibilidad en la copia histórica.
 
-Ver [instrucciones de las pruebas de etiquetas](e2e/price-labels/README.md).
+## Guías
 
-## Atajos del diseñador de etiquetas
+- [Laboratorio de estudio](docs/study-lab.md) y [ejercicios de Docker](docs/docker-learning/01-exercises.md)
+- [Infraestructura Docker y HTTPS](deployment/G5.md) y [respaldo y recuperación](deployment/G6.md)
+- [Backend .NET](backend-dotnet/README.md) y [pruebas de etiquetas](e2e/price-labels/README.md)
+
+<details>
+<summary>Atajos del diseñador de etiquetas</summary>
 
 | Acción | Atajo |
 |---|---|
@@ -110,21 +105,4 @@ Ver [instrucciones de las pruebas de etiquetas](e2e/price-labels/README.md).
 
 Al escribir en un campo se conservan sus atajos de edición. El historial se mantiene durante la sesión del documento y se reinicia al crear o abrir otra plantilla. Grilla, ajuste a grilla y ajuste a elementos se pueden activar de forma independiente.
 
-## Organización del código
-
-- `src/app/features/template-designer/`: diseñador de reportes.
-- `src/app/features/price-label-designer/`: diseñador de etiquetas.
-- `src/app/shared/`: recursos visuales compartidos.
-- `src/app/core/`: modelos y autenticación.
-- `backend-dotnet/`: backend predeterminado.
-- `server/`: backend alternativo.
-- `database/`: scripts de esquema y datos de ejemplo.
-- `e2e/`: pruebas de navegador e integración.
-
-Consultar [ARCHITECTURE.md](ARCHITECTURE.md) para navegar por los componentes y servicios.
-
-## Configuración y datos
-
-Mantener contraseñas, tokens, certificados, archivos de entorno y copias de bases de datos fuera del control de versiones. Usar datos ficticios en ejemplos, pruebas y capturas compartidas.
-
-La configuración de despliegue y la evaluación de seguridad corresponden a cada entorno. Este README describe el uso y desarrollo del proyecto; no acredita que una instalación esté preparada para producción.
+</details>
