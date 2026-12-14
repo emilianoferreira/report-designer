@@ -1,0 +1,1477 @@
+{
+  "tables": {
+    "companies": [
+      {
+        "id": "c1000000-0000-0000-0000-000000000001",
+        "nombre": "Soluciones Tech S.A.",
+        "nombre_comercial": "SolTech",
+        "rut": "21-654321-0001",
+        "direccion": "Bulevar Artigas 1250",
+        "ciudad": "Montevideo",
+        "telefono": "(02) 123-4567",
+        "email": "info@soltech.com.uy",
+        "logo_url": null,
+        "parametros": "{\"EFA_Emisor_RUT\": \"21-654321-0001\", \"EFA_Resolucion\": \"Res. DGI 1234/2025\", \"EFA_Emisor_Ciudad\": \"Montevideo\", \"EFA_Emisor_Nombre\": \"Soluciones Tech S.A.\", \"EFA_Emisor_Direccion\": \"Bulevar Artigas 1250\", \"EFA_Emisor_NComercial\": \"SolTech\"}",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490",
+        "updated_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "c1000000-0000-0000-0000-000000000002",
+        "nombre": "Distribuidora del Este S.R.L.",
+        "nombre_comercial": "DistEste",
+        "rut": "21-987654-0002",
+        "direccion": "Av. Italia 3456",
+        "ciudad": "Maldonado",
+        "telefono": "(042) 22-3344",
+        "email": "ventas@disteste.com.uy",
+        "logo_url": null,
+        "parametros": "{\"EFA_Emisor_RUT\": \"21-987654-0002\", \"EFA_Resolucion\": \"\", \"EFA_Emisor_Ciudad\": \"Maldonado\", \"EFA_Emisor_Nombre\": \"Distribuidora del Este S.R.L.\", \"EFA_Emisor_Direccion\": \"Av. Italia 3456\", \"EFA_Emisor_NComercial\": \"DistEste\"}",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490",
+        "updated_at": "2026-12-14 06:59:55.432490"
+      }
+    ],
+    "branches": [
+      {
+        "id": "b1000000-0000-0000-0000-000000000001",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "nombre": "Casa Central",
+        "direccion": "Bulevar Artigas 1250",
+        "telefono": null,
+        "es_principal": "1",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "b1000000-0000-0000-0000-000000000002",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "nombre": "Sucursal Pocitos",
+        "direccion": "Av. Brasil 2890",
+        "telefono": null,
+        "es_principal": "0",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "b1000000-0000-0000-0000-000000000003",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "nombre": "Casa Central",
+        "direccion": "Av. Italia 3456",
+        "telefono": null,
+        "es_principal": "1",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "d1000000-0000-0000-0000-000000000001",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "guardar_como": "Juan Pérez",
+        "rut": "1.234.567-8",
+        "direccion": "Colonia 1234 Apto 5",
+        "ciudad": "Montevideo",
+        "telefono": null,
+        "email": null,
+        "tipo": "cliente",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "d1000000-0000-0000-0000-000000000002",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "guardar_como": "María García S.A.",
+        "rut": "21-111222-0005",
+        "direccion": "Rambla Wilson 800",
+        "ciudad": "Montevideo",
+        "telefono": null,
+        "email": null,
+        "tipo": "cliente",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "d1000000-0000-0000-0000-000000000003",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "guardar_como": "Importadora Norte",
+        "rut": "21-333444-0008",
+        "direccion": "Ruta 5 km 510",
+        "ciudad": "Rivera",
+        "telefono": null,
+        "email": null,
+        "tipo": "cliente",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "d1000000-0000-0000-0000-000000000004",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "guardar_como": "Consumidor Final",
+        "rut": "",
+        "direccion": "",
+        "ciudad": "",
+        "telefono": null,
+        "email": null,
+        "tipo": "cliente",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "d1000000-0000-0000-0000-000000000005",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "guardar_como": "Hotel Playa Brava",
+        "rut": "21-555666-0010",
+        "direccion": "Parada 10 Playa Brava",
+        "ciudad": "Punta del Este",
+        "telefono": null,
+        "email": null,
+        "tipo": "cliente",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "d1000000-0000-0000-0000-000000000006",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "guardar_como": "Restaurante El Mar",
+        "rut": "21-777888-0011",
+        "direccion": "Puerto de Punta del Este",
+        "ciudad": "Maldonado",
+        "telefono": null,
+        "email": null,
+        "tipo": "cliente",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      }
+    ],
+    "currencies": [
+      {
+        "id": "a1000000-0000-0000-0000-000000000001",
+        "iso4217": "UYU",
+        "simbolo": "$",
+        "nombre": "Peso Uruguayo",
+        "decimales": "2"
+      },
+      {
+        "id": "a1000000-0000-0000-0000-000000000002",
+        "iso4217": "USD",
+        "simbolo": "US$",
+        "nombre": "Dólar Americano",
+        "decimales": "2"
+      },
+      {
+        "id": "a1000000-0000-0000-0000-000000000003",
+        "iso4217": "EUR",
+        "simbolo": "€",
+        "nombre": "Euro",
+        "decimales": "2"
+      }
+    ],
+    "invoice_types": [
+      {
+        "id": "e1000000-0000-0000-0000-000000000001",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "nombre": "Venta Contado",
+        "codigo": "VC",
+        "opera_contado": "1",
+        "es_cfe": "0",
+        "activo": "1"
+      },
+      {
+        "id": "e1000000-0000-0000-0000-000000000002",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "nombre": "Venta Crédito",
+        "codigo": "VCR",
+        "opera_contado": "0",
+        "es_cfe": "0",
+        "activo": "1"
+      },
+      {
+        "id": "e1000000-0000-0000-0000-000000000003",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "nombre": "e-Factura",
+        "codigo": "EF",
+        "opera_contado": "1",
+        "es_cfe": "1",
+        "activo": "1"
+      },
+      {
+        "id": "e1000000-0000-0000-0000-000000000004",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "nombre": "Venta Contado",
+        "codigo": "VC",
+        "opera_contado": "1",
+        "es_cfe": "0",
+        "activo": "1"
+      },
+      {
+        "id": "e1000000-0000-0000-0000-000000000005",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "nombre": "e-Ticket",
+        "codigo": "ET",
+        "opera_contado": "1",
+        "es_cfe": "1",
+        "activo": "1"
+      }
+    ],
+    "articles": [
+      {
+        "id": "aa000000-0000-0000-0000-000000000001",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "codigo": "NB-001",
+        "nombre": "Notebook Lenovo ThinkPad",
+        "precio": "45000.00",
+        "precio_neto": "36885.25",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000002",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "codigo": "MO-001",
+        "nombre": "Monitor 27\" Samsung 4K",
+        "precio": "18500.00",
+        "precio_neto": "15163.93",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000003",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "codigo": "TE-001",
+        "nombre": "Teclado mecánico Logitech",
+        "precio": "4200.00",
+        "precio_neto": "3442.62",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000004",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "codigo": "MU-001",
+        "nombre": "Mouse inalámbrico",
+        "precio": "1800.00",
+        "precio_neto": "1475.41",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000005",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "codigo": "SV-001",
+        "nombre": "Servicio Consultoría (hora)",
+        "precio": "3500.00",
+        "precio_neto": "2868.85",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000006",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "codigo": "LI-001",
+        "nombre": "Licencia Software Anual",
+        "precio": "9600.00",
+        "precio_neto": "7868.85",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000007",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "codigo": "CA-001",
+        "nombre": "Cable HDMI 2m",
+        "precio": "350.00",
+        "precio_neto": "286.89",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000008",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "codigo": "WC-001",
+        "nombre": "Webcam HD 1080p",
+        "precio": "2800.00",
+        "precio_neto": "2295.08",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000010",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "codigo": "BEB-001",
+        "nombre": "Agua mineral 1.5L",
+        "precio": "65.00",
+        "precio_neto": "53.28",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000011",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "codigo": "BEB-002",
+        "nombre": "Refresco Cola 2L",
+        "precio": "120.00",
+        "precio_neto": "98.36",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000012",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "codigo": "ALI-001",
+        "nombre": "Aceite de Oliva 500ml",
+        "precio": "380.00",
+        "precio_neto": "311.48",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000013",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "codigo": "ALI-002",
+        "nombre": "Arroz 1kg",
+        "precio": "85.00",
+        "precio_neto": "69.67",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "aa000000-0000-0000-0000-000000000014",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "codigo": "LIM-001",
+        "nombre": "Detergente líquido 1L",
+        "precio": "220.00",
+        "precio_neto": "180.33",
+        "iva_tasa": "22.00",
+        "activo": "1",
+        "created_at": "2026-12-14 06:59:55.432490"
+      }
+    ],
+    "invoices": [
+      {
+        "id": "f1000000-0000-0000-0000-000000000001",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "branch_id": "b1000000-0000-0000-0000-000000000001",
+        "type_id": "e1000000-0000-0000-0000-000000000001",
+        "contact_id": null,
+        "currency_id": "a1000000-0000-0000-0000-000000000001",
+        "serie": "A",
+        "numero": "1",
+        "fecha": "2026-03-15 13:30:00.000000",
+        "subtotal": "3688.52",
+        "total": "4500.00",
+        "tipo_cambio": "1.0000",
+        "porcentaje_desc_global": "0.00",
+        "monto_dto_global": "0.00",
+        "redondeo": "0.00",
+        "is_imp_incluidos": "1",
+        "is_consumo_final": "1",
+        "comentario": "",
+        "direccion_factura": null,
+        "cae_identificador": null,
+        "cae_desde": null,
+        "cae_hasta": null,
+        "cae_fecha_vto": null,
+        "cfe_cod_seguridad": null,
+        "cfe_adenda": null,
+        "estado": "emitido",
+        "created_at": "2026-12-14 06:59:55.432490",
+        "updated_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "f1000000-0000-0000-0000-000000000002",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "branch_id": "b1000000-0000-0000-0000-000000000001",
+        "type_id": "e1000000-0000-0000-0000-000000000002",
+        "contact_id": "d1000000-0000-0000-0000-000000000002",
+        "currency_id": "a1000000-0000-0000-0000-000000000001",
+        "serie": "A",
+        "numero": "2",
+        "fecha": "2026-03-18 17:15:00.000000",
+        "subtotal": "56557.38",
+        "total": "68999.00",
+        "tipo_cambio": "1.0000",
+        "porcentaje_desc_global": "0.00",
+        "monto_dto_global": "0.00",
+        "redondeo": "0.00",
+        "is_imp_incluidos": "1",
+        "is_consumo_final": "0",
+        "comentario": "Entrega en oficina central, horario de 9 a 17hs.",
+        "direccion_factura": null,
+        "cae_identificador": null,
+        "cae_desde": null,
+        "cae_hasta": null,
+        "cae_fecha_vto": null,
+        "cfe_cod_seguridad": null,
+        "cfe_adenda": null,
+        "estado": "emitido",
+        "created_at": "2026-12-14 06:59:55.432490",
+        "updated_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "f1000000-0000-0000-0000-000000000003",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "branch_id": "b1000000-0000-0000-0000-000000000002",
+        "type_id": "e1000000-0000-0000-0000-000000000001",
+        "contact_id": "d1000000-0000-0000-0000-000000000003",
+        "currency_id": "a1000000-0000-0000-0000-000000000001",
+        "serie": "A",
+        "numero": "3",
+        "fecha": "2026-03-20 12:00:00.000000",
+        "subtotal": "19836.07",
+        "total": "22900.00",
+        "tipo_cambio": "1.0000",
+        "porcentaje_desc_global": "5.00",
+        "monto_dto_global": "1205.26",
+        "redondeo": "0.00",
+        "is_imp_incluidos": "1",
+        "is_consumo_final": "0",
+        "comentario": "Consultoría Q1 2026 - Proyecto migración cloud",
+        "direccion_factura": null,
+        "cae_identificador": null,
+        "cae_desde": null,
+        "cae_hasta": null,
+        "cae_fecha_vto": null,
+        "cfe_cod_seguridad": null,
+        "cfe_adenda": null,
+        "estado": "emitido",
+        "created_at": "2026-12-14 06:59:55.432490",
+        "updated_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "f1000000-0000-0000-0000-000000000004",
+        "company_id": "c1000000-0000-0000-0000-000000000002",
+        "branch_id": "b1000000-0000-0000-0000-000000000003",
+        "type_id": "e1000000-0000-0000-0000-000000000004",
+        "contact_id": "d1000000-0000-0000-0000-000000000005",
+        "currency_id": "a1000000-0000-0000-0000-000000000001",
+        "serie": "A",
+        "numero": "1",
+        "fecha": "2026-03-22 19:45:00.000000",
+        "subtotal": "7672.13",
+        "total": "9360.00",
+        "tipo_cambio": "1.0000",
+        "porcentaje_desc_global": "0.00",
+        "monto_dto_global": "0.00",
+        "redondeo": "0.00",
+        "is_imp_incluidos": "1",
+        "is_consumo_final": "0",
+        "comentario": "Pedido semanal - Entrega en recepción",
+        "direccion_factura": null,
+        "cae_identificador": null,
+        "cae_desde": null,
+        "cae_hasta": null,
+        "cae_fecha_vto": null,
+        "cfe_cod_seguridad": null,
+        "cfe_adenda": null,
+        "estado": "emitido",
+        "created_at": "2026-12-14 06:59:55.432490",
+        "updated_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "f1000000-0000-0000-0000-000000000005",
+        "company_id": "c1000000-0000-0000-0000-000000000001",
+        "branch_id": "b1000000-0000-0000-0000-000000000001",
+        "type_id": "e1000000-0000-0000-0000-000000000001",
+        "contact_id": "d1000000-0000-0000-0000-000000000001",
+        "currency_id": "a1000000-0000-0000-0000-000000000002",
+        "serie": "B",
+        "numero": "1",
+        "fecha": "2026-03-25 14:20:00.000000",
+        "subtotal": "1065.57",
+        "total": "1299.99",
+        "tipo_cambio": "42.5000",
+        "porcentaje_desc_global": "0.00",
+        "monto_dto_global": "0.00",
+        "redondeo": "-0.01",
+        "is_imp_incluidos": "1",
+        "is_consumo_final": "0",
+        "comentario": "",
+        "direccion_factura": null,
+        "cae_identificador": null,
+        "cae_desde": null,
+        "cae_hasta": null,
+        "cae_fecha_vto": null,
+        "cfe_cod_seguridad": null,
+        "cfe_adenda": null,
+        "estado": "emitido",
+        "created_at": "2026-12-14 06:59:55.432490",
+        "updated_at": "2026-12-14 06:59:55.432490"
+      }
+    ],
+    "invoice_lines": [
+      {
+        "id": "0a10332b-8282-4ca3-8078-5a2795846b1a",
+        "invoice_id": "f1000000-0000-0000-0000-000000000002",
+        "article_id": "aa000000-0000-0000-0000-000000000004",
+        "linea_nro": "3",
+        "articulo_codigo": "MU-001",
+        "articulo_nombre": "Mouse inalámbrico",
+        "cantidad": "2.0000",
+        "precio_unitario": "1800.00",
+        "precio_unitario_neto": "1475.41",
+        "descuento": "0.00",
+        "subtotal": "3600.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "4f91aad1-4e79-458a-bf3b-d5c44a80ee41",
+        "invoice_id": "f1000000-0000-0000-0000-000000000005",
+        "article_id": "aa000000-0000-0000-0000-000000000001",
+        "linea_nro": "1",
+        "articulo_codigo": "NB-001",
+        "articulo_nombre": "Notebook Lenovo ThinkPad",
+        "cantidad": "1.0000",
+        "precio_unitario": "1299.99",
+        "precio_unitario_neto": "1065.57",
+        "descuento": "0.00",
+        "subtotal": "1299.99",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "579e5d11-004f-4ecc-8709-5a957248298f",
+        "invoice_id": "f1000000-0000-0000-0000-000000000003",
+        "article_id": "aa000000-0000-0000-0000-000000000007",
+        "linea_nro": "3",
+        "articulo_codigo": "CA-001",
+        "articulo_nombre": "Cable HDMI 2m",
+        "cantidad": "2.0000",
+        "precio_unitario": "350.00",
+        "precio_unitario_neto": "286.89",
+        "descuento": "0.00",
+        "subtotal": "700.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "636810c6-6f41-45a1-859f-97eb514a5fd5",
+        "invoice_id": "f1000000-0000-0000-0000-000000000002",
+        "article_id": "aa000000-0000-0000-0000-000000000002",
+        "linea_nro": "2",
+        "articulo_codigo": "MO-001",
+        "articulo_nombre": "Monitor 27\" Samsung 4K",
+        "cantidad": "1.0000",
+        "precio_unitario": "18500.00",
+        "precio_unitario_neto": "15163.93",
+        "descuento": "0.00",
+        "subtotal": "18500.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "6e7a0584-1c69-4dbf-910f-374a81fb72cd",
+        "invoice_id": "f1000000-0000-0000-0000-000000000002",
+        "article_id": "aa000000-0000-0000-0000-000000000001",
+        "linea_nro": "1",
+        "articulo_codigo": "NB-001",
+        "articulo_nombre": "Notebook Lenovo ThinkPad",
+        "cantidad": "1.0000",
+        "precio_unitario": "45000.00",
+        "precio_unitario_neto": "36885.25",
+        "descuento": "0.00",
+        "subtotal": "45000.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "6f343194-3cec-4d3f-9838-81cb43f38e45",
+        "invoice_id": "f1000000-0000-0000-0000-000000000002",
+        "article_id": "aa000000-0000-0000-0000-000000000008",
+        "linea_nro": "4",
+        "articulo_codigo": "WC-001",
+        "articulo_nombre": "Webcam HD 1080p",
+        "cantidad": "1.0000",
+        "precio_unitario": "2800.00",
+        "precio_unitario_neto": "2295.08",
+        "descuento": "901.00",
+        "subtotal": "1899.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "7b290845-ef60-4eaa-ac2a-3e667bfc201e",
+        "invoice_id": "f1000000-0000-0000-0000-000000000004",
+        "article_id": "aa000000-0000-0000-0000-000000000013",
+        "linea_nro": "4",
+        "articulo_codigo": "ALI-002",
+        "articulo_nombre": "Arroz 1kg",
+        "cantidad": "12.0000",
+        "precio_unitario": "85.00",
+        "precio_unitario_neto": "69.67",
+        "descuento": "0.00",
+        "subtotal": "1020.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "9ce22477-1495-4489-b823-62785722ae26",
+        "invoice_id": "f1000000-0000-0000-0000-000000000001",
+        "article_id": "aa000000-0000-0000-0000-000000000007",
+        "linea_nro": "2",
+        "articulo_codigo": "CA-001",
+        "articulo_nombre": "Cable HDMI 2m",
+        "cantidad": "1.0000",
+        "precio_unitario": "350.00",
+        "precio_unitario_neto": "286.89",
+        "descuento": "50.00",
+        "subtotal": "300.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "a87a13fe-1446-4f09-b4d3-97faa007fda0",
+        "invoice_id": "f1000000-0000-0000-0000-000000000004",
+        "article_id": "aa000000-0000-0000-0000-000000000010",
+        "linea_nro": "1",
+        "articulo_codigo": "BEB-001",
+        "articulo_nombre": "Agua mineral 1.5L",
+        "cantidad": "48.0000",
+        "precio_unitario": "65.00",
+        "precio_unitario_neto": "53.28",
+        "descuento": "0.00",
+        "subtotal": "3120.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "b1cdd392-37ad-477d-8e84-69ce8d90d40d",
+        "invoice_id": "f1000000-0000-0000-0000-000000000003",
+        "article_id": "aa000000-0000-0000-0000-000000000005",
+        "linea_nro": "1",
+        "articulo_codigo": "SV-001",
+        "articulo_nombre": "Servicio Consultoría (hora)",
+        "cantidad": "4.0000",
+        "precio_unitario": "3500.00",
+        "precio_unitario_neto": "2868.85",
+        "descuento": "0.00",
+        "subtotal": "14000.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "c6e02640-4cef-4eab-b279-a960b60866fa",
+        "invoice_id": "f1000000-0000-0000-0000-000000000001",
+        "article_id": "aa000000-0000-0000-0000-000000000003",
+        "linea_nro": "1",
+        "articulo_codigo": "TE-001",
+        "articulo_nombre": "Teclado mecánico Logitech",
+        "cantidad": "1.0000",
+        "precio_unitario": "4200.00",
+        "precio_unitario_neto": "3442.62",
+        "descuento": "0.00",
+        "subtotal": "4200.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "cbe7eea7-b063-488f-82ba-9ce7599e97d5",
+        "invoice_id": "f1000000-0000-0000-0000-000000000004",
+        "article_id": "aa000000-0000-0000-0000-000000000014",
+        "linea_nro": "5",
+        "articulo_codigo": "LIM-001",
+        "articulo_nombre": "Detergente líquido 1L",
+        "cantidad": "3.0000",
+        "precio_unitario": "220.00",
+        "precio_unitario_neto": "180.33",
+        "descuento": "60.00",
+        "subtotal": "600.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "d0ad3ac9-f944-4af4-8265-b66c312ed0f1",
+        "invoice_id": "f1000000-0000-0000-0000-000000000004",
+        "article_id": "aa000000-0000-0000-0000-000000000012",
+        "linea_nro": "3",
+        "articulo_codigo": "ALI-001",
+        "articulo_nombre": "Aceite de Oliva 500ml",
+        "cantidad": "6.0000",
+        "precio_unitario": "380.00",
+        "precio_unitario_neto": "311.48",
+        "descuento": "0.00",
+        "subtotal": "2280.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "df06759d-b1c1-4af5-a6a8-7a8dabafee6e",
+        "invoice_id": "f1000000-0000-0000-0000-000000000003",
+        "article_id": "aa000000-0000-0000-0000-000000000006",
+        "linea_nro": "2",
+        "articulo_codigo": "LI-001",
+        "articulo_nombre": "Licencia Software Anual",
+        "cantidad": "1.0000",
+        "precio_unitario": "9600.00",
+        "precio_unitario_neto": "7868.85",
+        "descuento": "0.00",
+        "subtotal": "9600.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      },
+      {
+        "id": "fb1c849a-0797-4ebe-99d8-3ebe3e50d380",
+        "invoice_id": "f1000000-0000-0000-0000-000000000004",
+        "article_id": "aa000000-0000-0000-0000-000000000011",
+        "linea_nro": "2",
+        "articulo_codigo": "BEB-002",
+        "articulo_nombre": "Refresco Cola 2L",
+        "cantidad": "24.0000",
+        "precio_unitario": "120.00",
+        "precio_unitario_neto": "98.36",
+        "descuento": "0.00",
+        "subtotal": "2880.00",
+        "iva_tasa": "22.00",
+        "created_at": "2026-12-14 06:59:55.432490"
+      }
+    ],
+    "invoice_taxes": [
+      {
+        "id": "24fd7aa7-261f-4004-a482-7df52f7d7703",
+        "invoice_id": "f1000000-0000-0000-0000-000000000003",
+        "nombre": "IVA Tasa Básica",
+        "tasa": "22.00",
+        "valor": "4363.93"
+      },
+      {
+        "id": "4499aac9-b6ce-4cb5-bd74-21f004829b21",
+        "invoice_id": "f1000000-0000-0000-0000-000000000002",
+        "nombre": "IVA Tasa Básica",
+        "tasa": "22.00",
+        "valor": "12441.62"
+      },
+      {
+        "id": "79b355b5-3678-481d-825e-93ce3b85f839",
+        "invoice_id": "f1000000-0000-0000-0000-000000000005",
+        "nombre": "IVA Tasa Básica",
+        "tasa": "22.00",
+        "valor": "234.43"
+      },
+      {
+        "id": "946fc88f-416e-4cfa-8bb0-2c3b74978861",
+        "invoice_id": "f1000000-0000-0000-0000-000000000004",
+        "nombre": "IVA Tasa Básica",
+        "tasa": "22.00",
+        "valor": "1687.87"
+      },
+      {
+        "id": "f7feb168-1133-46ea-be6b-1e146a06bd88",
+        "invoice_id": "f1000000-0000-0000-0000-000000000001",
+        "nombre": "IVA Tasa Básica",
+        "tasa": "22.00",
+        "valor": "811.48"
+      }
+    ],
+    "report_templates": []
+  },
+  "lists": {
+    "/api/templates": [],
+    "/api/invoices": [
+      {
+        "id": "f1000000-0000-0000-0000-000000000005",
+        "serie": "B",
+        "numero": 1,
+        "fecha": "2026-03-25T14:20:00.000Z",
+        "total": "1299.99",
+        "estado": "emitido",
+        "invoice_type": {
+          "nombre": "Venta Contado",
+          "codigo": "VC"
+        },
+        "contact": {
+          "guardar_como": "Juan Pérez"
+        },
+        "currency": {
+          "iso4217": "USD",
+          "simbolo": "US$"
+        }
+      },
+      {
+        "id": "f1000000-0000-0000-0000-000000000003",
+        "serie": "A",
+        "numero": 3,
+        "fecha": "2026-03-20T12:00:00.000Z",
+        "total": "22900.00",
+        "estado": "emitido",
+        "invoice_type": {
+          "nombre": "Venta Contado",
+          "codigo": "VC"
+        },
+        "contact": {
+          "guardar_como": "Importadora Norte"
+        },
+        "currency": {
+          "iso4217": "UYU",
+          "simbolo": "$"
+        }
+      },
+      {
+        "id": "f1000000-0000-0000-0000-000000000002",
+        "serie": "A",
+        "numero": 2,
+        "fecha": "2026-03-18T17:15:00.000Z",
+        "total": "68999.00",
+        "estado": "emitido",
+        "invoice_type": {
+          "nombre": "Venta Crédito",
+          "codigo": "VCR"
+        },
+        "contact": {
+          "guardar_como": "María García S.A."
+        },
+        "currency": {
+          "iso4217": "UYU",
+          "simbolo": "$"
+        }
+      },
+      {
+        "id": "f1000000-0000-0000-0000-000000000001",
+        "serie": "A",
+        "numero": 1,
+        "fecha": "2026-03-15T13:30:00.000Z",
+        "total": "4500.00",
+        "estado": "emitido",
+        "invoice_type": {
+          "nombre": "Venta Contado",
+          "codigo": "VC"
+        },
+        "contact": null,
+        "currency": {
+          "iso4217": "UYU",
+          "simbolo": "$"
+        }
+      }
+    ]
+  },
+  "updates": [
+    {
+      "company_id": "c1000000-0000-0000-0000-000000000001",
+      "nombre": "Actualizado",
+      "descripcion": null,
+      "version": 2,
+      "autor": "ñ",
+      "tags": [
+        "ñ",
+        null,
+        "ñ",
+        ""
+      ],
+      "estado": null,
+      "based_on": null
+    },
+    {
+      "company_id": "c1000000-0000-0000-0000-000000000001",
+      "nombre": "Actualizado",
+      "descripcion": "{\"a\": \"ñ\", \"long\": 1}",
+      "version": 3,
+      "autor": "ñ",
+      "tags": [
+        "1",
+        "true",
+        "{\"a\": \"ñ\", \"long\": 1}"
+      ],
+      "estado": null,
+      "based_on": null
+    },
+    {
+      "company_id": "c1000000-0000-0000-0000-000000000001",
+      "nombre": "Actualizado",
+      "descripcion": "{\"a\": \"ñ\", \"long\": 1}",
+      "version": 11,
+      "autor": "ñ",
+      "tags": [
+        "1",
+        "true",
+        "{\"a\": \"ñ\", \"long\": 1}"
+      ],
+      "estado": null,
+      "based_on": null
+    },
+    {
+      "company_id": "c1000000-0000-0000-0000-000000000001",
+      "nombre": "Actualizado",
+      "descripcion": "{\"a\": \"ñ\", \"long\": 1}",
+      "version": 2,
+      "autor": "ñ",
+      "tags": [
+        "1",
+        "true",
+        "{\"a\": \"ñ\", \"long\": 1}"
+      ],
+      "estado": null,
+      "based_on": null
+    },
+    {
+      "company_id": "c1000000-0000-0000-0000-000000000001",
+      "nombre": "Actualizado",
+      "descripcion": "{\"a\": \"ñ\", \"long\": 1}",
+      "version": 2,
+      "autor": "ñ",
+      "tags": [
+        "1",
+        "true",
+        "{\"a\": \"ñ\", \"long\": 1}"
+      ],
+      "estado": null,
+      "based_on": null
+    },
+    {
+      "company_id": "c1000000-0000-0000-0000-000000000001",
+      "nombre": "Actualizado",
+      "descripcion": "{\"a\": \"ñ\", \"long\": 1}",
+      "version": 3,
+      "autor": "ñ",
+      "tags": [
+        "1",
+        "true",
+        "{\"a\": \"ñ\", \"long\": 1}"
+      ],
+      "estado": null,
+      "based_on": null
+    },
+    {
+      "company_id": "c1000000-0000-0000-0000-000000000001",
+      "nombre": "Actualizado",
+      "descripcion": "{\"a\": \"ñ\", \"long\": 1}",
+      "version": 4,
+      "autor": "ñ",
+      "tags": [
+        "1",
+        "true",
+        "{\"a\": \"ñ\", \"long\": 1}"
+      ],
+      "estado": null,
+      "based_on": null
+    }
+  ],
+  "create": {
+    "company_id": "c1000000-0000-0000-0000-000000000001",
+    "nombre": "A5 ñ",
+    "descripcion": "",
+    "version": 1,
+    "autor": null,
+    "tags": [],
+    "estado": "draft",
+    "template_json": {
+      "template": {
+        "page": {
+          "width": 210,
+          "height": 297,
+          "margins": {
+            "top": 10,
+            "left": 10,
+            "right": 10,
+            "bottom": 10
+          },
+          "paperType": "a4",
+          "defaultFont": {
+            "size": 10,
+            "color": "#000000",
+            "style": "normal",
+            "family": "Arial",
+            "weight": "normal"
+          },
+          "orientation": "portrait",
+          "dynamicHeight": false
+        },
+        "styles": {},
+        "metadata": {
+          "id": "e0000000-0000-4000-8000-000000000001",
+          "name": "Contrato A4",
+          "tags": [
+            "factura",
+            "estándar"
+          ],
+          "author": "Sistema",
+          "status": "draft",
+          "version": 1,
+          "companyId": "default",
+          "createdAt": "2026-01-01T12:00:00.000Z",
+          "updatedAt": "2026-01-01T12:00:00.000Z",
+          "description": "Plantilla de factura estándar basada en el formato Zureo ERP"
+        },
+        "sections": {
+          "detail": {
+            "height": 40,
+            "autoGrow": false,
+            "elements": [],
+            "rowHeight": 8,
+            "dataSource": "invoiceLines",
+            "gridLineColor": "#e8e8e8",
+            "gridLineWidth": 0.15,
+            "showGridLines": true,
+            "printOnLastPage": true,
+            "printOnEveryPage": false,
+            "printOnFirstPage": true
+          },
+          "footer": {
+            "height": 30,
+            "elements": [
+              {
+                "id": "e0000000-0000-4000-8000-000000000010",
+                "name": "Data Field",
+                "size": {
+                  "width": 40,
+                  "height": 6
+                },
+                "type": "dataField",
+                "style": {
+                  "font": {
+                    "size": 10,
+                    "color": "#000000",
+                    "style": "normal",
+                    "family": "Arial",
+                    "weight": "normal"
+                  },
+                  "textAlign": "left"
+                },
+                "locked": false,
+                "zIndex": 1,
+                "binding": {
+                  "format": {
+                    "type": "currency",
+                    "decimals": 2
+                  },
+                  "source": "Total"
+                },
+                "position": {
+                  "x": 10,
+                  "y": 5
+                },
+                "printOnly": false,
+                "screenOnly": false,
+                "visibility": {
+                  "type": "always"
+                }
+              }
+            ],
+            "printOnLastPage": true,
+            "printOnEveryPage": true,
+            "printOnFirstPage": true
+          },
+          "header": {
+            "height": 75,
+            "elements": [
+              {
+                "id": "e0000000-0000-4000-8000-000000000002",
+                "name": "Text",
+                "size": {
+                  "width": 80,
+                  "height": 10
+                },
+                "type": "text",
+                "style": {
+                  "font": {
+                    "size": 10,
+                    "color": "#000000",
+                    "style": "normal",
+                    "family": "Arial",
+                    "weight": "normal"
+                  },
+                  "textAlign": "left"
+                },
+                "locked": false,
+                "zIndex": 1,
+                "content": "Texto inicial A4",
+                "position": {
+                  "x": 1.25,
+                  "y": 2.75
+                },
+                "printOnly": false,
+                "screenOnly": false,
+                "visibility": {
+                  "type": "always"
+                },
+                "futureElementProperty": {
+                  "keep": true
+                }
+              },
+              {
+                "id": "e0000000-0000-4000-8000-000000000003",
+                "name": "Data Field",
+                "size": {
+                  "width": 40,
+                  "height": 6
+                },
+                "type": "dataField",
+                "style": {
+                  "font": {
+                    "size": 10,
+                    "color": "#000000",
+                    "style": "normal",
+                    "family": "Arial",
+                    "weight": "normal"
+                  },
+                  "textAlign": "left"
+                },
+                "locked": false,
+                "zIndex": 1,
+                "binding": {
+                  "source": "company.Nombre"
+                },
+                "position": {
+                  "x": 1,
+                  "y": 17
+                },
+                "printOnly": false,
+                "screenOnly": false,
+                "visibility": {
+                  "type": "always"
+                }
+              },
+              {
+                "id": "e0000000-0000-4000-8000-000000000004",
+                "name": "Formula",
+                "size": {
+                  "width": 40,
+                  "height": 6
+                },
+                "type": "formula",
+                "style": {
+                  "font": {
+                    "size": 10,
+                    "color": "#000000",
+                    "style": "normal",
+                    "family": "Arial",
+                    "weight": "normal"
+                  },
+                  "textAlign": "left"
+                },
+                "format": {
+                  "type": "number",
+                  "decimals": 2
+                },
+                "locked": false,
+                "zIndex": 1,
+                "position": {
+                  "x": 1,
+                  "y": 28
+                },
+                "printOnly": false,
+                "expression": "Total + 0.25",
+                "screenOnly": false,
+                "visibility": {
+                  "type": "always"
+                }
+              },
+              {
+                "id": "e0000000-0000-4000-8000-000000000005",
+                "fit": "contain",
+                "name": "Image",
+                "size": {
+                  "width": 30,
+                  "height": 20
+                },
+                "type": "image",
+                "style": {},
+                "locked": false,
+                "source": {
+                  "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSIyMCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjIwIiBmaWxsPSJibHVlIi8+PC9zdmc+",
+                  "type": "static"
+                },
+                "zIndex": 1,
+                "position": {
+                  "x": 125,
+                  "y": 2
+                },
+                "printOnly": false,
+                "screenOnly": false,
+                "visibility": {
+                  "type": "always"
+                }
+              },
+              {
+                "id": "e0000000-0000-4000-8000-000000000006",
+                "name": "Line",
+                "size": {
+                  "width": 50,
+                  "height": 0
+                },
+                "type": "line",
+                "style": {},
+                "locked": false,
+                "zIndex": 1,
+                "position": {
+                  "x": 1,
+                  "y": 43
+                },
+                "direction": "horizontal",
+                "lineStyle": {
+                  "color": "#000000",
+                  "style": "solid",
+                  "width": 0.5
+                },
+                "printOnly": false,
+                "screenOnly": false,
+                "visibility": {
+                  "type": "always"
+                }
+              },
+              {
+                "id": "e0000000-0000-4000-8000-000000000007",
+                "name": "Rectangle",
+                "size": {
+                  "width": 15,
+                  "height": 10
+                },
+                "type": "rectangle",
+                "style": {},
+                "locked": false,
+                "zIndex": 0,
+                "position": {
+                  "x": 55,
+                  "y": 22
+                },
+                "printOnly": false,
+                "shapeType": "rectangle",
+                "screenOnly": false,
+                "visibility": {
+                  "type": "always"
+                },
+                "strokeColor": "#cccccc",
+                "strokeStyle": "solid",
+                "strokeWidth": 0.3
+              },
+              {
+                "id": "e0000000-0000-4000-8000-000000000008",
+                "name": "QR Code",
+                "size": {
+                  "width": 25,
+                  "height": 25
+                },
+                "type": "qrCode",
+                "style": {},
+                "locked": false,
+                "zIndex": 1,
+                "position": {
+                  "x": 80,
+                  "y": 20
+                },
+                "printOnly": false,
+                "screenOnly": false,
+                "visibility": {
+                  "type": "always"
+                },
+                "dataBinding": "company.RUT",
+                "backgroundColor": "#ffffff",
+                "errorCorrection": "M",
+                "foregroundColor": "#000000"
+              },
+              {
+                "id": "e0000000-0000-4000-8000-000000000009",
+                "name": "Barcode",
+                "size": {
+                  "width": 50,
+                  "height": 15
+                },
+                "type": "barcode",
+                "style": {},
+                "locked": false,
+                "zIndex": 1,
+                "barWidth": 0.5,
+                "position": {
+                  "x": 110,
+                  "y": 45
+                },
+                "showText": true,
+                "barHeight": 12,
+                "printOnly": false,
+                "screenOnly": false,
+                "visibility": {
+                  "type": "always"
+                },
+                "barcodeType": "CODE128",
+                "dataBinding": "invoice.Numero.Numero"
+              }
+            ],
+            "printOnLastPage": true,
+            "printOnEveryPage": false,
+            "printOnFirstPage": true
+          }
+        },
+        "variables": [],
+        "dataSources": {
+          "detail": {
+            "entity": "invoiceLine",
+            "fields": [
+              {
+                "key": "codigo",
+                "path": "Articulo.Codigo",
+                "label": "Código",
+                "category": "Artículo",
+                "dataType": "string"
+              },
+              {
+                "key": "nombre",
+                "path": "Articulo.Nombre",
+                "label": "Descripción",
+                "category": "Artículo",
+                "dataType": "string"
+              },
+              {
+                "key": "cantidad",
+                "path": "Cantidad",
+                "label": "Cantidad",
+                "category": "Artículo",
+                "dataType": "number"
+              },
+              {
+                "key": "precioUnitario",
+                "path": "PrecioUnitario",
+                "label": "Precio Unitario",
+                "category": "Artículo",
+                "dataType": "number"
+              },
+              {
+                "key": "descuento",
+                "path": "Descuento",
+                "label": "Descuento",
+                "category": "Artículo",
+                "dataType": "number"
+              },
+              {
+                "key": "subtotal",
+                "path": "SubTotal",
+                "label": "Importe",
+                "category": "Artículo",
+                "dataType": "number"
+              }
+            ],
+            "parentKey": "invoiceId"
+          },
+          "lookups": {},
+          "primary": {
+            "entity": "invoice",
+            "fields": [
+              {
+                "key": "tipoNombre",
+                "path": "invoice.Tipo.Nombre",
+                "label": "Tipo Comprobante",
+                "category": "Comprobante",
+                "dataType": "string"
+              },
+              {
+                "key": "numero",
+                "path": "invoice.Numero.Numero",
+                "label": "Número",
+                "category": "Comprobante",
+                "dataType": "string"
+              },
+              {
+                "key": "serie",
+                "path": "invoice.Numero.Serie",
+                "label": "Serie",
+                "category": "Comprobante",
+                "dataType": "string"
+              },
+              {
+                "key": "fecha",
+                "path": "invoice.Fecha",
+                "label": "Fecha",
+                "category": "Comprobante",
+                "dataType": "date"
+              },
+              {
+                "key": "comentario",
+                "path": "invoice.Comentario",
+                "label": "Comentario",
+                "category": "Comprobante",
+                "dataType": "string"
+              },
+              {
+                "key": "empresaNombre",
+                "path": "invoice.Empresa.Parametros.EFA_Emisor_Nombre",
+                "label": "Empresa",
+                "category": "Empresa",
+                "dataType": "string"
+              },
+              {
+                "key": "empresaRUT",
+                "path": "invoice.Empresa.Parametros.EFA_Emisor_RUT",
+                "label": "RUT Empresa",
+                "category": "Empresa",
+                "dataType": "string"
+              },
+              {
+                "key": "empresaDireccion",
+                "path": "invoice.Empresa.Parametros.EFA_Emisor_Direccion",
+                "label": "Dirección",
+                "category": "Empresa",
+                "dataType": "string"
+              },
+              {
+                "key": "empresaCiudad",
+                "path": "invoice.Empresa.Parametros.EFA_Emisor_Ciudad",
+                "label": "Ciudad",
+                "category": "Empresa",
+                "dataType": "string"
+              },
+              {
+                "key": "clienteNombre",
+                "path": "Contacto.GuardarComo",
+                "label": "Cliente",
+                "category": "Cliente",
+                "dataType": "string"
+              },
+              {
+                "key": "clienteDireccion",
+                "path": "invoice.DireccionFactura.Domicilio",
+                "label": "Dirección Cliente",
+                "category": "Cliente",
+                "dataType": "string"
+              },
+              {
+                "key": "moneda",
+                "path": "Moneda.ISO4217",
+                "label": "Moneda",
+                "category": "Totales",
+                "dataType": "string"
+              },
+              {
+                "key": "subtotal",
+                "path": "Subtotal",
+                "label": "Subtotal",
+                "category": "Totales",
+                "dataType": "number"
+              },
+              {
+                "key": "total",
+                "path": "Total",
+                "label": "Total",
+                "category": "Totales",
+                "dataType": "number"
+              }
+            ]
+          }
+        },
+        "schemaVersion": "1.0",
+        "futureExtension": {
+          "nested": [
+            1,
+            true,
+            {
+              "value": 1.2345
+            }
+          ],
+          "unicode": "áéíóú ñ 漢字",
+          "nullable": null
+        }
+      },
+      "documentType": "venta_contado"
+    },
+    "based_on": null
+  }
+}

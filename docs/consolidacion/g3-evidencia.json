@@ -1,0 +1,95 @@
+{
+  "base": "e8f523b",
+  "fecha": "2026-12-14",
+  "a4": [
+    {
+      "id": "a4-609e04266c8d44ab9c858f85e6e9a65c",
+      "uso": "A6",
+      "comprobaciones": 45,
+      "mysql": "8.4.13",
+      "limpieza": "owned container and volumes removed",
+      "sha256": "25581ca30a21c9545b8d2bfc094bc998c6e386c769ff6a51ba36891f8e125540"
+    },
+    {
+      "id": "a4-4c468fcbabfe4f7186991e99e101d373",
+      "uso": "DGI",
+      "comprobaciones": 45,
+      "mysql": "8.4.13",
+      "limpieza": "owned container and volumes removed",
+      "sha256": "be46876834f85d69a17201572bbe24a2e7c4ec69b3f7518be86fd74c39a6367f"
+    },
+    {
+      "id": "a4-4a08a1a30c714e42a8d2978d47aaebc2",
+      "uso": "Lotes Demo",
+      "comprobaciones": 45,
+      "mysql": "8.4.13",
+      "limpieza": "owned container and volumes removed",
+      "sha256": "b94ae1dcd143b0ed6c3ba70dc65cc7fefe00a1ba71c5bb40034210b16b7a1273"
+    }
+  ],
+  "a5": {
+    "comprobaciones": 34,
+    "render": [
+      {
+        "fixture": "report-a4",
+        "html": "0f8f649d1205fa0e8c9da251d341ed469909d03ac161a4c6ca834007ba0543f0",
+        "png": "71254fb26b1d28fbd27a6e52eb5d56d36e037f70ea5b9021ee74c128c8e94f9c",
+        "pages": 1
+      },
+      {
+        "fixture": "report-ticket-80",
+        "html": "6fadb33c2f519ad95f816aab01fff859f5f6a076869dcb0fe54dc074859c85d2",
+        "png": "4235f6af40cdcc3c66fa00961f6f39523254098b6c198a45a977768c174eb288",
+        "pages": 1
+      }
+    ]
+  },
+  "a6": [
+    "Server fiscal verdict validates paper limits, applicability, and browser session permissions on MySQL",
+    "Angular catalog distinguishes repeated copies and displays report paper format",
+    "Angular report document type persists across reopen, preserves design, and rejects stale metadata on MySQL",
+    "Angular real: create metadata edit duplicate reload delete on MySQL",
+    "Angular real: label create If-Match save reload preview",
+    "Angular A4 and ticket revision-checked save reload and sample preview",
+    "Angular two-tab stale report save, recovery copy, and reload on MySQL",
+    "e-Factura A4 guided creation, reopen, duplicate, revision conflict, save and recovery on MySQL",
+    "e-Ticket 80 mm guided creation, reopen and PDF dimensions on MySQL",
+    "no browser page errors"
+  ],
+  "seguridad": {
+    "solicitudes": 345,
+    "instancias": 2
+  },
+  "dgi": {
+    "id": "run-ZnkYMh",
+    "salida": 0
+  },
+  "testMysql": {
+    "salida": 0
+  },
+  "sha256": {
+    "e2e/test-results/mysql-a5-d2e1c127-b91c-47af-992d-4241a3dd37bc/report.json": "77127441a210b99ce99b64c48094ce66b50b7abfaf599bd24931965117521d95",
+    "e2e/test-results/mysql-a5-d2e1c127-b91c-47af-992d-4241a3dd37bc/security.json": "423bf05543e25c5f9014a54f071e0a0831da3f3a4130044c3ea3dc46d88b65c7",
+    "e2e/test-results/mysql-a5-d2e1c127-b91c-47af-992d-4241a3dd37bc/a6-run.json": "7324efff2d3b65ba608d8e6662648a7840c2c306348c00c07440d8c2540eb0e7",
+    "tmp/dgi-r08/run-ZnkYMh/archive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmp/dgi-r08/run-ZnkYMh/build-angular.log": "e9d2e429b4c7ef0ce6e7256108f4483adea5fa79f468f5f0c52d7af98501a4ff",
+    "tmp/dgi-r08/run-ZnkYMh/build-api.log": "b6beba7558ddc8a7c0194c89df72ea9e4cef3d15fef64b71b1b5a7e9afdfe596",
+    "tmp/dgi-r08/run-ZnkYMh/build-provision.log": "363dd38a5a17522681b6a6c823bf9841a86632b30e233537e97da1c063f7150d",
+    "tmp/dgi-r08/run-ZnkYMh/extract.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmp/dgi-r08/run-ZnkYMh/T-API-VIG-1.log": "56172b4c6ee14f6d86957e0affedf9f173f9a580c41dd5b04bdcd5895c55b771",
+    "tmp/dgi-r08/run-ZnkYMh/T-API-VIG-2.log": "56172b4c6ee14f6d86957e0affedf9f173f9a580c41dd5b04bdcd5895c55b771",
+    "tmp/dgi-r08/run-ZnkYMh/T-FIX-session.log": "8094e1b2328cc8a94b624e57e3db66673d57cca2cb05f21f10153b5a9d8e8627",
+    "tmp/dgi-r08/run-ZnkYMh/T-HIST.log": "745eb91cd0d468a30d723ad5efbb42a2c6292d10a81c76e098b3262f947e27f5",
+    "tmp/dgi-r08/run-ZnkYMh/T-MULTI.log": "4c123e630568c2a9ec48bab3292cfec5fd5186d8e2d88ad255d3af2754256214",
+    "tmp/dgi-r08/run-ZnkYMh/T-MUT.log": "8a9ec603e92ab2a5b366595f9b7ce5e6c6d95fbff1dd3a11de58ca987ab133ae",
+    "tmp/dgi-r08/run-ZnkYMh/T-MY-FIX.log": "faa447ef8a7d17019c09dc3a7be78f844eb6b935be385329b107a04aa38d5a51",
+    "tmp/dgi-r08/run-ZnkYMh/T-PAR.log": "836596d00b5a28b61f05135c5d732542fe19d19177f19eb165c0ba3e3a325329",
+    "tmp/dgi-r08/run-ZnkYMh/T-PDF-export-1.log": "35eb0e2a5cd606f0bf173fee4540a232f1430edfc3f5d36f3506294df5d4a4db",
+    "tmp/dgi-r08/run-ZnkYMh/T-PDF-export-2.log": "35eb0e2a5cd606f0bf173fee4540a232f1430edfc3f5d36f3506294df5d4a4db",
+    "tmp/dgi-r08/run-ZnkYMh/T-PDF-ink-1.log": "60de1f65df0ff93eef7c7ef6c06410bf0f7277804c75c67bff4dc46f1cc0b491",
+    "tmp/dgi-r08/run-ZnkYMh/T-PDF-ink-2.log": "60de1f65df0ff93eef7c7ef6c06410bf0f7277804c75c67bff4dc46f1cc0b491",
+    "tmp/dgi-r08/run-ZnkYMh/T-PRINT-html.log": "a2e6d067ac5ed1cef36168069a1530b0041f401ca2fac0b627e36f52b1c71f3d",
+    "tmp/dgi-r08/run-ZnkYMh/T-PRINT-pages.log": "2441f030fa0e9c90053ab9266e7c49489137ee5e5941469c7dfbaad5227f930a",
+    "tmp/dgi-r08/run-ZnkYMh/T-PRINT-policy.log": "02a37698034f8755a76a8f99b4f59568460e45646bf054d37c15b78a0ba98114"
+  }
+}

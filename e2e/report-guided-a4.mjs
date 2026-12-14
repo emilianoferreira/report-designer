@@ -145,13 +145,12 @@ export async function checkGuidedEFacturaA4(page, origin) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { runIsolatedApi } = await import('./price-labels/concurrency-api.mjs');
+  const { runMySql } = await import('./mysql-a4/run.mjs');
   const { checkBrowser } = await import('./mysql-a4/browser.mjs');
-  const { B } = await import('./stage8/check-security.mjs');
-  await runIsolatedApi({ verify: async ({ urls, users, db, root, resultsDir }) => {
-    await db.query("UPDATE auth_memberships SET role = 'viewer' WHERE user_id = $1 AND company_id = $2", [users.multi.id, B]);
+  const { B } = await import('./support/security-contract.mjs');
+  await runMySql({ verify: async ({ urls, users, directory }) => {
     await checkFiscalServer(urls[1], users.viewer);
-    await checkBrowser({ root, url: urls[1], user: users.multi, company: B, directory: resultsDir,
+    await checkBrowser({ root: process.cwd(), url: urls[1], user: users.multi, company: B, directory,
       exercise: async ({ page, origin }) => {
         await expect(page).toHaveURL(origin + '/templates');
         const errors = [];
@@ -161,6 +160,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         assert.deepEqual(errors, []);
       }
     });
-    console.log('PASS: guided e-Factura A4 and e-Ticket 80 mm, guides, reversible layout changes, server assessment, QR restoration, PDF and conflict recovery, on PostgreSQL.');
+    console.log('PASS: guided e-Factura A4 and e-Ticket 80 mm, guides, reversible layout changes, server assessment, QR restoration, PDF and conflict recovery, on MySQL.');
   } });
 }

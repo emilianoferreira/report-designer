@@ -4,7 +4,7 @@ import path from 'node:path';
 import { expect } from '@playwright/test';
 import { runMySql } from '../mysql-a4/run.mjs';
 import { checkBrowser } from '../mysql-a4/browser.mjs';
-import { B } from '../stage8/check-security.mjs';
+import { B } from '../support/security-contract.mjs';
 import { checkFiscalServer } from '../report-fiscal-server.mjs';
 import { checkGuidedEFacturaA4 } from '../report-guided-a4.mjs';
 import { checkGuidedETicket80 } from '../report-guided-ticket.mjs';

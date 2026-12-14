@@ -1,4 +1,24 @@
-# Backend ASP.NET Core — etapas 1 a 10
+# Backend ASP.NET Core 10
+
+## Desarrollo local con MySQL
+
+Desde la raíz, seguir la [guía del laboratorio](../docs/study-lab.md). Usar
+`npm run study:setup` solo para la primera instalación y `npm run study:up`
+para reutilizarla. Elegir **Estudio .NET + MySQL** en VS Code o ejecutar
+`npm run server`. Comprobar `http://127.0.0.1:5080/health/ready`.
+
+Para una instancia propia, preparar [esquema, permisos y aprovisionamiento](../database/mysql/README.md).
+Configurar `ConnectionStrings__MySql` con TLS verificado. En Development,
+`InvoiceData:TimeZone` usa `America/Montevideo` salvo configuración explícita.
+Fuera de Development especificar la zona. El SDK también admite secretos de
+usuario con la clave `ConnectionStrings:MySql`. Si ya existe un laboratorio,
+ejecutar directamente `dotnet run --project backend-dotnet/src/ReportDesigner.Api --launch-profile http`
+para usar esos secretos sin cargar el perfil privado de estudio.
+
+## Referencia histórica de las etapas 1 a 10
+
+Las instrucciones siguientes corresponden a la ruta anterior. Para usarla
+durante la transición se debe seleccionar PostgreSQL explícitamente.
 
 El módulo de preparación de etiquetas dispone de [contratos HTTP y proveedor de
 demostración](../docs/label-print-backend.md), habilitado en Development e independiente
@@ -40,6 +60,7 @@ Requiere SDK .NET 10 y PostgreSQL accesible. La instalación local del SDK reali
 dotnet restore ReportDesigner.slnx --locked-mode
 dotnet build ReportDesigner.slnx -c Release --no-restore
 $env:ConnectionStrings__Postgres = 'Host=127.0.0.1;Port=5432;Database=bd_dis_reportes;Username=usuario;Password=clave;Timeout=5;Command Timeout=5'
+$env:Database__Provider = 'Postgres'
 dotnet run --project src/ReportDesigner.Api --launch-profile http
 ```
 

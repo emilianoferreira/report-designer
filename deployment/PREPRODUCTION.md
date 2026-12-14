@@ -39,7 +39,7 @@ El overlay fuerza `Auth__SecureCookie=true` y `AUTH_SECURE_COOKIE=true`; no util
 
 Para una base nueva de preproducción, el administrador aplica los SQL 001–004 en orden al destino explícito. Para una base existente con el esquema de negocio, aplicar solo las migraciones pendientes; no ejecutar seed/reset. Las APIs no ejecutan DDL al arrancar. Conceder los permisos mínimos documentados en [etapa 8](../e2e/stage8/README.md).
 
-Crear usuarios y membresías explícitamente con `npm run auth:provision`, usando `AUTH_DATABASE_URL` administrativo del entorno de preproducción y un JSON privado por stdin. No hay registro público ni credenciales iniciales. Comprobar que dos usuarios de empresas distintas no puedan abrir, editar, duplicar o borrar documentos ajenos. Validar también el rol viewer y la revocación de sesiones.
+Crear usuarios y membresías explícitamente con `npm run auth:provision:postgres`, usando `AUTH_DATABASE_URL` administrativo del entorno de preproducción y un JSON privado por stdin. No hay registro público ni credenciales iniciales. Comprobar que dos usuarios de empresas distintas no puedan abrir, editar, duplicar o borrar documentos ajenos. Validar también el rol viewer y la revocación de sesiones.
 
 El perfil no restaura ni copia datos de producción. Para una futura aceptación con datos representativos, utilizar fixtures o una copia saneada aprobada, con respaldo y restauración verificados por su administrador en un destino separado.
 

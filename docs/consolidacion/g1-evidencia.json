@@ -1,0 +1,268 @@
+{
+  "commit": "550bf52d1744ac7c4098aeb8e9555f6d6d179576",
+  "fecha": "2026-12-14",
+  "entorno": {
+    "host": "Windows",
+    "node": "v22.17.0",
+    "chrome": "159.0.0.0",
+    "dotnetSDK": "10.0.403",
+    "docker": "29.1.3",
+    "compose": "2.40.3",
+    "wsl": "Ubuntu 24.04",
+    "nodeWSL": "18.19.1",
+    "mysql": "mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+    "postgres": "postgres:16-bookworm"
+  },
+  "objetosGit": {
+    "src": "dc9ee796f37d047662bbcd18ee037ac5861c3ed7",
+    "public": "b3f1ecf44a54372bf90afbb60491417242b8769c",
+    "contracts": "ad7249a7ab5142b4f4e3cc802f74b9151bae2ac6",
+    "backend-dotnet/src": "7ec5097a6f6bee12f8f12b00ec521045d19081bb",
+    "server/src": "6be1dad9564c7abc8bf7c9e4d5f843fcb07e9ab6",
+    "package-lock.json": "b563621ed7d8cbe3b7fc46789641759d5644525c",
+    "server/package-lock.json": "da1b179e8e3cd9f754701123480213f435b2d29e",
+    "e2e/stage0/fixtures": "faa0f9e9f88174a7793837777b1b94d58a453426",
+    "e2e/stage0/snapshots": "d1e1857248cc00ede5d9000f4a5d678aa02ab051",
+    "e2e/wysiwyg/baseline.json": "565d28a9724c0d6d5d2b2b39efb8e1d7e7ceb25f",
+    "deployment": "d6b7a519b99afd69d89f591a976f6fb16915c42e"
+  },
+  "dotnet": {
+    "release": true,
+    "errores": 0,
+    "advertencias": 0,
+    "asercionesEtiquetas": 161
+  },
+  "angular": {
+    "aprobadas": 630,
+    "fallidas": 1,
+    "error": "Rendered layout and painted content detects overlap when the same opaque border box is fully visible",
+    "ubicacion": "rendered-layout-inspector.spec.ts:58:99"
+  },
+  "visual": {
+    "referenciaFiscal": "21136e45e25320d106c8ab6b6894adb7ae5ae1a0",
+    "buildSha256": "92b4753d6eaa7bea9340c1ab19ba1c3d9bfee52bfb9b9661281ac186f1cb4103",
+    "controles": {
+      "build": 0,
+      "angular": 1,
+      "catalogos-calibracion": 0,
+      "selectores": 0,
+      "lotes-distribucion": 0,
+      "editores": 0,
+      "vistas-previas-dgi": 0,
+      "geometria": 0,
+      "interacciones": 0,
+      "bloques-paginas": 0,
+      "html-pdf": 0,
+      "fiscal": 0,
+      "fiscal-guiado": 0,
+      "fiscal-contenido": 0,
+      "fiscal-contrato": 0,
+      "etiquetas": 0,
+      "lotes-impresion": 0,
+      "reportes-compatibilidad": 0,
+      "paridad-fiscal": 0
+    }
+  },
+  "mysql": {
+    "ejecuciones": [
+      {
+        "id": "a4-c6d96532a3034060a778fef7eb9755a7",
+        "uso": "A6 / A5",
+        "aprobado": true,
+        "comprobaciones": 45
+      },
+      {
+        "id": "a4-8baee2d7108045959d83b71c2440fbdc",
+        "uso": "DGI completa",
+        "aprobado": false,
+        "comprobaciones": 38
+      },
+      {
+        "id": "a4-29e655721d4347b2a41048706b97a6cc",
+        "uso": "T-MY-FIX aislado",
+        "aprobado": true,
+        "comprobaciones": 45
+      },
+      {
+        "id": "a4-19ba09afa3a942aca28f29e91a9059f0",
+        "uso": "Diagnóstico de alta",
+        "aprobado": true,
+        "comprobaciones": 45
+      }
+    ],
+    "a5": {
+      "id": "mysql-a5-414602d2-82bb-4dd9-a2fe-1cdad7a2e82b",
+      "aprobado": true,
+      "comprobaciones": 34,
+      "render": [
+        {
+          "fixture": "report-a4",
+          "html": "0f8f649d1205fa0e8c9da251d341ed469909d03ac161a4c6ca834007ba0543f0",
+          "png": "71254fb26b1d28fbd27a6e52eb5d56d36e037f70ea5b9021ee74c128c8e94f9c",
+          "pages": 1
+        },
+        {
+          "fixture": "report-ticket-80",
+          "html": "6fadb33c2f519ad95f816aab01fff859f5f6a076869dcb0fe54dc074859c85d2",
+          "png": "4235f6af40cdcc3c66fa00961f6f39523254098b6c198a45a977768c174eb288",
+          "pages": 1
+        }
+      ]
+    },
+    "a6": {
+      "aprobado": true,
+      "casos": [
+        "Server fiscal verdict validates paper limits, applicability, and browser session permissions on MySQL",
+        "Angular catalog distinguishes repeated copies and displays report paper format",
+        "Angular report document type persists across reopen, preserves design, and rejects stale metadata on MySQL",
+        "Angular real: create metadata edit duplicate reload delete on MySQL",
+        "Angular real: label create If-Match save reload preview",
+        "Angular A4 and ticket revision-checked save reload and sample preview",
+        "Angular two-tab stale report save, recovery copy, and reload on MySQL",
+        "e-Factura A4 guided creation, reopen, duplicate, revision conflict, save and recovery on MySQL",
+        "e-Ticket 80 mm guided creation, reopen and PDF dimensions on MySQL",
+        "no browser page errors"
+      ]
+    }
+  },
+  "dgi": {
+    "ejecucion": "run-4Obj83",
+    "salida": 1,
+    "fallo": "T-MY-FIX",
+    "esperado": "/designer/{id}",
+    "observado": "/templates",
+    "timeoutMs": 5000,
+    "repeticionSoloTMyFix": 0
+  },
+  "alta": [
+    {
+      "respuestasRetenidas": 0,
+      "post": 201,
+      "pasoPorEditor": true,
+      "destino": "editor",
+      "lecturaPorId": 200,
+      "mismoNombre": true
+    },
+    {
+      "respuestasRetenidas": 2,
+      "post": 201,
+      "pasoPorEditor": true,
+      "destino": "/templates",
+      "lecturaPorId": 200,
+      "mismoNombre": true
+    },
+    {
+      "respuestasRetenidas": 0,
+      "post": 201,
+      "pasoPorEditor": true,
+      "destino": "editor",
+      "lecturaPorId": 200,
+      "mismoNombre": true
+    },
+    {
+      "respuestasRetenidas": 2,
+      "post": 201,
+      "pasoPorEditor": true,
+      "destino": "/templates",
+      "lecturaPorId": 200,
+      "mismoNombre": true
+    }
+  ],
+  "release": {
+    "proyecto": "stage10-4478ad281d3a4f83",
+    "https": {
+      "passed": true,
+      "trustedCertificate": true,
+      "untrustedCaRejected": true,
+      "wrongHostnameRejected": true,
+      "protocols": [
+        {
+          "protocol": "TLSv1.2",
+          "authorized": true
+        },
+        {
+          "protocol": "TLSv1.3",
+          "authorized": true
+        }
+      ],
+      "obsoleteTlsRejected": true,
+      "redirect": 308,
+      "httpApiRejected": 426,
+      "hsts": true
+    },
+    "seguridad": {
+      "passed": true,
+      "checkedRequests": 345,
+      "backends": 2,
+      "checks": [
+        "anonymous",
+        "login",
+        "CSRF",
+        "roles",
+        "tenant lists",
+        "cross-tenant CRUD",
+        "immutable ownership",
+        "based_on",
+        "SQL unchanged on denial",
+        "invoice SQL parity",
+        "session rotation",
+        "expiry",
+        "membership revocation",
+        "disabled user",
+        "shared rate limit",
+        "cross-backend session and logout"
+      ]
+    },
+    "pruebasNest": 18,
+    "restauracion": {
+      "passed": true,
+      "tableCount": 15,
+      "rowCount": 89,
+      "exactTableAndSchemaComparison": true,
+      "corruptArchiveRejected": true,
+      "existingDatabasePreserved": true,
+      "sourceUnchanged": true,
+      "postBackupWritesPreservedOnBackendRollback": true,
+      "restoredCheckpointExcludesLaterWrites": true,
+      "restoredSessionsRevoked": true,
+      "leastPrivilegeGrantsApplied": true,
+      "automaticProductionPromotion": false,
+      "productionReviewReady": false
+    },
+    "salida": 1,
+    "playwrightDotnet": {
+      "expected": 28,
+      "unexpected": 3,
+      "skipped": 0,
+      "flaky": 0,
+      "fallos": [
+        {
+          "archivo": "stage0/tests/editor-roundtrip.spec.ts",
+          "caso": "report-a4: UI save → PostgreSQL → fresh browser → preview and exports"
+        },
+        {
+          "archivo": "stage0/tests/editor-roundtrip.spec.ts",
+          "caso": "report-ticket-80: UI save → PostgreSQL → fresh browser → preview and exports"
+        },
+        {
+          "archivo": "stage8/tests/auth.spec.ts",
+          "caso": "expired session cannot save or fall back locally; unsaved report remains in the editor"
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "tmp/g1-550bf52/ui/angular.log": "6f3ad936f252837b3121f2f0de33cb6d6e4d40ee8e5765bc02b69dffcf8ce81f",
+    "tmp/g1-550bf52/ui/resultados.json": "ee8c78908594c0f82284134f3e3cb5cd628b2c8cb740007b79d95ea473797e48",
+    "tmp/g1-550bf52/alta.json": "f4290a7a1569f917a6e68e78c42585fe615450fbc12638601378703f2ad11d90",
+    "tmp/dgi-r08/run-4Obj83/T-MY-FIX.log": "b5dc0b0bd1137d79c98e4284008e35bb8f75ffe498fea3171bcb9cbcaef69b38",
+    "tmp/dgi-r08/run-4Obj83/T-PAR.log": "836596d00b5a28b61f05135c5d732542fe19d19177f19eb165c0ba3e3a325329",
+    "tmp/g1-550bf52/t-my-fix-repeticion.log": "867ec950796c971160eb4e64dfc702be4d18a4ccd70c92457018b5ab1e4840ed",
+    "e2e/test-results/mysql-a5-414602d2-82bb-4dd9-a2fe-1cdad7a2e82b/report.json": "edad283e9bd165c2b5b1078375bea315f43cf7b5d2bc585add502d92a0f8b3ef",
+    "e2e/test-results/mysql-a5-414602d2-82bb-4dd9-a2fe-1cdad7a2e82b/a6-run.json": "e8e04758fa3248232dd7d75b05d3cec9b1e8aa4644ef1406a6e660b75db639a9",
+    "e2e/test-results/stage10-4478ad281d3a4f83/security.json": "423bf05543e25c5f9014a54f071e0a0831da3f3a4130044c3ea3dc46d88b65c7",
+    "e2e/test-results/stage10-4478ad281d3a4f83/https.json": "85dd13cb312295a96972a7fededd4f9bede4eae0af8dd07742fadbf2840d6572",
+    "e2e/test-results/stage10-4478ad281d3a4f83/recovery.json": "8c141d89fc33a8d0992d7dda699cdfef7d26badd1b9ad3828f7624c3b5fbb450",
+    "e2e/test-results/stage10-4478ad281d3a4f83/dotnet/results.json": "8e70cbf9c9cd0c9984a379b65163d0129f098347fad441cdeb9a95156c2ee68b"
+  }
+}

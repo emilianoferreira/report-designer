@@ -1,0 +1,94 @@
+{
+  "postgres": "16.16 (Debian 16.16-1.pgdg12+1)",
+  "mysql": "8.4.13",
+  "sourceUnchanged": true,
+  "occupiedRejected": true,
+  "rollbackChecks": 3,
+  "oneCentDifferenceDetected": true,
+  "tables": {
+    "companies": {
+      "rows": 2,
+      "columns": 13,
+      "postgresSha256": "6637e38f43f7d770dcacfd7b14766dea3384f286c1e6e55b8fe40fe0aec311b0",
+      "mysqlSha256": "6637e38f43f7d770dcacfd7b14766dea3384f286c1e6e55b8fe40fe0aec311b0"
+    },
+    "currencies": {
+      "rows": 3,
+      "columns": 5,
+      "postgresSha256": "b317481442acf155fcd288da4397d167a0b7c7b72ae7402603f0f785688b04d0",
+      "mysqlSha256": "b317481442acf155fcd288da4397d167a0b7c7b72ae7402603f0f785688b04d0"
+    },
+    "branches": {
+      "rows": 3,
+      "columns": 8,
+      "postgresSha256": "c853c2951b13e774ba575645f37f1e2c30d299a73f34d84770d80754397ea2bd",
+      "mysqlSha256": "c853c2951b13e774ba575645f37f1e2c30d299a73f34d84770d80754397ea2bd"
+    },
+    "contacts": {
+      "rows": 6,
+      "columns": 11,
+      "postgresSha256": "f92e6231bfa70b44d1c03223ced12be9b67b1e8da208201cb5833da50644661e",
+      "mysqlSha256": "f92e6231bfa70b44d1c03223ced12be9b67b1e8da208201cb5833da50644661e"
+    },
+    "invoice_types": {
+      "rows": 5,
+      "columns": 7,
+      "postgresSha256": "f24213e7983bd344e160bbf2fbec7a341d3e21a512e74d786748471967118fd8",
+      "mysqlSha256": "f24213e7983bd344e160bbf2fbec7a341d3e21a512e74d786748471967118fd8"
+    },
+    "articles": {
+      "rows": 14,
+      "columns": 9,
+      "postgresSha256": "92edb5a08e27a79de628652b7fbfaf0cb6fc04b9c33d4e3416b080215eb862fb",
+      "mysqlSha256": "92edb5a08e27a79de628652b7fbfaf0cb6fc04b9c33d4e3416b080215eb862fb"
+    },
+    "invoices": {
+      "rows": 5,
+      "columns": 28,
+      "postgresSha256": "dbca6d2c884d6989bba613fa1a831c8278327a2b9573d844ad8ffd031a3643b1",
+      "mysqlSha256": "dbca6d2c884d6989bba613fa1a831c8278327a2b9573d844ad8ffd031a3643b1"
+    },
+    "invoice_lines": {
+      "rows": 15,
+      "columns": 13,
+      "postgresSha256": "15cef9c37c670d93bab32d7db73f78c8730e122408af83d4eb935e06db0fd9dc",
+      "mysqlSha256": "15cef9c37c670d93bab32d7db73f78c8730e122408af83d4eb935e06db0fd9dc"
+    },
+    "invoice_taxes": {
+      "rows": 5,
+      "columns": 5,
+      "postgresSha256": "4f857ff7f1015bb6c8d3b95a8bf3773094a2743fadfbbc5486f96052827eb58b",
+      "mysqlSha256": "4f857ff7f1015bb6c8d3b95a8bf3773094a2743fadfbbc5486f96052827eb58b"
+    },
+    "report_templates": {
+      "rows": 5,
+      "columns": 12,
+      "postgresSha256": "7956f58cfdb72aef8ac9d0291c09707a8e73554751ad02e8933d2087fc3cfa23",
+      "mysqlSha256": "7956f58cfdb72aef8ac9d0291c09707a8e73554751ad02e8933d2087fc3cfa23"
+    },
+    "auth_users": {
+      "rows": 2,
+      "columns": 5,
+      "postgresSha256": "9145f8365db2de8c3cf200608ec9b7ff605f47d2d26d295b8af8898c8b7edeac",
+      "mysqlSha256": "9145f8365db2de8c3cf200608ec9b7ff605f47d2d26d295b8af8898c8b7edeac"
+    },
+    "auth_memberships": {
+      "rows": 3,
+      "columns": 3,
+      "postgresSha256": "e73dfab63dea30ab0dca0609eb8814bb54ffe54543ab42828fe2e41fa1a62c50",
+      "mysqlSha256": "e73dfab63dea30ab0dca0609eb8814bb54ffe54543ab42828fe2e41fa1a62c50"
+    },
+    "auth_sessions": {
+      "rows": 1,
+      "columns": 5,
+      "postgresSha256": "c723e5df79ec0d6adde4b7fd6785a07e577e1d2ab2f2763e7598ea22cf4ca8f3",
+      "mysqlSha256": "c723e5df79ec0d6adde4b7fd6785a07e577e1d2ab2f2763e7598ea22cf4ca8f3"
+    },
+    "auth_login_limits": {
+      "rows": 1,
+      "columns": 3,
+      "postgresSha256": "54fe1b82d2ad1dad3825e86b5d7c08ce25c18d60eb9912efb2cbe6f8b055b3fb",
+      "mysqlSha256": "54fe1b82d2ad1dad3825e86b5d7c08ce25c18d60eb9912efb2cbe6f8b055b3fb"
+    }
+  }
+}

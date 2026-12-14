@@ -1,10 +1,9 @@
 import { chromium, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { runIsolatedApi } from './concurrency-api.mjs';
-import { login, call } from '../stage8/check-security.mjs';
-process.env.LabelPrinting__Provider = 'Demo';
-await runIsolatedApi({verify: async ({urls,users}) => {
+import { runMySql } from '../mysql-a4/run.mjs';
+import { login, call } from '../support/security-contract.mjs';
+await runMySql({demoLabels:true, verify: async ({urls,users}) => {
   const url=urls[1];
   const alice=await login(url,users.alice), bob=await login(url,users.bob), viewer=await login(url,users.viewer);
   for(const route of ['context','price-lists','articles']) await call(url,null,'GET','/api/label-print/'+route,undefined,401);

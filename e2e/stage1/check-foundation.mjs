@@ -28,7 +28,7 @@ export async function checkFoundation({ root, runDir, env, dbPort, database, pas
   const baseUrl = `http://127.0.0.1:${port}`;
   const connection = `Host=127.0.0.1;Port=${dbPort};Database=${database};Username=stage0_app;Password=${password};Timeout=2;Command Timeout=3;Options=-c default_transaction_read_only=on`;
   const start = (name, connectionString) => launchExecutable(name, dotnet, [dll], {
-    ...baseEnv, ASPNETCORE_URLS: baseUrl, ConnectionStrings__Postgres: connectionString,
+    ...baseEnv, ASPNETCORE_URLS: baseUrl, Database__Provider: 'Postgres', ConnectionStrings__Postgres: connectionString,
   }, path.dirname(dll));
 
   async function response(child, route, status) {

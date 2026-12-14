@@ -1,8 +1,9 @@
-# A5 — persistencia MySQL y comparación con PostgreSQL
+# A5 — persistencia MySQL y comparación con referencias fijas
+
+Ver la [trazabilidad de los 18 casos de NestJS](historical-contracts.md) y sus resultados individuales en el campo `historical` de cada informe.
 
 Ejecutar desde la raíz del checkout. Requiere los prerrequisitos
-A4 (Docker por WSL, Chrome, .NET 10 y dependencias Node) y PostgreSQL embebido
-utilizado por el harness de concurrencia existente.
+A4 (Docker por WSL, Chrome, .NET 10 y dependencias Node de la raíz).
 
 ```powershell
 dotnet restore backend-dotnet/src/ReportDesigner.Api --locked-mode
@@ -11,22 +12,29 @@ dotnet restore backend-dotnet/tools/ProvisionMySqlUser --locked-mode
 dotnet build backend-dotnet/tools/ProvisionMySqlUser --no-restore
 npm run build
 node e2e/mysql-a5/run.mjs
-node e2e/mysql-a2/run.mjs
 node e2e/price-labels/regression.cjs
 node e2e/fiscal-profile/regression.cjs
 ```
 
-No compilar mientras el runner usa las DLL. El runner crea PostgreSQL y MySQL
-independientes de las bases del usuario. Reutiliza las regresiones PostgreSQL,
-el runner A4, autenticación real y dos réplicas MySQL. Transfiere exclusivamente
-fixtures sintéticos de diez tablas, exportando números como texto y fechas UTC
-con seis decimales. No es una herramienta de migración productiva.
+Para ejecutar A4–A6 y Lotes Demo después de compilar, usar `npm run test:mysql`
+con Node 22 desde 22.15.0 (verificado en 22.17.0). No compilar mientras las pruebas usan las DLL. A5 usa el
+contenedor temporal A4, autenticación real y dos instancias .NET. Carga las
+diez tablas sintéticas de `reference.json`, con números como texto y fechas UTC
+con seis decimales. Ejecuta las 345 solicitudes de seguridad contra esas instancias.
+
+En Windows, A5 y A6 requieren también `python3` en WSL. El reenvío automático
+de localhost produjo cortes al guardar diseños (fin de flujo y Winsock 10053)
+en la revisión de `6773011`. Se usa el [transporte local de R-09](../../docs/auditoria-dgi/ETAPA_5_R09.md)
+que mantiene TLS entre el cliente y MySQL con verificación de CA. En Linux se usa TCP directo.
+El navegador comprueba la llegada a `/templates` tras el login antes de iniciar
+el recorrido para evitar dos navegaciones simultáneas. Esta comprobación ocurre
+antes del alta y mantiene abierta la incidencia G1-02.
 
 Comprueba CRUD, If-Match, clientes legacy, eliminación protegida, aislamiento,
 JSON exacto (incluido 1e400), nulos, metadatos y contratos de error. Compara cinco
 comprobantes y un caso con offset, microsegundos y vencimiento bisiesto contra
-build_invoice_data(). Renderiza A4/ticket con datos de ambos endpoints reales:
-compara HTML, capturas y cantidad de páginas; no exige PDFs binariamente iguales.
+las respuestas históricas de `evidence/`. Renderiza A4 y ticket con la respuesta
+de referencia y la respuesta HTTP actual. Compara HTML, capturas y cantidad de páginas.
 
 La regresión de etiquetas y fiscal usa el build Angular con HTTP simulado; no se
 presenta como sustituto del recorrido API real anterior. No cambia snapshots.

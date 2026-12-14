@@ -90,7 +90,6 @@ function connection(user, password) {
 }
 async function runtimeFiles(state) {
   await privateWrite('api.env', [
-    'Database__Provider=MySql',
     `ConnectionStrings__MySql='${connection('study_app', state.passwords.app)}'`,
     'InvoiceData__TimeZone=America/Montevideo',
     'ASPNETCORE_ENVIRONMENT=Development', 'DOTNET_ENVIRONMENT=Development',

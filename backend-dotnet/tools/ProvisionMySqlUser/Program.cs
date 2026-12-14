@@ -3,14 +3,12 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using MySql.Data.MySqlClient;
 using ReportDesigner.Infrastructure.Authentication;
+using ReportDesigner.Infrastructure.Persistence;
 
 // Explicit administrator tool, never invoked by API startup. Secrets arrive via stdin/environment.
 try
 {
-    var settings = new MySqlConnectionStringBuilder(Environment.GetEnvironmentVariable("AUTH_MYSQL_CONNECTION"));
-    if (string.IsNullOrWhiteSpace(settings.Database) || string.IsNullOrWhiteSpace(settings.UserID)
-        || settings.SslMode is not (MySqlSslMode.VerifyCA or MySqlSslMode.VerifyFull))
-        throw new InvalidOperationException("Provide an explicit MySQL administrator connection with verified TLS.");
+    var settings = MySqlSettings.ValidatedConnection(Environment.GetEnvironmentVariable("AUTH_MYSQL_CONNECTION"), "AUTH_MYSQL_CONNECTION");
     var buffer = new char[65537]; var length = 0;
     while (length < buffer.Length)
     {
@@ -25,7 +23,7 @@ try
         throw new InvalidOperationException("Invalid user or memberships.");
     var salt = RandomNumberGenerator.GetBytes(16);
     var hash = Rfc2898DeriveBytes.Pbkdf2(body.password, salt, 600_000, HashAlgorithmName.SHA256, 32);
-    var database = new SessionDatabase(() => new MySqlConnection(settings.ConnectionString), true);
+    var database = new SessionDatabase(() => new MySqlConnection(settings), true);
     await using var connection = database.CreateConnection(); await connection.OpenAsync();
     await using var transaction = await connection.BeginTransactionAsync(IsolationLevel.ReadCommitted);
     async Task<object?> Sql(string sql, params object[] values)

@@ -16,23 +16,16 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        var provider = configuration["Database:Provider"] ?? "Postgres";
+        var provider = configuration["Database:Provider"] ?? "MySql";
         if (provider == "MySql")
         {
-            MySqlConnectionStringBuilder mysql;
-            try { mysql = new MySqlConnectionStringBuilder(configuration.GetConnectionString("MySql")); }
-            catch (ArgumentException) { throw new InvalidOperationException("ConnectionStrings:MySql is invalid."); }
-            if (string.IsNullOrWhiteSpace(mysql.Server) || string.IsNullOrWhiteSpace(mysql.Database)
-                || string.IsNullOrWhiteSpace(mysql.UserID))
-                throw new InvalidOperationException("ConnectionStrings:MySql requires Server, Database and User ID.");
-            if (mysql.SslMode is not (MySqlSslMode.VerifyCA or MySqlSslMode.VerifyFull))
-                throw new InvalidOperationException("MySQL requires TLS with VerifyCA or VerifyFull.");
-            services.AddSingleton(new SessionDatabase(() => new MySqlConnection(mysql.ConnectionString), true));
+            var mysql = MySqlSettings.ValidatedConnection(configuration.GetConnectionString("MySql"), "ConnectionStrings:MySql");
+            services.AddSingleton(new SessionDatabase(() => new MySqlConnection(mysql), true));
             services.AddScoped<SessionStore>();
             var zone = configuration["InvoiceData:TimeZone"];
-            if (string.IsNullOrWhiteSpace(zone)) throw new InvalidOperationException("Configure InvoiceData:TimeZone to match the PostgreSQL session timezone.");
+            if (string.IsNullOrWhiteSpace(zone)) throw new InvalidOperationException("Configure InvoiceData:TimeZone for invoice dates.");
             services.AddSingleton(TimeZoneInfo.FindSystemTimeZoneById(zone));
-            services.AddDbContext<MySqlReportDesignerDbContext>(options => options.UseMySQL(mysql.ConnectionString));
+            services.AddDbContext<MySqlReportDesignerDbContext>(options => options.UseMySQL(mysql));
             services.AddScoped<ITemplateQueries, MySqlTemplateQueries>();
             services.AddScoped<ITemplateCommands, MySqlTemplateCommands>();
             services.AddScoped<MySqlInvoiceDataSource>();
