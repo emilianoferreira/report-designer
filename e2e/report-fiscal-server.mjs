@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { call, login } from './stage8/check-security.mjs';
+import { call, login } from './support/security-contract.mjs';
 
 export async function checkFiscalServer(url, viewer) {
   const path = '/api/fiscal/validation';

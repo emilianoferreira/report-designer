@@ -6,11 +6,11 @@ import {randomBytes,randomUUID,pbkdf2Sync,createHash} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import net from 'node:net';
-import {A,B,login,call} from '../stage8/check-security.mjs';
+import {A,B,login,call} from '../support/security-contract.mjs';
 import {checkBrowser} from './browser.mjs';
 import {startWslLoopback} from './wsl-loopback.mjs';
 
-export async function runMySql({verify,wslLoopback=false}={}) {
+export async function runMySql({verify,wslLoopback=false,demoLabels=false}={}) {
 const root=fileURLToPath(new URL('../../',import.meta.url)),exec=promisify(execFile);
 const command=async(bin,args)=>(await exec(bin,args,{cwd:root,windowsHide:true,maxBuffer:8*1024*1024})).stdout.trim();
 const id=randomUUID().replaceAll('-',''),name='a4-'+id,database='a4_'+id,password=randomBytes(24).toString('hex');
@@ -79,7 +79,8 @@ try {
     });
     const createdUser=await provision({email:' provisioned@a4.invalid ',password,companies:[{id:A,role:'editor'}]});check(createdUser.code===0&&!createdUser.output.includes(password),'explicit administrator provisioning succeeds without exposing password');
     const invalidProvision=await provision({email:'provisioned@a4.invalid',password:password+'changed',companies:[{id:randomUUID(),role:'editor'}]});check(invalidProvision.code===1,'invalid provisioning rolls back');
-    const urls=[await start(cs),await start(cs)];
+    const development=demoLabels?{LabelPrinting__Provider:'Demo'}:{};
+    const urls=[await start(cs,development),await start(cs,development)];
     for(const url of urls)check((await fetch(url+'/health/ready')).status===200,'MySQL auth readiness over verified TLS');
     const provisioned=await login(urls[0],{email:'provisioned@a4.invalid',password});
     const reprovision=await provision({email:'provisioned@a4.invalid',password,companies:[{id:A,role:'viewer'}]});assert.equal(reprovision.code,0);
