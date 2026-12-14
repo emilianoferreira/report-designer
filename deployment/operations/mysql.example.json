@@ -1,0 +1,20 @@
+{
+  "reviewed": false,
+  "writersDrained": false,
+  "source": {
+    "database": "reports",
+    "passfile": "/private/source.cnf",
+    "caFile": "/private/source-ca.pem"
+  },
+  "backupDirectory": "/private/backups",
+  "recipient": "REVIEW_REQUIRED",
+  "restore": {
+    "passfile": "/private/restore.cnf",
+    "caFile": "/private/restore-ca.pem"
+  },
+  "restoreDatabase": "restorecheck_REVIEW_REQUIRED",
+  "archive": "/private/backups/REVIEW_REQUIRED.dump.age",
+  "manifestFile": "/private/backups/REVIEW_REQUIRED.dump.age.json",
+  "manifestSha256": "REVIEW_REQUIRED",
+  "identityFile": "/separate/restore.agekey"
+}
