@@ -37,6 +37,8 @@ def compose(side, *args, web=False, **kwargs):
     files = ["-f", "deployment/compose.yaml"]
     if web:
         files += ["-f", "deployment/preproduction.compose.yaml", "-f", side / "external.yaml"]
+        if side == source and (work / "stub.json").exists():
+            files += ["-f", "deployment/fiscal-advice.compose.yaml", "-f", work / "stub.json"]
         name += "web"
     else:
         files += ["-f", "deployment/development.compose.yaml"]
@@ -54,6 +56,19 @@ def admin(side, sql):
                    input=sql, stderr=sp.DEVNULL)
 
 
+temporary = set()
+
+
+def revoke():
+    for side in tuple(temporary):
+        admin(side, "REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'operator'@'%'; "
+                    "ALTER USER 'operator'@'%' ACCOUNT LOCK;")
+        remaining = admin(side, "SHOW GRANTS FOR 'operator'@'%'")
+        assert remaining.startswith("GRANT USAGE ON *.* TO ") and "\n" not in remaining
+        assert admin(side, "SELECT account_locked FROM mysql.user WHERE user='operator' AND host='%'") == "Y"
+        temporary.remove(side)
+
+
 def initialize(side):
     run("python3", "deployment/init-dev.py", side)
     network = project + side.name + "_data"
@@ -64,8 +79,34 @@ def initialize(side):
     schema = ("designer_dev" if side == source else database).replace("_", "\\_")
     admin(side, f"CREATE USER 'operator'@'%' IDENTIFIED BY '{password}' REQUIRE SSL;\n"
                 f"GRANT {privileges} ON `{schema}`.* TO 'operator'@'%';")
+    temporary.add(side)
     (side / "operator.cnf").write_text(f"[client]\nhost=mysql\nuser=operator\npassword={password}\n")
-    return dict(network=network, passfile=str(side / "operator.cnf"), caFile=str(side / "mysql-ca.pem"))
+    return dict(serverUuid=admin(side, "SELECT @@server_uuid"), network=network, passfile=str(side / "operator.cnf"), caFile=str(side / "mysql-ca.pem"))
+
+
+def prepare_advice():
+    key = source / "synthetic-key"
+    key.write_text("synthetic-only")
+    key.chmod(0o444)
+    env.update(FISCAL_ADVICE_KEY_FILE=str(key), FISCAL_ADVICE_MODEL="test-model")
+    # Trust only within the synthetic environment. No external model or data.
+    (source / "advice.ext").write_text("subjectAltName=DNS:api.openai.com\nextendedKeyUsage=serverAuth\n")
+    run("openssl", "req", "-newkey", "rsa:2048", "-nodes", "-subj", "/CN=api.openai.com",
+        "-keyout", "advice.key", "-out", "advice.csr", cwd=source, stderr=sp.DEVNULL)
+    run("openssl", "x509", "-req", "-in", "advice.csr", "-CA", "mysql-ca.pem", "-CAkey",
+        "ca.key", "-CAcreateserial", "-days", "1", "-extfile", "advice.ext",
+        "-out", "advice.pem", cwd=source, stderr=sp.DEVNULL)
+    stub = {"image": "node:22-bookworm-slim", "command": ["node", "/stub.mjs"],
+            "networks": {"advice": {"aliases": ["api.openai.com"]}},
+            "volumes": [f"{source}/advice.key:/tls/key:ro", f"{source}/advice.pem:/tls/cert:ro",
+                        f"{Path.cwd()}/e2e/stage10/advice-stub.mjs:/stub.mjs:ro"]}
+    (work / "stub.json").write_text(json.dumps({"services": {"provider": stub}}))
+    model = json.loads(compose(source, "-f", "deployment/fiscal-advice.compose.yaml",
+                               "config", "--format", "json"))
+    assert model["networks"]["data"]["internal"] and not model["networks"]["advice"].get("internal")
+    assert set(model["services"]["mysql"]["networks"]) == {"data"}
+    assert set(model["services"]["api-dotnet"]["networks"]) == {"advice", "application", "data"}
+    assert not model["services"]["mysql"].get("ports")
 
 
 def probe(mode):
@@ -111,6 +152,7 @@ def images():
 up = ["up", "-d", "--no-build", "--wait", "--wait-timeout", "120"]
 try:
     origin = initialize(source)
+    prepare_advice()
     destination = initialize(target)
     compose(source, "--profile", "tools", "build")
     # Build a compatible prior revision independently of the candidate.
@@ -129,6 +171,7 @@ try:
     compose(source, "run", "--rm", "-T", "--no-deps", "provision", input=(source / "user.json").read_text())
     compose(source, *up, web=True)
     probe("seed")
+    passed("fiscal advice via synthetic HTTPS provider and isolated MySQL network")
     env["MAINTENANCE_MODE"] = "1"
     compose(source, *up, "--no-deps", "gateway", web=True)
     probe("maintenance")
@@ -140,13 +183,15 @@ try:
     config = dict(reviewed=True, source=dict(origin, database="designer_dev"),
                   backupDirectory=str(vault), recipient=recipient, writersDrained=True)
     operation("backup", dict(config, writersDrained=False), "drain writers and freeze DDL first")
+    operation("backup", dict(config, source=dict(config["source"], serverUuid=destination["serverUuid"])),
+              "server identity or connection failed")
     backup = operation("backup", config)
     passed("encrypted backup and unchanged source")
     archive = Path(backup["archive"])
     manifest = Path(backup["manifestFile"])
     shutil.copyfile(manifest, evidence / "manifest.json")
     (evidence / "manifest.sha256").write_text(backup["manifestSha256"] + "  manifest.json\n")
-    restore = dict(backup, reviewed=True, restore=destination, restoreDatabase=database,
+    restore = dict(backup, reviewed=True, source={"serverUuid": origin["serverUuid"]}, restore=destination, restoreDatabase=database,
                    identityFile=str(work / "identity"))
     corrupt = vault / "damaged.dump.age"
     shutil.copyfile(archive, corrupt)
@@ -161,6 +206,8 @@ try:
         (dict(identityFile=str(work / "wrong")), "decryption failed"),
         (dict(restoreDatabase="designer_dev"), "protected source"),
         (dict(restoreDatabase="report_designer_study"), "invalid target"),
+        (dict(source=destination), "unexpected archive source"),
+        (dict(restore=dict(destination, serverUuid=origin["serverUuid"])), "server identity or connection failed"),
         (dict(restore=origin), "protected source server"),
     ]:
         operation("restore-check", {**restore, **override}, reason)
@@ -172,6 +219,10 @@ try:
     (evidence / "verification.json").write_text(json.dumps(result, indent=2))
     passed("schema, all 14 tables, session revocation")
     operation("restore-check", restore, "target exists")
+    assert result["target"]["uuid"] == destination["serverUuid"]
+    assert result["source"]["uuid"] == origin["serverUuid"]
+    revoke()
+    passed("temporary grants revoked and operator accounts locked on both servers")
     grant_application()
     env["MAINTENANCE_MODE"] = "0"
     compose(target, *up, web=True)
@@ -195,7 +246,10 @@ try:
     (evidence / "images.json").write_text(json.dumps(dict(candidate=current, previous=previous), indent=2))
     passed("G6")
 finally:
-    for side in (target, source):
-        if (side / "external.yaml").exists():
-            for web in (True, False):
-                compose(side, "stop", web=web)
+    try:
+        revoke()
+    finally:
+        for side in (target, source):
+            if (side / "external.yaml").exists():
+                for web in (True, False):
+                    compose(side, "stop", web=web)

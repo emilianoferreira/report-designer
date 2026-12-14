@@ -1,0 +1,14 @@
+# Optional. Only the API receives outbound connectivity and a runtime key.
+services:
+  api-dotnet:
+    networks: [advice]
+    environment:
+      FiscalAdvice__Enabled: "true"
+      FiscalAdvice__OpenAI__Model: ${FISCAL_ADVICE_MODEL:?Set the approved model}
+    secrets:
+      - fiscal_advice_key
+networks:
+  advice: {}
+secrets:
+  fiscal_advice_key:
+    file: ${FISCAL_ADVICE_KEY_FILE:?Set the private key file path}

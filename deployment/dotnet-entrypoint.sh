@@ -14,4 +14,11 @@ case "${Database__Provider:-MySql}" in
         ;;
     *) exit 64 ;;
 esac
+if [ "${FiscalAdvice__Enabled:-false}" = true ]; then
+    FiscalAdvice__OpenAI__ApiKey=$(cat /run/secrets/fiscal_advice_key)
+    test -n "$FiscalAdvice__OpenAI__ApiKey"
+    export FiscalAdvice__OpenAI__ApiKey
+    cat /etc/ssl/certs/ca-certificates.crt /run/secrets/mysql-ca.pem > /tmp/api-ca.pem
+    export SSL_CERT_FILE=/tmp/api-ca.pem
+fi
 exec dotnet ReportDesigner.Api.dll

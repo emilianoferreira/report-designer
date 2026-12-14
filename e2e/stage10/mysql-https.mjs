@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { call, login } from '../support/security-contract.mjs';
+import { A, B, call, login } from '../support/security-contract.mjs';
 
 const [, , mode, work] = process.argv;
 const source = ['seed', 'original', 'maintenance'].includes(mode);
@@ -14,6 +14,11 @@ assert.ok(ready.headers.has('strict-transport-security'));
 if (mode === 'seed') {
   const auth = await login(url, {email, password});
   assert.match(auth.header, /; secure/i);
+  const advice = await fetch(url + '/api/fiscal/advice', {method:'POST', headers:{
+    cookie:auth.cookie, 'X-CSRF-Token':auth.session.csrf_token, 'Content-Type':'application/json'
+  }, body:JSON.stringify({ruleId:'PAP-01', status:'pending'})});
+  assert.equal(advice.status, 200);
+  assert.deepEqual(await advice.json(), {explanation:'Synthetic advice'});
   const templates = [];
   for (const name of ['report-a4', 'report-ticket-80', 'price-label']) {
     const payload = JSON.parse(readFileSync('e2e/stage0/fixtures/' + name + '.json'));
@@ -40,9 +45,24 @@ if (mode === 'seed') {
     auth = await login(url, {email, password});
     assert.match(auth.header, /; secure/i);
     save('new-session', auth);
+    assert.equal(auth.session.company_id, A);
     const invoices = await call(url, auth, 'GET', '/api/invoices');
     assert.equal(invoices.length, 1);
     await call(url, auth, 'GET', '/api/invoices/' + invoices[0].id + '/data');
+    const second = await login(url, {email, password});
+    const response = await fetch(url + '/api/auth/company', {method:'POST', headers:{
+      cookie:second.cookie, 'X-CSRF-Token':second.session.csrf_token, 'Content-Type':'application/json'
+    }, body:JSON.stringify({company_id:B})});
+    assert.equal(response.status, 200);
+    const viewer = {cookie:response.headers.get('set-cookie').split(';')[0], session:await response.json()};
+    assert.equal(viewer.session.company_id, B);
+    assert.deepEqual(await call(url, viewer, 'GET', '/api/templates'), []);
+    assert.deepEqual(await call(url, viewer, 'GET', '/api/invoices'), []);
+    await call(url, viewer, 'GET', '/api/templates/' + state.templates[0].id, undefined, 404);
+    await call(url, viewer, 'GET', '/api/invoices/' + invoices[0].id + '/data', undefined, 404);
+    const payload = JSON.parse(readFileSync('e2e/stage0/fixtures/report-a4.json'));
+    await call(url, viewer, 'POST', '/api/templates', {...payload, company_id:B}, 403);
+    await call(url, auth, 'POST', '/api/templates', {...payload, company_id:B}, 403);
   }
   if (mode === 'rollback') auth = read('new-session');
   for (const expected of state.templates) {
