@@ -1,7 +1,7 @@
 upstream api_backend {
     zone api_backend 64k;
     resolver 127.0.0.11 valid=2s ipv6=off;
-    server ${API_UPSTREAM} resolve;
+    server api-dotnet:8080 resolve;
     keepalive 16;
 }
 
@@ -11,7 +11,7 @@ server {
     root /usr/share/nginx/html;
     index index.html;
     server_tokens off;
-    # Angular can embed images in template_json. Keep this above both API parsers' limits.
+    # Angular can embed images in template_json. Keep this above the API request limit.
     client_max_body_size 32m;
     add_header X-Content-Type-Options nosniff always;
 

@@ -16,7 +16,7 @@ import { checkRecovery } from '../stage10/check-recovery.mjs';
 export async function runIsolated({ withHttps = false, withRecovery = false } = {}) {
 const stage = withRecovery ? 'stage10' : withHttps ? 'stage9' : 'stage8';
 assert.ok(!withRecovery||withHttps);
-let reusedImages;let recovery;let activeDatabase;
+let recovery;let activeDatabase;
 let transport = globalThis.fetch;
 const fetch = (...args) => transport(...args);
 const login = (url,user) => loginRequest(url,user,fetch);
@@ -25,8 +25,8 @@ let browserEnvironment = {};
 let browserAndContractCases = 0;
 let gatewayContainer;
 const root = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
-const requireServer = createRequire(path.join(root, 'server/package.json'));
-const { Client } = requireServer('pg');
+const requireRoot = createRequire(import.meta.url);
+const { Client } = requireRoot('pg');
 if (process.argv.length > 2) throw new Error('This suite accepts no arguments. Original snapshots are frozen; recording is disabled.');
 const runId = randomUUID();
 const project = stage + '-' + runId.replaceAll('-', '').slice(0, 16);
@@ -70,27 +70,25 @@ async function freePort() {
   await new Promise(resolve => socket.close(resolve));
   return port;
 }
-const [dbPort, dotnetPort, nestjsPort, webPort, httpsPort, redirectPort] = await Promise.all([freePort(), freePort(), freePort(), freePort(), freePort(), freePort()]);
-assert.equal(new Set([dbPort, dotnetPort, nestjsPort, webPort, httpsPort, redirectPort]).size, 6);
+const [dbPort, dotnetPort, checkPort, webPort, httpsPort, redirectPort] = await Promise.all([freePort(), freePort(), freePort(), freePort(), freePort(), freePort()]);
+assert.equal(new Set([dbPort, dotnetPort, checkPort, webPort, httpsPort, redirectPort]).size, 6);
 const override = path.join(sandbox, 'isolated.json');
 const publicEnv = path.join(sandbox, 'public.env');
 const composeEnv = { ...process.env, RELEASE_TAG: project, IMAGE_PREFIX: project, PUBLIC_HOST: withHttps ? '127.0.0.1' : 'localhost',
-  HTTP_BIND: '127.0.0.1', HTTP_PORT: String(webPort), API_UPSTREAM: 'api-dotnet:8080',
-  DB_HOST: 'pg-test', DB_PORT: '5432', DB_NAME: database, DB_USERNAME: 'stage0_app', SECRETS_DIR: secrets, COMPOSE_PROFILES: '', AUTH_SECURE_COOKIE: withHttps ? 'true' : 'false',
+  SECRETS_DIR: secrets, COMPOSE_PROFILES: '', AUTH_SECURE_COOKIE: withHttps ? 'true' : 'false',
   HTTPS_PORT:String(httpsPort),REDIRECT_PORT:String(redirectPort),PREPRODUCTION_BIND:'127.0.0.1',
-  TLS_CERT_FILE:path.join(secrets,'https-fullchain.pem'),TLS_KEY_FILE:path.join(secrets,'https-private.key'),PRODUCTION_BIND:'127.0.0.1',MAINTENANCE_MODE:'0',
-  WEB_IMAGE:`${project}/web:${project}`,DOTNET_IMAGE:`${project}/api-dotnet:${project}`,NESTJS_IMAGE:`${project}/api-nestjs:${project}`,GATEWAY_IMAGE:'nginxinc/nginx-unprivileged:1.30-alpine' };
+  TLS_CERT_FILE:path.join(secrets,'https-fullchain.pem'),TLS_KEY_FILE:path.join(secrets,'https-private.key'), MAINTENANCE_MODE:'0' };
 const composeArgs = ['compose', '--project-name', project, '--env-file', publicEnv,
-  '-f', path.join(root, 'deployment/legacy.compose.yaml'), ...(withHttps ? ['-f',path.join(root,withRecovery?'deployment/legacy.production.compose.yaml':'deployment/legacy.preproduction.compose.yaml')] : []), '-f', override];
+  '-f', path.join(root, 'deployment/postgres-test.compose.yaml'), ...(withHttps ? ['-f',path.join(root,'deployment/preproduction.compose.yaml')] : []), '-f', override];
 const compose = (name, args, options = {}) => execute(name, docker, [...composeArgs, ...args], { env: composeEnv, ...options });
 const webUrl = withHttps ? `https://127.0.0.1:${httpsPort}` : `http://127.0.0.1:${webPort}`;
 const httpUrl = `http://127.0.0.1:${redirectPort}`;
 const dotnetUrl = `http://127.0.0.1:${dotnetPort}`;
-const nestjsUrl = `http://127.0.0.1:${nestjsPort}`;
+const checkUrl = `http://127.0.0.1:${checkPort}`;
 let ca; let users; let currentIdentity; let securityChecks;
 const env = { ...process.env, DB_HOST: '127.0.0.1', DB_PORT: String(dbPort), DB_NAME: database,
   DB_USERNAME: 'stage0_app', DB_PASSWORD: password, STAGE0_CA_FILE: path.join(secrets, 'pg-ca.pem'),
-  STAGE0_RUN_ID: runId, STAGE0_API_URL: nestjsUrl, STAGE0_UI_URL: webUrl, STAGE0_RECORD: '0' };
+  STAGE0_RUN_ID: runId, STAGE0_API_URL: dotnetUrl, STAGE0_UI_URL: webUrl, STAGE0_RECORD: '0' };
 const client = user => new Client({ host: '127.0.0.1', port: dbPort, database,
   user, password: user === 'stage8_admin' ? adminPassword : password, ssl: { ca, rejectUnauthorized: true } });
 
@@ -102,10 +100,8 @@ async function ready() {
   }
   throw new Error('Packaged web/API not ready');
 }
-async function switchBackend(upstream) {
-  assert.ok(['api-dotnet:8080', 'api-nestjs:3000'].includes(upstream));
-  composeEnv.API_UPSTREAM = upstream;
-  await compose('switch-web', ['up', '-d', '--no-build', '--no-deps', '--force-recreate', '--wait', '--wait-timeout', '120', 'web']);
+async function recreateProxy() {
+  await compose('recreate-web', ['up', '-d', '--no-build', '--no-deps', '--force-recreate', '--wait', '--wait-timeout', '120', 'web']);
   await ready();
   if (withHttps) assert.equal(await compose('gateway-identity',['ps','-q','gateway'],{capture:true}),gatewayContainer);
   // The same authenticated cookie must survive proxy replacement.
@@ -114,8 +110,8 @@ async function switchBackend(upstream) {
     assert.equal(session.company_id,currentIdentity.session.company_id);
     const marker=stage+'-'+randomUUID();
     await call(webUrl,currentIdentity,'GET','/api/templates/'+marker,undefined,500);
-    const selected=await compose('selected-log',['logs','--no-color',upstream.split(':')[0]],{capture:true});
-    const other=await compose('other-log',['logs','--no-color',upstream.startsWith('api-dotnet')?'api-nestjs':'api-dotnet'],{capture:true});
+    const selected=await compose('selected-log',['logs','--no-color','api-dotnet'],{capture:true});
+    const other=await compose('other-log',['logs','--no-color','api-check'],{capture:true});
     assert.ok(selected.includes(marker),'The selected backend must receive the authenticated request');
     assert.ok(!other.includes(marker),'The proxy must not retry against the other backend');
   }
@@ -139,26 +135,6 @@ async function baseline(backend) {
   const result=JSON.parse(await readFile(path.join(directory,'results.json'),'utf8'));
   assert.equal(result.stats.unexpected,0);assert.equal(result.stats.skipped,0);
   browserAndContractCases+=result.stats.expected;
-}
-async function legacyRegression() {
-  await writeFile(path.join(secrets,'test-users.json'),JSON.stringify(users),{mode:0o600});
-  const testDb=client('stage0_app');
-  await testDb.connect();
-  try { await testDb.query('DELETE FROM auth_login_limits'); } finally { await testDb.end(); }
-  // Use Linux dependencies from the same build stage, never the host's Windows native modules.
-  const testsImage=`${project}/nestjs-tests:${project}`;
-  if(reusedImages) {
-    const original=reusedImages.project+'/nestjs-tests:'+reusedImages.project;
-    await execute('reuse-nestjs-tests',docker,['tag',original,testsImage]);
-  } else await compose('nestjs-test-image',['--profile','test-tools','build','nestjs-tests']);
-  const testEnvironment=path.join(secrets,'nestjs-test.env');
-  await writeFile(testEnvironment,Object.entries({DB_HOST:'pg-test',DB_PORT:'5432',DB_NAME:database,DB_USERNAME:'stage0_app',DB_PASSWORD:password,
-    NODE_ENV:'test',PGSSLMODE:'verify-full',NODE_EXTRA_CA_CERTS:'/run/tests/pg-ca.pem',STAGE0_RUN_ID:runId,STAGE8_TEST_USERS:'/run/tests/test-users.json'})
-    .map(([key,value])=>key+'='+value).join('\n')+'\n',{mode:0o600});
-  await execute('nestjs-regression',docker,['run','--rm','--name',project+'-nestjs-regression','--network',project+'_default',
-    '--label','com.docker.compose.project='+project,'--label','com.docker.compose.service=nestjs-regression',
-    '--env-file',testEnvironment,'--mount',`type=bind,src=${secrets},dst=/run/tests,readonly`,testsImage,
-    'node','node_modules/jest/bin/jest.js','--config','test/jest-e2e.json','--runInBand','--forceExit']);
 }
 async function setMaintenance(enabled) {
   composeEnv.MAINTENANCE_MODE=enabled?'1':'0';
@@ -205,7 +181,14 @@ try {
   assert.equal(existing, '');
   assert.equal(await execute('volume-collision', docker, ['volume', 'ls', '-q', '--filter', `label=com.docker.compose.project=${project}`], { capture: true }), '');
   await writeFile(publicEnv, '# All isolated settings are explicit in the runner environment.\n');
-  await writeFile(override, JSON.stringify({ services: {
+  const pool = process.env.PG_TEST_SUBNET;
+  if (pool) assert.match(pool, /^10\.(?:25[0-5]|2[0-4]\d|1?\d?\d)\.(?:25[0-5]|2[0-4]\d|1?\d?\d)$/);
+  await writeFile(override, JSON.stringify({
+    ...(pool ? {networks: {
+      default: {ipam: {config: [{subnet: pool+'.0/28'}]}},
+      front: {ipam: {config: [{subnet: pool+'.16/28'}]}}
+    }} : {}),
+    services: {
     'pg-test': { image: 'postgres:16-bookworm', environment: { POSTGRES_USER: 'stage8_admin', POSTGRES_DB: database, POSTGRES_PASSWORD_FILE: '/run/secrets/PG_ADMIN_PASSWORD' },
       ports: [`127.0.0.1:${dbPort}:5432`], volumes: [...(withRecovery?[`${secrets}:/run/operations:ro`]:[]),'test_pgdata:/var/lib/postgresql/data', `${secrets}/server.crt:/run/tls/server.crt:ro`, `${secrets}/server.key:/run/tls/server.key:ro`],
       secrets: [{ source: 'pg_admin_password', target: 'PG_ADMIN_PASSWORD' }],
@@ -213,11 +196,9 @@ try {
       // initdb briefly starts a socket-only server; wait for the final TCP/TLS server.
       healthcheck: { test: ['CMD-SHELL', `pg_isready -h 127.0.0.1 -U stage8_admin -d ${database}`], interval: '2s', timeout: '3s', retries: 30 } },
     'api-dotnet': { ports: [`127.0.0.1:${dotnetPort}:8080`], depends_on: { 'pg-test': { condition: 'service_healthy' } } },
-    'api-nestjs': { ports: [`127.0.0.1:${nestjsPort}:3000`], depends_on: { 'pg-test': { condition: 'service_healthy' } } },
-    'nestjs-tests': { image:`${project}/nestjs-tests:${project}`,profiles:['test-tools'],
-      build:{context:root,dockerfile:'deployment/api-nestjs.Dockerfile',target:'build'} },
+    'api-check': { ports: [`127.0.0.1:${checkPort}:8080`], depends_on: { 'pg-test': { condition: 'service_healthy' } } },
+    ...(!withHttps ? {web: {ports: ['127.0.0.1:'+webPort+':8080']}} : {})
   }, volumes: { test_pgdata: {} }, secrets: { pg_admin_password: { file: path.join(secrets, 'PG_ADMIN_PASSWORD') } } }, null, 2));
-  await writeFile(path.join(secrets, 'DB_PASSWORD'), password, { mode: 0o644 });
   await writeFile(path.join(secrets, 'PG_ADMIN_PASSWORD'), adminPassword, { mode: 0o644 });
   await writeFile(path.join(secrets, 'ConnectionStrings__Postgres'),
     `Host=pg-test;Port=5432;Database=${database};Username=stage0_app;Password=${password};SSL Mode=VerifyFull;Root Certificate=/run/secrets/pg-ca.pem;Timeout=5;Command Timeout=30`, { mode: 0o644 });
@@ -244,28 +225,15 @@ try {
     await execute('browser-trust-ca','certutil',['-A','-d','sql:'+trustDb,'-n',stage+'-isolated-ca','-t','C,,','-i',env.STAGE0_CA_FILE]);
     browserEnvironment={NODE_EXTRA_CA_CERTS:env.STAGE0_CA_FILE,STAGE9_HTTPS:'1',STAGE9_CA_SUBJECT:stage+'-isolated-ca',STAGE9_BROWSER_HOME:browserHome,STAGE9_UNTRUSTED_HOME:untrustedHome,STAGE9_HTTP_URL:httpUrl};
   }
-  console.log('[isolated] Building all three production Dockerfiles.');
+  console.log('[isolated] Building the web and .NET Dockerfiles.');
   await compose('compose-config', ['config', '--quiet']);
   if (withHttps) {
     const configuration=JSON.parse(await compose('resolved-profile',['config','--format','json'],{capture:true}));
     assert.equal(configuration.services.web.ports?.length||0,0,'preproduction web must not publish HTTP');
     assert.equal(String(configuration.services['api-dotnet'].environment.Auth__SecureCookie),'true');
-    assert.equal(String(configuration.services['api-nestjs'].environment.AUTH_SECURE_COOKIE),'true');
+    assert.equal(String(configuration.services['api-check'].environment.Auth__SecureCookie),'true');
   }
-  if (withRecovery&&process.env.STAGE10_IMAGES_FILE) {
-    reusedImages=JSON.parse(await readFile(path.resolve(process.env.STAGE10_IMAGES_FILE),'utf8'));
-    assert.equal(reusedImages.passed,true);assert.equal(reusedImages.https,true);assert.equal(reusedImages.images.length,3);
-    const changes=await execute('application-source-diff','git',['-c','safe.directory='+root,'-c','core.autocrlf=true','-c','core.safecrlf=false','diff','--name-only','ca454e5','--','src','public','server/src','server/test','backend-dotnet/src','contracts','package-lock.json','server/package-lock.json','angular.json','deployment/web.Dockerfile','deployment/api-dotnet.Dockerfile','deployment/api-nestjs.Dockerfile','deployment/dotnet-entrypoint.sh','deployment/nestjs-entrypoint.sh','deployment/nginx/default.conf.template'],{capture:true});
-    assert.equal(changes,'','Do not reuse images after changing application inputs');
-    for(const [i,name] of ['web','api-dotnet','api-nestjs'].entries()) {
-      const image=reusedImages.images[i];assert.match(image.id,/^sha256:[a-f0-9]{64}$/);
-      assert.equal(await execute('verify-'+name,docker,['image','inspect','--format','{{.Id}}',image.id],{capture:true}),image.id);
-      await execute('tag-'+name,docker,['tag',image.id,project+'/'+name+':'+project]);
-    }
-  } else if (withRecovery) {
-    const buildArgs=['compose','--project-name',project,'--env-file',publicEnv,'-f',path.join(root,'deployment/legacy.compose.yaml'),'-f',path.join(root,'deployment/legacy.preproduction.compose.yaml'),'-f',override,'build'];
-    await execute('image-builds',docker,buildArgs,{env:composeEnv});
-  } else await compose('image-builds', ['build']);
+  await compose('image-builds', ['build']);
   await execute('postgres-pull', docker, ['pull', 'postgres:16-bookworm']);
   await execute('postgres-key-permissions', docker, ['run', '--rm', '--label', `isolated.owner=${project}`,
     '--mount', `type=bind,src=${secrets},dst=/tls`, '--entrypoint', 'sh', 'postgres:16-bookworm', '-c', 'chown 999:999 /tls/server.key && chmod 600 /tls/server.key']);
@@ -303,7 +271,7 @@ try {
   assert.equal((await fetch(dotnetUrl + '/reference/openapi.json')).status, 404);
   const state = JSON.parse(await compose('state', ['ps', '--all', '--format', 'json'], { capture: true }).then(text => text.trim().startsWith('[') ? text : '[' + text.split('\n').filter(Boolean).join(',') + ']'));
   assert.ok(state.every(service => service.State === 'running' && service.Health === 'healthy'));
-  for (const service of ['web', 'api-dotnet', 'api-nestjs',...(withHttps?['gateway']:[])]) {
+  for (const service of ['web', 'api-dotnet', 'api-check',...(withHttps?['gateway']:[])]) {
     const uid = await compose(`uid-${service}`, ['exec', '-T', service, 'id', '-u'], { capture: true });
     assert.notEqual(uid, '0');
     if (service !== 'web') {
@@ -322,11 +290,10 @@ try {
   } finally { await db.end(); }
   const securityDb=client('stage0_app');
   await securityDb.connect();
-  try { securityChecks=await checkSecurity({urls:[dotnetUrl,nestjsUrl],db:securityDb,users,root,resultsDir}); }
+  try { securityChecks=await checkSecurity({urls:[dotnetUrl,checkUrl],db:securityDb,users,root,resultsDir}); }
   finally { await securityDb.end(); }
   currentIdentity=await login(webUrl,users.alice);
   if(withRecovery) {
-    await legacyRegression();
     const passfile=path.join(secrets,'operations.pgpass');
     await writeFile(passfile,'127.0.0.1:'+dbPort+':*:stage8_admin:'+adminPassword+'\npg-test:5432:*:stage8_admin:'+adminPassword+'\n',{mode:0o600});
     const source={host:'127.0.0.1',port:dbPort,database,user:'stage8_admin',caFile:env.STAGE0_CA_FILE,passfile};
@@ -336,10 +303,9 @@ try {
       'pg-test',name,...args],env:composeEnv});
     const activateRestore=async (targetDatabase,checkpoints)=>{
       const old=currentIdentity;
-      composeEnv.DB_NAME=targetDatabase;
       await writeFile(path.join(secrets,'ConnectionStrings__Postgres'),
         'Host=pg-test;Port=5432;Database='+targetDatabase+';Username=stage0_app;Password='+password+';SSL Mode=VerifyFull;Root Certificate=/run/secrets/pg-ca.pem;Timeout=5;Command Timeout=30');
-      await compose('activate-isolated-restore',['up','-d','--no-build','--no-deps','--force-recreate','--wait','--wait-timeout','180','api-dotnet','api-nestjs','web']);
+      await compose('activate-isolated-restore',['up','-d','--no-build','--no-deps','--force-recreate','--wait','--wait-timeout','180','api-dotnet','api-check','web']);
       await ready();
       await call(webUrl,old,'GET','/api/auth/session',undefined,401);
       currentIdentity=await login(webUrl,users.alice);
@@ -347,39 +313,35 @@ try {
       Object.assign(env,{DB_NAME:targetDatabase,DB_USERNAME:'stage8_admin',DB_PASSWORD:adminPassword});
       activeDatabase=targetDatabase;
     };
-    recovery=await checkRecovery({root,secrets,resultsDir,source,toolCommand,execute,request,switchBackend,setMaintenance,activateRestore,users});
+    recovery=await checkRecovery({root,secrets,resultsDir,source,toolCommand,execute,request,recreateProxy,setMaintenance,activateRestore,users});
   }
   await baseline('dotnet');
-  await switchBackend('api-nestjs:3000');
-  await baseline('nestjs');
-  await switchBackend('api-dotnet:8080');
   const saved = [];
   for (const fixture of ['report-a4', 'report-ticket-80', 'price-label']) {
     const body = JSON.parse(await readFile(path.join(root, 'e2e/stage0/fixtures', fixture + '.json'), 'utf8'));
     if (fixture === 'price-label') body.template_json.containerImageSample = 'x'.repeat(1024 * 1024);
     saved.push(await request('POST', '/api/templates', { ...body, nombre: body.nombre + ' Docker rollback' }, 201));
   }
-  await switchBackend('api-nestjs:3000');
+  await recreateProxy();
   for (const row of saved) {
     assert.deepEqual(await request('GET', `/api/templates/${row.id}`), row);
     const changed = await request('PUT', `/api/templates/${row.id}/design`, { template_json: { ...row.template_json, dockerRollback: { unicode: 'ñ 漢字', amount: 1.2345 } } });
     assert.equal(changed.version, 2);
     Object.assign(row, changed);
   }
-  await switchBackend('api-dotnet:8080');
+  await recreateProxy();
   for (const row of saved) {
     assert.deepEqual(await request('GET', `/api/templates/${row.id}`), row);
     await request('DELETE', `/api/templates/${row.id}`);
   }
   // The final editor run confirms switching back restores actual browser/save/render flows.
   await baseline('dotnet-return');
-  if(!withRecovery) await legacyRegression();
-  const images = await execute('image-identities', docker, ['image', 'inspect', ...['web', 'api-dotnet', 'api-nestjs'].map(name => `${project}/${name}:${project}`),
+  const images = await execute('image-identities', docker, ['image', 'inspect', ...['web', 'api-dotnet'].map(name => `${project}/${name}:${project}`),
     '--format', '{{json .}}'], { capture: true });
   await writeFile(path.join(resultsDir, stage+'.json'), JSON.stringify({ passed: true, project, runId, dockerVersion: version,
     database, tls: true, hostNode: process.version, health: state.map(({ Service, State, Health }) => ({ Service, State, Health })),
-    browserAndContractCases, activeDatabase:activeDatabase||database, reusedImages:!!reusedImages, recovery, https:withHttps, gatewayPreserved:withHttps, legacyNestCases:18, securityChecks, largeDocumentBytes: 1024 * 1024,
-    rollback: '.NET → NestJS → .NET on the same packaged proxy and TLS database',
+    browserAndContractCases, activeDatabase:activeDatabase||database, recovery, https:withHttps, gatewayPreserved:withHttps, securityChecks, largeDocumentBytes: 1024 * 1024,
+    rollback: 'Proxy recreation on the same ASP.NET Core and TLS database',
     images: images.split('\n').map(line => { const image = JSON.parse(line); return { id: image.Id, tags: image.RepoTags, user: image.Config.User }; }),
   }, null, 2));
   console.log('[isolated] Authentication, tenant isolation, Docker/TLS, editor and rollback checks passed.');

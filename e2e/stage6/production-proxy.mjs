@@ -12,7 +12,7 @@ export async function startProductionProxy({ root, runDir, name, port, apiUrl, f
   if (endpoint.hostname !== '127.0.0.1' || endpoint.protocol !== 'http:') throw new Error('Production preview may proxy only to the isolated loopback APIs.');
   const template = await readFile(path.join(root, 'deployment/nginx/default.conf.template'), 'utf8');
   // Same production server block. Only ports, upstream DNS and static-root paths differ locally.
-  const server = template.replaceAll('${API_UPSTREAM}', endpoint.host)
+  const server = template.replace('api-dotnet:8080 resolve', endpoint.host)
     .replace('listen 8080;', `listen 127.0.0.1:${port};`)
     .replace('root /usr/share/nginx/html;', `root "${forwardPath(frontendRoot)}";`);
   const mimeTypes = process.env.NGINX_MIME_TYPES || (process.platform === 'win32'

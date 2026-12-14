@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-export async function checkProduction({ dotnetUrl, nestjsUrl, unavailableUrl, resultsDir }) {
+export async function checkProduction({ dotnetUrl, secondUrl, unavailableUrl, resultsDir }) {
   const checks = [];
   const fetchLocal = (base, route, options) => fetch(base + route, { ...options, signal: AbortSignal.timeout(10_000) });
-  for (const [name, base] of [['dotnet', dotnetUrl], ['nestjs', nestjsUrl]]) {
+  for (const [name, base] of [['dotnet', dotnetUrl], ['replica', secondUrl]]) {
     const index = await fetchLocal(base, '/');
     assert.equal(index.status, 200);
     const html = await index.text();
@@ -33,12 +33,12 @@ export async function checkProduction({ dotnetUrl, nestjsUrl, unavailableUrl, re
       body: JSON.stringify({ nombre: 'Production payload limit', template_json: design }) });
     assert.equal(created.status, 201);
     id = (await created.json()).id;
-    const saved = await fetchLocal(nestjsUrl, `/api/templates/${id}/design`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ template_json: design }) });
+    const saved = await fetchLocal(secondUrl, `/api/templates/${id}/design`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ template_json: design }) });
     assert.equal(saved.status, 200, 'rollback must accept embedded-image-sized documents');
     const loaded = await (await fetchLocal(dotnetUrl, `/api/templates/${id}`)).json();
     assert.equal(loaded.version, 2);
     assert.deepEqual(loaded.template_json, design);
-    checks.push('1 MiB document persists through production proxy and .NET → NestJS → .NET');
+    checks.push('1 MiB document persists through production proxy and .NET → second .NET instance → .NET');
   } finally {
     if (id) assert.equal((await fetchLocal(dotnetUrl, `/api/templates/${id}`, { method: 'DELETE' })).status, 200);
   }
@@ -48,6 +48,6 @@ export async function checkProduction({ dotnetUrl, nestjsUrl, unavailableUrl, re
   assert.equal((await fetchLocal(unavailableUrl, '/api/templates')).status, 502);
   checks.push('unavailable API stays 502; no SPA success or automatic backend retry');
   await writeFile(path.join(resultsDir, 'stage6.json'), JSON.stringify({ passed: true, checks,
-    scope: 'Published .NET Production, compiled NestJS production, optimized Angular and native Nginx. No containers or remote deployment.' }, null, 2));
+    scope: 'Published .NET Production, compiled second .NET instance production, optimized Angular and native Nginx. No containers or remote deployment.' }, null, 2));
   console.log(`[stage6] ${checks.length} production artifact/proxy checks passed.`);
 }

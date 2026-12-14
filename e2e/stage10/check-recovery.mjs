@@ -5,7 +5,7 @@ import path from 'node:path';
 import { backupDatabase, connect, fingerprintDatabase, restoreAndVerify } from '../../deployment/operations/postgres-recovery.mjs';
 import { reviewRelease } from '../../deployment/operations/prepare-release.mjs';
 
-export async function checkRecovery({root,secrets,resultsDir,source,toolCommand,execute,request,switchBackend,setMaintenance,activateRestore,users}) {
+export async function checkRecovery({root,secrets,resultsDir,source,toolCommand,execute,request,recreateProxy,setMaintenance,activateRestore,users}) {
   const review=reviewRelease(JSON.parse(await readFile(path.join(root,'deployment/production.review.json'),'utf8')));
   assert.equal(review.readyForOperatorReview,false);assert.deepEqual(review.automaticActions,[]);
   assert.ok(review.pending.includes('images.web'));
@@ -28,12 +28,12 @@ export async function checkRecovery({root,secrets,resultsDir,source,toolCommand,
   const backupMs=Date.now()-started;
   assert.ok(backup.manifest.bytes>0);assert.ok(backup.manifest.contents.tables.length>=14);
   await setMaintenance(false);
-  // A backend rollback must keep writes that happened after the backup checkpoint.
+  // Proxy recreation must keep writes that happened after the backup checkpoint.
   const sentinel=await request('POST','/api/templates',{nombre:'post-backup write',template_json:{afterBackup:true,unicode:'ñ 漢字'}},201);
-  await switchBackend('api-nestjs:3000');
+  await recreateProxy();
   assert.deepEqual(await request('GET','/api/templates/'+sentinel.id),sentinel);
-  const edited=await request('PUT','/api/templates/'+sentinel.id+'/design',{template_json:{...sentinel.template_json,editedByNest:true}});
-  await switchBackend('api-dotnet:8080');
+  const edited=await request('PUT','/api/templates/'+sentinel.id+'/design',{template_json:{...sentinel.template_json,editedAfterRecreation:true}});
+  await recreateProxy();
   assert.deepEqual(await request('GET','/api/templates/'+sentinel.id),edited);
   const sourceAfterRollback=await fingerprintDatabase(source);
   const administration={...source,database:'postgres'};
@@ -67,7 +67,7 @@ export async function checkRecovery({root,secrets,resultsDir,source,toolCommand,
     encryption:'age public-recipient stream; no plaintext dump file',encryptedBytes:backup.manifest.bytes,archiveSha256:backup.manifest.sha256,
     backupMs,restoreMs,tableCount:restored.tables,rowCount:restored.rows,schemaSha256:restored.schemaSha256,
     exactTableAndSchemaComparison:true,corruptArchiveRejected:true,existingDatabasePreserved:true,sourceUnchanged:true,
-    maintenanceWriteRejection:503,postBackupWritesPreservedOnBackendRollback:true,restoredCheckpointExcludesLaterWrites:true,
+    maintenanceWriteRejection:503,postBackupWritesPreservedOnProxyRecreation:true,restoredCheckpointExcludesLaterWrites:true,
     restoredSessionsRevoked:true,leastPrivilegeGrantsApplied:true,automaticProductionPromotion:false,productionReviewReady:false};
   await writeFile(path.join(resultsDir,'recovery.json'),JSON.stringify(report,null,2));
   return report;

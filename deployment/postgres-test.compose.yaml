@@ -1,0 +1,62 @@
+# Disposable PostgreSQL compatibility tests only (G7).
+
+x-runtime: &runtime
+  restart: unless-stopped
+  init: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  web:
+    <<: *runtime
+    image: ${IMAGE_PREFIX:-report-designer}/web:${RELEASE_TAG:?Set an immutable release tag}
+    build: { context: .., dockerfile: deployment/web.Dockerfile }
+    networks: [default, front]
+    depends_on:
+      api-dotnet: { condition: service_healthy }
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  api-dotnet: &api
+    <<: *runtime
+    image: ${IMAGE_PREFIX:-report-designer}/api-dotnet:${RELEASE_TAG:?Set an immutable release tag}
+    build: { context: .., dockerfile: deployment/api-dotnet.Dockerfile }
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      Database__Provider: Postgres
+      ASPNETCORE_ENVIRONMENT: Production
+      DOTNET_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      Http__MaxRequestBodyBytes: "33554432"
+      Auth__SecureCookie: ${AUTH_SECURE_COOKIE:-true}
+      AllowedHosts: "${PUBLIC_HOST:?Set the public hostname};localhost;127.0.0.1"
+    secrets:
+      - { source: dotnet_connection, target: ConnectionStrings__Postgres }
+      - { source: pg_ca, target: pg-ca.pem }
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, "http://127.0.0.1:8080/health/ready"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+
+  api-check:
+    <<: *api
+    build: !reset null
+
+networks:
+  front: {}
+  default: {}
+
+secrets:
+  dotnet_connection:
+    file: ${SECRETS_DIR}/ConnectionStrings__Postgres
+  pg_ca:
+    file: ${SECRETS_DIR}/pg-ca.pem

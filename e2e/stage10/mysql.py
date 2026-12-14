@@ -175,7 +175,11 @@ try:
     revision = "54cf40202340cc18038e6215eae32bd8b973b263"
     previous_root = work / "previous"
     previous_root.mkdir()
-    run("git", "-c", f"safe.directory={Path.cwd()}", "archive", "--output", work / "previous.tar", revision)
+    run("git", "-c", f"safe.directory={Path.cwd()}", "archive", "--output", work / "previous.tar", revision, "--",
+        "deployment/web.Dockerfile", "deployment/api-dotnet.Dockerfile",
+        "deployment/nginx/default.conf.template", "deployment/dotnet-entrypoint.sh",
+        "backend-dotnet", "contracts", "src", "public", "package.json",
+        "package-lock.json", "angular.json", "tsconfig*.json", ".dockerignore")
     run("tar", "-xf", work / "previous.tar", "-C", previous_root)
     build = work / "previous.json"
     build.write_text(json.dumps({"services": {

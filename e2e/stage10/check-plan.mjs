@@ -12,13 +12,13 @@ export async function checkPlan() {
     secretsDirectory:'/private/secrets',tlsCertificateFile:'/private/tls.pem',tlsPrivateKeyFile:'/private/tls.key',
     maintenanceWindow:'operator window',currentIngress:'operator gateway',writerDrainProcedure:'operator procedure',
     rollbackCriteria:'operator criteria',operator:'operator',monitoringOwner:'operator',rpo:'approved RPO',rto:'approved RTO',
-    images:Object.fromEntries(['web','dotnet','nestjs','gateway'].map(name=>[name,`registry.internal/${name}@sha256:${'a'.repeat(64)}`])),
+    images:Object.fromEntries(['web','dotnet','gateway'].map(name=>[name,`registry.internal/${name}@sha256:${'a'.repeat(64)}`])),
     postgres:{host:'source.internal',port:5432,database:'reports',majorVersion:16,applicationRole:'app',caFile:'/private/pg-ca.pem'},
     backup:{directory:'/private/backups',recipient:'public recipient',passfile:'/private/pgpass',role:'backup',offsiteDestination:'private offsite',retentionDays:30},
     restoreValidation:{host:'restore.internal',port:5432,administrativeRole:'restore',caFile:'/private/pg-ca.pem',passfile:'/private/pgpass',ageIdentityFile:'/private/identity',evidence:'operator evidence'}};
   const ready=reviewRelease(complete);
   assert.deepEqual(ready.pending,[]);assert.deepEqual(ready.automaticActions,[]);assert.equal(ready.productionExecuted,false);
-  for(const image of ['web','dotnet','nestjs','gateway']) {
+  for(const image of ['web','dotnet','gateway']) {
     const invalid=structuredClone(complete);invalid.images[image]='registry.internal/'+image+':latest';
     assert.ok(reviewRelease(invalid).pending.includes('images.'+image));
   }
