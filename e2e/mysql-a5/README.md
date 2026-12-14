@@ -1,5 +1,7 @@
 # A5 — persistencia MySQL y comparación con referencias fijas
 
+Ver la [trazabilidad de los 18 casos de NestJS](historical-contracts.md) y sus resultados individuales en el campo `historical` de cada informe.
+
 Ejecutar desde la raíz del checkout. Requiere los prerrequisitos
 A4 (Docker por WSL, Chrome, .NET 10 y dependencias Node de la raíz).
 

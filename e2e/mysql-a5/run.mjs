@@ -6,6 +6,7 @@ import path from 'node:path';
 import {build} from 'esbuild';
 import {chromium} from '@playwright/test';
 import {securityStore} from './security-store.mjs';
+import {historicalContracts} from './historical-contracts.mjs';
 import {runMySql} from '../mysql-a4/run.mjs';
 import {checkSecurityContract,A,B,login,call} from '../support/security-contract.mjs';
 
@@ -13,7 +14,7 @@ export async function runA5({verify}={}) {
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const directory=path.join(root,'e2e/test-results/mysql-a5-'+randomUUID());await mkdir(directory,{recursive:true});console.log('A5 evidence: '+directory);
 const hash=x=>createHash('sha256').update(x).digest('hex');
-const report={passed:false,checks:[],renders:[]};
+const report={passed:false,checks:[],renders:[],historical:{}};
 const check=(ok,label)=>{assert.ok(ok,label);report.checks.push(label);};
 const literal=value=>value===null?'NULL':value===''?"''":`CONVERT(0x${Buffer.from(String(value),'utf8').toString('hex')} USING utf8mb4)`;
 const bundle=await build({entryPoints:[path.join(root,'e2e/mysql-a1/renderer-entry.ts')],bundle:true,write:false,platform:'browser',format:'iife',tsconfig:path.join(root,'tsconfig.json')});
@@ -55,6 +56,7 @@ try {
         assert.equal(report.securityRequests,345);
         const m=await login(my.urls[0],my.users.alice),other=await login(my.urls[1],my.users.bob),viewer=await login(my.urls[1],my.users.viewer);
         for(const route of ['/api/templates','/api/invoices'])assert.deepEqual(await call(my.urls[0],m,'GET',route),reference.lists[route]);check(true,'seed lists match frozen reference including dates decimal strings and tags');
+        await historicalContracts(my.urls[0],m,other,report.historical);
         const invoices=reference.tables.invoices;
 
         for(const invoice of invoices){const isA=invoice.company_id===A;const a=await expectedInvoice(invoice.id);const b=await call(my.urls[0],isA?m:other,'GET',`/api/invoices/${invoice.id}/data`);assert.deepEqual(b,a);await writeFile(path.join(directory,invoice.id+'.json'),JSON.stringify({reference:a,mysql:b},null,2));check(true,'InvoiceData parity '+invoice.id);}
