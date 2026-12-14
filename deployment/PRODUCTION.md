@@ -11,7 +11,7 @@ Este paquete **prepara** el despliegue; no lo ejecuta. No se conectó una base r
 La ficha [production.review.json](production.review.json) contiene los campos pendientes sin contraseñas. El commit de aplicación propuesto es el aprobado en etapa 9; las imágenes de producción deben publicarse/transportarse y fijarse mediante `repositorio@sha256:<digest>`, incluyendo el gateway. No se acepta una etiqueta mutable como identidad final de release.
 
 ```sh
-npm run release:review
+npm run release:review:legacy
 ```
 
 Este comando es offline: lista campos pendientes y fases, no conecta PostgreSQL, consulta DNS, publica imágenes o arranca contenedores. Devuelve 2 mientras falten datos/revisión. Solo cuando el operador haya revisado los valores se marca status=reviewed; esto registra una revisión, no autoriza ni ejecuta automáticamente el despliegue.
@@ -96,6 +96,6 @@ docker compose -p report-designer-production --env-file deployment/release.env -
 
 ## Validación realizada sin producción
 
-`npm run test:release` ensaya el perfil controlado sobre datos sintéticos. [Alcance y evidencia de etapa 10](../e2e/stage10/README.md). El workflow manual solo ejecuta ese ensayo; no tiene pasos de despliegue, respaldo real, publicación o credenciales de producción.
+`npm run test:release:legacy` ensaya el perfil controlado sobre datos sintéticos. [Alcance y evidencia de etapa 10](../e2e/stage10/README.md). El workflow manual ahora ejecuta [G6](G6.md); no tiene pasos de despliegue, respaldo real, publicación o credenciales de producción.
 
 Referencias: [pg_dump](https://www.postgresql.org/docs/16/app-pgdump.html), [pg_restore](https://www.postgresql.org/docs/16/app-pgrestore.html), [passfiles](https://www.postgresql.org/docs/16/libpq-pgpass.html), [age](https://github.com/FiloSottile/age).

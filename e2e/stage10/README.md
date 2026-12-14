@@ -1,7 +1,9 @@
+> Perfil anterior. Consultar [Docker MySQL](../../deployment/G5.md) y [recuperación MySQL](../../deployment/G6.md) para los ensayos actuales.
+
 # Etapa 10: ensayo de release y recuperación, sin producción
 
 ```sh
-npm run test:release
+npm run test:release:legacy
 ```
 
 La revisión de guardas sin Docker ni conexiones se puede repetir con `node e2e/stage10/check-plan.mjs`; también forma parte del entrypoint de esta etapa.

@@ -1,9 +1,11 @@
+> Perfil anterior. Consultar [Docker MySQL](../../deployment/G5.md) y [recuperación MySQL](../../deployment/G6.md) para los ensayos actuales.
+
 # Etapa 9: preproducción HTTPS aislada
 
 Ejecutar en Linux/WSL con Docker/Compose locales, Node, OpenSSL, dependencias npm de raíz y server, Chromium Linux y `certutil` (Ubuntu: paquete libnss3-tools):
 
 ```sh
-npm run test:preproduction
+npm run test:preproduction:legacy
 ```
 
 Revisar espacio libre tanto en Linux como en el disco anfitrión de WSL. No se hace prune ni se borra caché ajena. No hay parámetros para grabar snapshots. La suite de etapa 8 sigue disponible con `npm run test:security`; ambos entrypoints comparten `e2e/support/run-isolated.mjs`.

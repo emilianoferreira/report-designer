@@ -79,7 +79,7 @@ Puede existir una interrupción breve, incluida la actualización DNS; no se pro
 ## Aceptación local automatizada
 
 ```sh
-npm run test:preproduction
+npm run test:preproduction:legacy
 ```
 
 La [suite de etapa 9](../e2e/stage9/README.md) crea un proyecto Docker aleatorio con PostgreSQL/TLS, certificados, identidades y confianza de navegador temporales, y elimina sus recursos al terminar. No lee `preproduction.env`, secretos reales o producción. El workflow manual preparado en el repositorio ejecuta esa misma suite y conserva evidencia; no publica ni despliega imágenes.
