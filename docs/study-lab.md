@@ -4,6 +4,14 @@ Solo datos sintéticos. No utiliza los despliegues existentes ni PostgreSQL.
 Requisitos: Node 22, SDK .NET 10, VS Code con C#, Docker/Compose en WSL
 (Ubuntu predeterminada en Windows). Ejecutar desde la raíz del repositorio.
 
+La inicialización funciona desde cualquier rama que incluya este script. Cambiar
+de rama o de checkout no aísla Docker. El proyecto, volumen y puerto son fijos.
+Si existe estado propio completo, usar `study:up`. Si faltan marcadores o hay
+recursos ajenos, detenerse e investigar sin adoptar, reemplazar ni borrar nada.
+Para conectar temporalmente una API de práctica, consultar la
+[línea base de Docker](docker-learning/00-baseline.md). VS Code es opcional
+cuando se usa la consola.
+
 ## Preparación y uso cotidiano
 
 0. En Windows, abrir una terminal y ejecutar `npm run study:hold`. Mantenerla
