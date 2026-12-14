@@ -4,9 +4,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 export async function checkTemplateQueries({ root, env, baseUrl, resultsDir }) {
-  const requireServer = createRequire(path.join(root, 'server/package.json'));
-  const { Client } = requireServer('pg');
-  const Ajv = requireServer('ajv');
+  const requireRoot = createRequire(import.meta.url);
+  const { Client } = requireRoot('pg');
+  const Ajv = requireRoot('ajv');
   const contract = JSON.parse(await readFile(path.join(root, 'contracts/openapi.json'), 'utf8'));
   const ajv = new Ajv({ strict: false, allErrors: true });
   ajv.addSchema(contract, 'urn:report-designer:stage2');
@@ -88,21 +88,21 @@ export async function checkTemplateQueries({ root, env, baseUrl, resultsDir }) {
     assert.deepEqual(await snapshot(), before, 'GET endpoints must not mutate rows or timestamps');
 
     await json(`${env.STAGE0_API_URL}/api/templates/${ids[2]}`, 200, {
-      method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nombre: 'Cambio desde NestJS ñ', descripcion: null }),
+      method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nombre: 'Cambio desde API ñ', descripcion: null }),
     });
     const design = { ...JSON.parse(await readFile(path.join(root, 'e2e/stage0/fixtures/price-label.json'), 'utf8')).template_json,
       future: { decimals: 123.4567, nullable: null, caseSensitive: { Nombre: 'ñ', nombre: '漢字' }, array: [1, true, null] } };
     await json(`${env.STAGE0_API_URL}/api/templates/${ids[2]}/design`, 200, {
       method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ template_json: design }),
     });
-    const changed = await parity(`/api/templates/${ids[2]}`, 200, 'fresh state after Nest metadata and design writes');
+    const changed = await parity(`/api/templates/${ids[2]}`, 200, 'fresh state after API metadata and design writes');
     assert.deepEqual(changed.template_json, design);
     assert.equal(changed.version, 3);
-    await parity('/api/templates', 200, 'fresh ordering after Nest writes');
+    await parity('/api/templates', 200, 'fresh ordering after writes');
     await db.query('DELETE FROM report_templates WHERE id = $1', [ids[2]]);
     await parity(`/api/templates/${ids[2]}`, 404, 'deleted row is not cached');
     await writeFile(path.join(resultsDir, 'stage2.json'), JSON.stringify({ passed: true, comparisons: cases.length, cases }, null, 2));
-    console.log(`[stage2] ${cases.length} direct NestJS/.NET comparisons passed (no response normalization).`);
+    console.log(`[stage2] ${cases.length} direct API comparisons passed (no response normalization).`);
   } finally {
     try {
       await db.query('UPDATE report_templates SET based_on = NULL WHERE id = ANY($1::uuid[])', [ids]);

@@ -4,9 +4,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 export async function checkTemplateCommands({ root, env, baseUrl, resultsDir }) {
-  const requireServer = createRequire(path.join(root, 'server/package.json'));
-  const { Client } = requireServer('pg');
-  const Ajv = requireServer('ajv');
+  const requireRoot = createRequire(import.meta.url);
+  const { Client } = requireRoot('pg');
+  const Ajv = requireRoot('ajv');
   const contract = JSON.parse(await readFile(path.join(root, 'contracts/openapi.json'), 'utf8'));
   const ajv = new Ajv({ strict: false, allErrors: true });
   ajv.addSchema(contract, 'urn:report-designer:stage3');
@@ -24,7 +24,7 @@ export async function checkTemplateCommands({ root, env, baseUrl, resultsDir }) 
     const response = await fetch(urls[index] + route, { method, signal: AbortSignal.timeout(10_000),
       ...(data === undefined ? {} : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }) });
     const text = await response.text();
-    assert.equal(response.status, status, `${index ? '.NET' : 'Nest'} ${method} ${route}: ${text}`);
+    assert.equal(response.status, status, `${index ? 'API 2' : 'API 1'} ${method} ${route}: ${text}`);
     if (!text) { assert.equal(method, 'DELETE'); return ''; }
     assert.match(response.headers.get('content-type'), /^application\/json\b/);
     const body = JSON.parse(text);
@@ -95,7 +95,7 @@ export async function checkTemplateCommands({ root, env, baseUrl, resultsDir }) 
       const unchangedTimestamps = updated.map(row => row.updated_at);
       updated = await pair('PUT', route, { version: null }, 200, fixtureName + ': null version resets to 2');
       assert.equal(updated[1].version, 2);
-      assert.deepEqual(updated.map(row => row.updated_at), unchangedTimestamps, 'TypeORM does not touch timestamps when the effective values are unchanged');
+      assert.deepEqual(updated.map(row => row.updated_at), unchangedTimestamps, 'Do not change timestamps when the effective values are unchanged');
       await pair('PUT', index => route(index) + '/design', {}, 200, fixtureName + ': absent design is skipped and omitted from response', { omitDesign: true });
       for (const [suffix, method] of [['/design', 'PUT'], ['', 'DELETE'], ['/duplicate', 'POST'], ['', 'PUT']]) {
         for (const [id, status] of [[missing, 404], ['not-a-uuid', 500]]) {

@@ -4,9 +4,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 export async function checkInvoiceQueries({ root, env, baseUrl, resultsDir }) {
-  const requireServer = createRequire(path.join(root, 'server/package.json'));
-  const { Client } = requireServer('pg');
-  const Ajv = requireServer('ajv');
+  const requireRoot = createRequire(import.meta.url);
+  const { Client } = requireRoot('pg');
+  const Ajv = requireRoot('ajv');
   const contract = JSON.parse(await readFile(path.join(root, 'contracts/openapi.json'), 'utf8'));
   const ajv = new Ajv({ strict: false, allErrors: true });
   ajv.addSchema(contract, 'urn:report-designer:stage4');

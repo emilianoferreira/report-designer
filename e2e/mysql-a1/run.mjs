@@ -70,7 +70,7 @@ try {
           assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
           const pdfPages=(pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length;
           assert.ok(pdfPages>0,'PDF has pages');
-          report.cases.push({backend:index===0?'nestjs':'dotnet',fixture:name,route:`/api/invoices/${invoice}/data`,status:200,input:dataFile,inputSha256:hash(JSON.stringify(data)),htmlSha256:hash(rendered.html),textSha256:hash(text),pdfBytes:pdf.length,pdfPages,checks:['SQL function parity','unauthenticated 401','foreign company 404','API company rendered','API line rendered','API total rendered','no browser errors','PDF generated with pages']});
+          report.cases.push({backend:index===0?'dotnet-1':'dotnet-2',fixture:name,route:`/api/invoices/${invoice}/data`,status:200,input:dataFile,inputSha256:hash(JSON.stringify(data)),htmlSha256:hash(rendered.html),textSha256:hash(text),pdfBytes:pdf.length,pdfPages,checks:['SQL function parity','unauthenticated 401','foreign company 404','API company rendered','API line rendered','API total rendered','no browser errors','PDF generated with pages']});
           await page.close();
         }
       }

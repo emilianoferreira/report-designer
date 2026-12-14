@@ -98,10 +98,6 @@
             "dotnet": {
               "buildTarget": "zureo-report-designer:build:development"
             },
-            "nestjs": {
-              "buildTarget": "zureo-report-designer:build:development",
-              "proxyConfig": "proxy.nestjs.conf.cjs"
-            },
             "production": {
               "buildTarget": "zureo-report-designer:build:production"
             },

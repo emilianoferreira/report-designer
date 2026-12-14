@@ -3,7 +3,7 @@ import { randomBytes, pbkdf2Sync } from 'node:crypto';
 
 // Administrative, explicit tool: reads private JSON from stdin, never prints passwords.
 // AUTH_DATABASE_URL must use a schema-owner/admin credential, not the application role.
-const require = createRequire(new URL('../server/package.json', import.meta.url));
+const require = createRequire(import.meta.url);
 const { Client } = require('pg');
 export async function provisionUser(db, { email, password, companies }) {
   if (typeof email !== 'string' || !email.trim() || email.length > 254 || typeof password !== 'string' || password.length < 12 || password.length > 1024)

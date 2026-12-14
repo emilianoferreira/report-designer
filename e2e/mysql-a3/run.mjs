@@ -3,7 +3,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
-import {createRequire} from 'node:module';
+import EmbeddedPostgres from 'embedded-postgres';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
@@ -19,8 +19,6 @@ const docker=(...args)=>process.platform==='win32'?command('wsl',['-u','root','-
 const image='mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902';
 const password=randomBytes(24).toString('hex');
 const evidence={passed:false,startedAt:new Date().toISOString(),reference:await command('git',['rev-parse','HEAD']),main:await command('git',['rev-parse','main']),database,image,node:process.version,sdk:await command('dotnet',['--version'])};
-const require=createRequire(new URL('../../server/package.json',import.meta.url));
-const {default:EmbeddedPostgres}=await import(pathToFileURL(require.resolve('embedded-postgres')).href);
 const socket=net.createServer();await new Promise(r=>socket.listen(0,'127.0.0.1',r));const port=socket.address().port;await new Promise(r=>socket.close(r));
 const pgDirectory=await mkdtemp(path.join(os.tmpdir(),'a3-postgres-'));
 evidence.postgresDirectory=pgDirectory;

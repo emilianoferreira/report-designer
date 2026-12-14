@@ -87,6 +87,6 @@ export async function checkFoundation({ root, runDir, env, dbPort, database, pas
   await writeFile(path.join(resultsDir, 'stage1.json'), JSON.stringify({
     passed: true, checks: ['build', 'liveness', 'postgres-readiness', env.STAGE6_PRODUCTION ? 'production-reference-hidden' : 'unchanged-contract-reference', 'unavailable-database-errors', 'missing-config-fails-startup'],
   }, null, 2));
-  console.log('[stage1] Foundation checks passed; continuing with all NestJS stage0 tests.');
+  console.log('[stage1] Foundation checks passed; continuing with all stage0 tests.');
   return { baseUrl };
 }

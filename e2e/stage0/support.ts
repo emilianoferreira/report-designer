@@ -1,11 +1,9 @@
 import { test as base, expect, APIRequestContext, APIResponse } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import path from 'node:path';
 
-const requireServer = createRequire(path.resolve(__dirname, '../../server/package.json'));
-const { Client } = requireServer('pg');
-const Ajv = requireServer('ajv');
+const { Client } = require('pg');
+const Ajv = require('ajv');
 const document = JSON.parse(readFileSync(path.resolve(__dirname, '../../contracts/openapi.json'), 'utf8'));
 const ajv = new Ajv({ strict: false, allErrors: true });
 ajv.addSchema(document, 'urn:report-designer:api');

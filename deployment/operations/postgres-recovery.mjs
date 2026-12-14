@@ -7,7 +7,7 @@ import { pipeline } from 'node:stream/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
-const require = createRequire(new URL('../../server/package.json',import.meta.url));
+const require = createRequire(import.meta.url);
 const { Client } = require('pg');
 const pgpass = require('pgpass/lib/helper.js');
 export const identifier = value => '"'+value.replaceAll('"','""')+'"';
