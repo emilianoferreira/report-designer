@@ -1,132 +1,71 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
-/**
- * E2E Tests for Zureo Report Designer
- * Full flow: template list → create → design → preview → save → delete
- *
- * Prerequisites:
- * - Angular dev server running on port 4200
- * - NestJS API running on port 3000
- * - PostgreSQL with seed data
- */
+const headers = { 'X-CSRF-Token': process.env['FLOW_CSRF']! };
 
-const TEST_TEMPLATE_NAME = `E2E Test ${Date.now()}`;
+async function openDesigner(page: Page) {
+  const data = JSON.parse(readFileSync('e2e/stage0/fixtures/report-a4.json', 'utf8'));
+  const response = await page.request.post('/api/templates', { headers, data });
+  expect(response.status()).toBe(201);
+  const created = await response.json();
+  await page.goto('/designer/' + created.id);
+  await expect(page.locator('app-design-canvas')).toBeVisible();
+  return created.id;
+}
 
 test.describe('Template Management Flow', () => {
-
   test('should load the template list page', async ({ page }) => {
     await page.goto('/templates');
     await expect(page).toHaveURL(/\/templates/);
-
-    // Should show the page title or header
-    const heading = page.locator('h1, h2, .page-title').first();
-    await expect(heading).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   });
 
   test('should create a new template', async ({ page }) => {
     await page.goto('/templates');
-
-    // Click the "New" button
-    const newBtn = page.locator('button').filter({ hasText: /nuevo|crear|new/i }).first();
-    await expect(newBtn).toBeVisible({ timeout: 10_000 });
-    await newBtn.click();
-
-    // Fill the form
-    const nameInput = page.locator('input[name="name"], input[placeholder*="nombre" i], input[formcontrolname="name"]').first();
-    await expect(nameInput).toBeVisible({ timeout: 5_000 });
-    await nameInput.fill(TEST_TEMPLATE_NAME);
-
-    // Select document type if available
-    const typeSelect = page.locator('select').first();
-    if (await typeSelect.isVisible()) {
-      await typeSelect.selectOption({ index: 0 });
-    }
-
-    // Submit
-    const saveBtn = page.locator('button[type="submit"], button').filter({ hasText: /guardar|crear|save/i }).first();
-    await saveBtn.click();
-
-    // Should navigate to designer or show template in list
-    await page.waitForTimeout(1000);
+    await expect(page.getByText('Cargando moldes…', {exact:true})).toBeHidden();
+    await page.getByRole('button', {name:'+ Nuevo molde', exact:true}).click();
+    const name = 'E2E ' + Date.now();
+    await page.getByRole('textbox', {name:'Nombre', exact:true}).fill(name);
+    await page.locator('#report-start').selectOption('example');
+    const response = page.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith('/api/templates'));
+    await page.getByRole('button', {name:'Crear molde', exact:true}).click();
+    const result = await response;
+    expect(result.status()).toBe(201);
+    const created = await result.json();
+    expect(created.nombre).toBe(name);
+    await expect(page).toHaveURL('/designer/' + created.id);
   });
 
   test('should open the designer for a template', async ({ page }) => {
-    await page.goto('/templates');
-    await page.waitForTimeout(2000);
-
-    // Click on first template to open designer
-    const templateLink = page.locator('a[routerLink], .mold-card, .template-item').first();
-    if (await templateLink.isVisible()) {
-      await templateLink.click();
-      await page.waitForTimeout(2000);
-
-      // Should be in the designer page
-      // Look for canvas, toolbox, or properties panel
-      const designerIndicator = page.locator('.design-canvas, .toolbox, .canvas-wrapper, .designer-container').first();
-      await expect(designerIndicator).toBeVisible({ timeout: 10_000 });
-    }
+    const id = await openDesigner(page);
+    await expect(page).toHaveURL('/designer/' + id);
   });
 
   test('should show toolbox with categories', async ({ page }) => {
-    await page.goto('/templates');
-    await page.waitForTimeout(2000);
-
-    const templateLink = page.locator('a[routerLink], .mold-card, .template-item').first();
-    if (await templateLink.isVisible()) {
-      await templateLink.click();
-      await page.waitForTimeout(2000);
-
-      // Toolbox should have categories
-      const toolbox = page.locator('.toolbox, app-toolbox').first();
-      if (await toolbox.isVisible()) {
-        // Should have basic categories
-        await expect(toolbox.locator('text=Texto, text=Datos, text=Formas').first()).toBeVisible();
-      }
-    }
+    await openDesigner(page);
+    const toolbox = page.locator('app-toolbox');
+    await expect(toolbox.getByRole('button', {name:'Texto', exact:true})).toBeVisible();
+    await expect(toolbox.locator('.category-label').first()).toBeVisible();
   });
 
   test('should toggle preview mode', async ({ page }) => {
-    await page.goto('/templates');
-    await page.waitForTimeout(2000);
-
-    const templateLink = page.locator('a[routerLink], .mold-card, .template-item').first();
-    if (await templateLink.isVisible()) {
-      await templateLink.click();
-      await page.waitForTimeout(2000);
-
-      // Look for preview toggle button
-      const previewBtn = page.locator('button').filter({ hasText: /vista previa|preview/i }).first();
-      if (await previewBtn.isVisible()) {
-        await previewBtn.click();
-        await page.waitForTimeout(2000);
-
-        // Preview should show an iframe or rendered HTML
-        const preview = page.locator('iframe, .preview-container, .preview-frame').first();
-        await expect(preview).toBeVisible({ timeout: 10_000 });
-      }
-    }
+    await openDesigner(page);
+    await page.getByRole('button', {name:'Vista Previa', exact:true}).click();
+    await expect(page.frameLocator('iframe').locator('body')).toContainText(/\S/);
   });
 
   test('should save template design', async ({ page }) => {
-    await page.goto('/templates');
-    await page.waitForTimeout(2000);
-
-    const templateLink = page.locator('a[routerLink], .mold-card, .template-item').first();
-    if (await templateLink.isVisible()) {
-      await templateLink.click();
-      await page.waitForTimeout(2000);
-
-      // Click save button
-      const saveBtn = page.locator('button').filter({ hasText: /guardar|save/i }).first();
-      if (await saveBtn.isVisible()) {
-        await saveBtn.click();
-        await page.waitForTimeout(1000);
-
-        // Should show success feedback (toast, notification, etc.)
-        const feedback = page.locator('.toast, .notification, .snackbar, [class*="success"]').first();
-        // Optional - some implementations might not have visual feedback
-      }
-    }
+    const id = await openDesigner(page);
+    const elements = page.locator('.element-wrapper');
+    const count = await elements.count();
+    expect(count).toBeGreaterThan(0);
+    await elements.first().click();
+    await page.keyboard.press('Delete');
+    const saved = page.waitForResponse(r => r.request().method() === 'PUT' && r.url().endsWith(id + '/design'));
+    await page.getByRole('button', {name:'Guardar', exact:true}).click();
+    expect((await saved).status()).toBe(200);
+    await page.reload();
+    await expect(elements).toHaveCount(count - 1);
   });
 });
 
@@ -164,6 +103,7 @@ test.describe('API Integration', () => {
   test('should CRUD a template via API', async ({ page }) => {
     // Create
     const createRes = await page.request.post('/api/templates', {
+      headers,
       data: {
         nombre: `PW Test ${Date.now()}`,
         company_id: 'c1000000-0000-0000-0000-000000000001',
@@ -182,12 +122,13 @@ test.describe('API Integration', () => {
 
     // Update
     const updateRes = await page.request.put(`/api/templates/${created.id}`, {
+      headers,
       data: { nombre: 'PW Updated' },
     });
     expect(updateRes.ok()).toBe(true);
 
     // Delete
-    const deleteRes = await page.request.delete(`/api/templates/${created.id}`);
+    const deleteRes = await page.request.delete(`/api/templates/${created.id}`, {headers});
     expect(deleteRes.ok()).toBe(true);
 
     // Verify deleted
