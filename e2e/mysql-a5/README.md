@@ -22,6 +22,14 @@ contenedor temporal A4, autenticación real y dos instancias .NET. Carga las
 diez tablas sintéticas de `reference.json`, con números como texto y fechas UTC
 con seis decimales. Ejecuta las 345 solicitudes de seguridad contra esas instancias.
 
+En Windows, A5 y A6 requieren también `python3` en WSL. El reenvío automático
+de localhost produjo cortes al guardar diseños (fin de flujo y Winsock 10053)
+en la revisión de `6773011`. Se usa el [transporte local de R-09](../../docs/auditoria-dgi/ETAPA_5_R09.md)
+que mantiene TLS entre el cliente y MySQL con verificación de CA. En Linux se usa TCP directo.
+El navegador comprueba la llegada a `/templates` tras el login antes de iniciar
+el recorrido para evitar dos navegaciones simultáneas. Esta comprobación ocurre
+antes del alta y mantiene abierta la incidencia G1-02.
+
 Comprueba CRUD, If-Match, clientes legacy, eliminación protegida, aislamiento,
 JSON exacto (incluido 1e400), nulos, metadatos y contratos de error. Compara cinco
 comprobantes y un caso con offset, microsegundos y vencimiento bisiesto contra

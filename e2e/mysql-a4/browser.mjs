@@ -29,6 +29,8 @@ export async function checkBrowser({root,url,user,company,directory,exercise}) {
         await page.getByLabel('Correo electrónico').fill(user.email);await page.getByLabel('Contraseña').fill(user.password);
         await page.getByRole('button',{name:'Ingresar',exact:true}).click();
         await expect(page.getByRole('navigation',{name:'Sesión'})).toBeVisible();
+        // The session bar can appear before Angular finishes redirecting from login.
+        await expect(page).toHaveURL(origin+'/templates');
         if(exercise)await exercise({page,origin,browser});
         const before=await page.evaluate(()=>fetch('/api/auth/session').then(r=>r.json()));
         await page.getByLabel('Empresa activa').selectOption(company);

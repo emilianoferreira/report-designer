@@ -26,7 +26,8 @@ try {
         return JSON.parse(await evidence(id+'.json')).postgres;
     };
 
-    const mysql=await runMySql({verify:async my=>{
+    // R-09: long browser flows can lose pooled TLS connections on WSL's automatic port forwarder.
+    const mysql=await runMySql({wslLoopback:true,verify:async my=>{
         report.mysqlEvidence=my.directory;
         // Frozen synthetic rows from the G1 reference. Keep decimal and timestamp text intact.
         const tables=['companies','branches','contacts','currencies','invoice_types','articles','invoices','invoice_lines','invoice_taxes','report_templates'];
