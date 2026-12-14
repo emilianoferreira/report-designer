@@ -23,7 +23,7 @@ try {
   for(const file of ['001-schema.sql','002-seed.sql','003-view-invoice-data.sql','004-auth.sql']) await db.query(await readFile(path.join(root,'database',file),'utf8'));
   console.log('Schema ready'); const users=await seedIdentities(db); console.log('Users ready');
   const nest=start(process.execPath,['server/dist/src/main.js'],{DB_HOST:'127.0.0.1',DB_PORT:String(dbPort),DB_NAME:'postgres',DB_USERNAME:'postgres',DB_PASSWORD:password,PORT:String(nestPort),AUTH_SECURE_COOKIE:'false'});
-  const dotnet=start('dotnet',['backend-dotnet/src/ReportDesigner.Api/bin/Debug/net10.0/ReportDesigner.Api.dll'],{ConnectionStrings__Postgres:'Host=127.0.0.1;Port='+dbPort+';Database=postgres;Username=postgres;Password='+password,ASPNETCORE_URLS:'http://127.0.0.1:'+dotnetPort,ASPNETCORE_ENVIRONMENT:'Development',Auth__SecureCookie:'false'});
+  const dotnet=start('dotnet',['backend-dotnet/src/ReportDesigner.Api/bin/Debug/net10.0/ReportDesigner.Api.dll'],{Database__Provider:'Postgres',ConnectionStrings__Postgres:'Host=127.0.0.1;Port='+dbPort+';Database=postgres;Username=postgres;Password='+password,ASPNETCORE_URLS:'http://127.0.0.1:'+dotnetPort,ASPNETCORE_ENVIRONMENT:'Development',Auth__SecureCookie:'false'});
   const urls=[nestPort,dotnetPort].map(p=>'http://127.0.0.1:'+p);
   for(const [i,url] of urls.entries()) {
     let ready=false;
