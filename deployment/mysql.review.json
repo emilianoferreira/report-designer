@@ -25,6 +25,7 @@
   },
   "restoreValidation": {
     "host": null,
+    "serverUuid": null,
     "port": 3306,
     "administrativeRole": null,
     "caFile": null,
@@ -42,6 +43,7 @@
   "rto": null,
   "mysql": {
     "host": null,
+    "serverUuid": null,
     "database": null,
     "port": 3306,
     "version": "8.4",

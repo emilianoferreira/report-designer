@@ -8,7 +8,7 @@ import re
 import subprocess as sp
 import sys
 from datetime import datetime, timezone
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 IMAGE = "mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902"
 TABLES = set(("companies branches contacts currencies invoice_types articles invoices invoice_lines "
@@ -36,6 +36,14 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def expected_uuid(endpoint):
+    value = endpoint.get("serverUuid", "")
+    require(isinstance(value, str) and re.fullmatch(
+        "[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", value)
+        and UUID(value).int != 0, "expected server UUID required")
+    return value
+
+
 def client(endpoint, binary):
     cnf = private(endpoint["passfile"])
     ca = Path(endpoint["caFile"])
@@ -43,10 +51,15 @@ def client(endpoint, binary):
     network = endpoint.get("network", "bridge")
     require(re.fullmatch(r"[a-zA-Z0-9_.-]+", network) and "study" not in network.lower(),
             "protected network")
+    # Each mysql/mysqldump invocation opens a separate connection. Fail the
+    # handshake with a multi-row scalar subquery on any unexpected backend.
+    guard = ("SET @rd_guard=(SELECT n FROM (SELECT 1 n UNION ALL SELECT 2) AS ids "
+             f"WHERE @@server_uuid <> '{expected_uuid(endpoint)}')")
     return ["docker", "run", "--rm", "-i", "--read-only", "--user", str(os.getuid()), "--cap-drop=ALL",
             "--security-opt=no-new-privileges", "--network", network,
             "-v", f"{cnf}:/client.cnf:ro", "-v", f"{ca}:/ca.pem:ro",
             "--entrypoint", binary, IMAGE, "--defaults-file=/client.cnf",
+            "--init-command=" + guard,
             "--protocol=TCP", "--ssl-mode=VERIFY_IDENTITY", "--ssl-ca=/ca.pem",
             "--default-character-set=utf8mb4", "--max-allowed-packet=512M"]
 
@@ -57,7 +70,12 @@ def sql(endpoint, query):
 
 
 def server(endpoint):
-    version, identifier = sql(endpoint, "SELECT VERSION(),@@server_uuid").split("\t")
+    expected = expected_uuid(endpoint)
+    try:
+        version, identifier = sql(endpoint, "SELECT VERSION(),@@server_uuid").split("\t")
+    except sp.CalledProcessError:
+        raise Rejected("server identity or connection failed") from None
+    require(identifier == expected, "server identity or connection failed")
     require(version.startswith("8.4."), "MySQL 8.4 required")
     return {"version": version, "uuid": identifier}
 
@@ -147,6 +165,7 @@ def restore(config):
     require(sha(path) == config["manifestSha256"], "manifest checksum mismatch")
     meta = json.loads(path.read_text())
     require(meta["format"] == 1 and meta["client"] == IMAGE, "unsupported format")
+    require(meta["source"]["uuid"] == expected_uuid(config["source"]), "unexpected archive source")
     db = config["restoreDatabase"]
     require(db.lower() != meta["source"]["database"].lower(), "protected source")
     require(re.fullmatch("restorecheck_[0-9a-f]{32}", db), "invalid target")
@@ -181,7 +200,8 @@ def restore(config):
     require(after["schemaSha256"] == before["schemaSha256"] and all(
         after["tables"][t] == before["tables"][t] for t in TABLES - {"auth_sessions"}),
         "unexpected change after revocation")
-    return {"database": db, "verified": before, "sessionsRevoked": before["tables"]["auth_sessions"]["rows"],
+    return {"database": db, "source": meta["source"], "target": instance,
+            "verified": before, "sessionsRevoked": before["tables"]["auth_sessions"]["rows"],
             "automaticPromotion": False}
 
 

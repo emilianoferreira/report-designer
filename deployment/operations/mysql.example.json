@@ -2,6 +2,7 @@
   "reviewed": false,
   "writersDrained": false,
   "source": {
+    "serverUuid": "REVIEW_REQUIRED",
     "database": "reports",
     "passfile": "/private/source.cnf",
     "caFile": "/private/source-ca.pem"
@@ -9,6 +10,7 @@
   "backupDirectory": "/private/backups",
   "recipient": "REVIEW_REQUIRED",
   "restore": {
+    "serverUuid": "REVIEW_REQUIRED",
     "passfile": "/private/restore.cnf",
     "caFile": "/private/restore-ca.pem"
   },

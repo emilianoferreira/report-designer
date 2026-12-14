@@ -14,9 +14,9 @@ export async function checkPlan() {
     maintenanceWindow:'operator window',currentIngress:'operator gateway',writerDrainProcedure:'operator procedure',
     rollbackCriteria:'operator criteria',operator:'operator',monitoringOwner:'operator',rpo:'approved RPO',rto:'approved RTO',
     images:Object.fromEntries(['web','dotnet','gateway'].map(name=>[name,`registry.internal/${name}@sha256:${'a'.repeat(64)}`])),
-    mysql:{host:'source.internal',port:3306,database:'reports',version:'8.4',applicationRole:'app',caFile:'/private/mysql-ca.pem'},
+    mysql:{host:'source.internal',serverUuid:'11111111-1111-4111-8111-111111111111',port:3306,database:'reports',version:'8.4',applicationRole:'app',caFile:'/private/mysql-ca.pem'},
     backup:{directory:'/private/backups',recipient:'age1'+'a'.repeat(58),passfile:'/private/source.cnf',role:'backup',offsiteDestination:'private offsite',retentionDays:30},
-    restoreValidation:{host:'restore.internal',port:3306,administrativeRole:'restore',caFile:'/private/pg-ca.pem',passfile:'/private/pgpass',ageIdentityFile:'/private/identity',evidence:'operator evidence'}};
+    restoreValidation:{host:'restore.internal',serverUuid:'22222222-2222-4222-8222-222222222222',port:3306,administrativeRole:'restore',caFile:'/private/pg-ca.pem',passfile:'/private/pgpass',ageIdentityFile:'/private/identity',evidence:'operator evidence'}};
   const ready=reviewRelease(complete);
   assert.deepEqual(ready.pending,[]);assert.deepEqual(ready.automaticActions,[]);assert.equal(ready.productionExecuted,false);
   for(const image of ['web','dotnet','gateway']) {
@@ -30,6 +30,8 @@ export async function checkPlan() {
   assert.ok(reviewRelease({...complete,status:'pending-review'}).pending.some(key=>key.startsWith('status:')));
   assert.ok(reviewRelease({...complete,previousSchemaCompatible:false}).pending.includes('previousSchemaCompatible'));
   assert.ok(reviewRelease({...complete,previousImages:{}}).pending.includes('previousImages.web'));
+  const sameUuid = {...complete.restoreValidation,serverUuid:complete.mysql.serverUuid};
+  assert.ok(reviewRelease({...complete,restoreValidation:sameUuid}).pending.includes('distinct server UUIDs'));
   const sameHost = {...complete.restoreValidation,host:complete.mysql.host};
   assert.ok(reviewRelease({...complete,restoreValidation:sameHost}).pending.includes('isolated restore server'));
   const invoke=(...args)=>spawnSync(process.execPath,args,{cwd:root,encoding:'utf8',windowsHide:true});

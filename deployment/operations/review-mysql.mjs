@@ -17,6 +17,11 @@ export function reviewRelease(config) {
   need('backup.retentionDays',config.backup?.retentionDays,v=>Number.isInteger(v)&&v>0);
   for (const key of ['host','administrativeRole','caFile','passfile','ageIdentityFile','evidence']) need('restoreValidation.'+key,config.restoreValidation?.[key]);
   for (const section of ['mysql','restoreValidation']) need(section+'.port',config[section]?.port,v=>Number.isInteger(v)&&v>=1&&v<=65535);
+  for (const section of ['mysql','restoreValidation']) {
+    need(section+'.serverUuid',config[section]?.serverUuid,
+      id => /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id) && /[1-9a-f]/.test(id));
+  }
+  if (config.mysql?.serverUuid === config.restoreValidation?.serverUuid) pending.push('distinct server UUIDs');
   if (config.project!=='report-designer-production') pending.push('project');
   for (const key of ['web','dotnet']) need('previousImages.'+key,config.previousImages?.[key],
     v=>/^[a-zA-Z0-9._:/-]+@sha256:[a-f0-9]{64}$/.test(v||''));
