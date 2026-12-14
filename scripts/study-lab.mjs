@@ -114,7 +114,6 @@ async function build(projectFile = apiProject) {
   await command(process.env.DOTNET_HOST_PATH || 'dotnet', ['build', projectFile, '-c', 'Debug', '--no-restore', '-m:1'], { cwd });
 }
 async function setup() {
-  if (await command('git', ['branch', '--show-current']) !== 'codex/mysql-migration') throw Error('Use branch codex/mysql-migration.');
   let state;
   if (await exists(path.join(local, 'state.json'))) state = await loadState();
   await assertOwnership(state, Boolean(state?.schema));
