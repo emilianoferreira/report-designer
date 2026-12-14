@@ -23,6 +23,7 @@
     "db:reset": "cd server && npm run db:reset",
     "test:e2e": "cd e2e && npx playwright test",
     "test:dgi": "node e2e/fiscal-profile/run-integration.mjs",
+    "test:mysql": "node --require ./e2e/support/mysql-only.cjs e2e/mysql-a6/run.mjs && node --require ./e2e/support/mysql-only.cjs e2e/price-labels/backend-demo.mjs",
     "test:ui": "node e2e/ui-check.cjs",
     "test:e2e:headed": "cd e2e && npx playwright test --headed",
     "test:backend": "cd server && npm run test:e2e",

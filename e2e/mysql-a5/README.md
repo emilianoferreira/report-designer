@@ -1,8 +1,7 @@
-# A5 — persistencia MySQL y comparación con PostgreSQL
+# A5 — persistencia MySQL y comparación con referencias fijas
 
 Ejecutar desde la raíz del checkout. Requiere los prerrequisitos
-A4 (Docker por WSL, Chrome, .NET 10 y dependencias Node) y PostgreSQL embebido
-utilizado por el harness de concurrencia existente.
+A4 (Docker por WSL, Chrome, .NET 10 y dependencias Node de la raíz).
 
 ```powershell
 dotnet restore backend-dotnet/src/ReportDesigner.Api --locked-mode
@@ -11,22 +10,21 @@ dotnet restore backend-dotnet/tools/ProvisionMySqlUser --locked-mode
 dotnet build backend-dotnet/tools/ProvisionMySqlUser --no-restore
 npm run build
 node e2e/mysql-a5/run.mjs
-node e2e/mysql-a2/run.mjs
 node e2e/price-labels/regression.cjs
 node e2e/fiscal-profile/regression.cjs
 ```
 
-No compilar mientras el runner usa las DLL. El runner crea PostgreSQL y MySQL
-independientes de las bases del usuario. Reutiliza las regresiones PostgreSQL,
-el runner A4, autenticación real y dos réplicas MySQL. Transfiere exclusivamente
-fixtures sintéticos de diez tablas, exportando números como texto y fechas UTC
-con seis decimales. No es una herramienta de migración productiva.
+Para ejecutar A4–A6 y Lotes Demo después de compilar, usar `npm run test:mysql`
+con Node 22.17. No compilar mientras las pruebas usan las DLL. A5 usa el
+contenedor temporal A4, autenticación real y dos instancias .NET. Carga las
+diez tablas sintéticas de `reference.json`, con números como texto y fechas UTC
+con seis decimales. Ejecuta las 345 solicitudes de seguridad contra esas instancias.
 
 Comprueba CRUD, If-Match, clientes legacy, eliminación protegida, aislamiento,
 JSON exacto (incluido 1e400), nulos, metadatos y contratos de error. Compara cinco
 comprobantes y un caso con offset, microsegundos y vencimiento bisiesto contra
-build_invoice_data(). Renderiza A4/ticket con datos de ambos endpoints reales:
-compara HTML, capturas y cantidad de páginas; no exige PDFs binariamente iguales.
+las respuestas históricas de `evidence/`. Renderiza A4 y ticket con la respuesta
+de referencia y la respuesta HTTP actual. Compara HTML, capturas y cantidad de páginas.
 
 La regresión de etiquetas y fiscal usa el build Angular con HTTP simulado; no se
 presenta como sustituto del recorrido API real anterior. No cambia snapshots.

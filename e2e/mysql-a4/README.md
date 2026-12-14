@@ -10,7 +10,6 @@ dotnet restore backend-dotnet/tools/ProvisionMySqlUser/ProvisionMySqlUser.csproj
 dotnet build backend-dotnet/tools/ProvisionMySqlUser/ProvisionMySqlUser.csproj --no-restore -m:1
 npm run build
 node e2e/mysql-a4/run.mjs
-node e2e/price-labels/concurrency-api.mjs
 ```
 
 El runner MySQL crea un contenedor con nombre/etiqueta únicos, imagen 8.4.13 fijada
@@ -35,6 +34,7 @@ se retiran sólo tras comprobar su etiqueta de propiedad. No se hace prune ni se
 limpian cachés o recursos ajenos. Si hay interrupción forzada, revisar el identificador
 del log antes de retirar recursos. Los resultados y backup locales se conservan.
 
-`evidence/report.json` contiene las comprobaciones MySQL; `postgres-security.json`
-registra las 345 solicitudes de la regresión PostgreSQL/NestJS/.NET compartida.
+`evidence/report.json` contiene las comprobaciones MySQL. `postgres-security.json`
+registra las 345 solicitudes de la regresión histórica. Para ejecutar el contrato
+de seguridad en dos instancias .NET sobre MySQL, usar [A5](../mysql-a5/README.md).
 Ver [informe](../../docs/mysql-a4-report.md) y [configuración opt-in](../../database/mysql/README.md).
