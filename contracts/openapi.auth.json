@@ -1628,7 +1628,7 @@
               "string",
               "null"
             ],
-            "description": "numeric leído por pg/TypeORM se serializa como cadena"
+            "description": "El importe decimal se serializa como cadena"
           },
           "estado": {
             "type": [

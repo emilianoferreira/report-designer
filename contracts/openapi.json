@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Report Designer — contrato de compatibilidad NestJS",
+    "title": "Report Designer — contrato HTTP",
     "version": "0.0.1-stage0",
     "description": "Referencia del comportamiento existente. No introduce validación en el servidor. Los defectos caracterizados se documentan por separado. PUT tiene semántica parcial; DELETE devuelve 200 vacío."
   },
@@ -104,7 +104,7 @@
         "required": ["id", "serie", "numero", "fecha", "total", "estado", "invoice_type", "contact", "currency"],
         "properties": {
           "id": { "type": "string" }, "serie": { "type": ["string", "null"] }, "numero": { "type": "integer" }, "fecha": { "type": "string" },
-          "total": { "type": ["string", "null"], "description": "numeric leído por pg/TypeORM se serializa como cadena" }, "estado": { "type": ["string", "null"] },
+          "total": { "type": ["string", "null"], "description": "El importe decimal se serializa como cadena" }, "estado": { "type": ["string", "null"] },
           "invoice_type": { "type": "object", "required": ["nombre", "codigo"], "additionalProperties": false, "properties": { "nombre": { "type": "string" }, "codigo": { "type": ["string", "null"] } } },
           "contact": { "type": ["object", "null"], "required": ["guardar_como"], "additionalProperties": false, "properties": { "guardar_como": { "type": "string" } } },
           "currency": { "type": "object", "required": ["iso4217", "simbolo"], "additionalProperties": false, "properties": { "iso4217": { "type": "string" }, "simbolo": { "type": "string" } } }

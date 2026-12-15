@@ -100,7 +100,6 @@ Integración HTTP con sesiones reales y PostgreSQL descartable:
 
 ```powershell
 dotnet build backend-dotnet/src/ReportDesigner.Api/ReportDesigner.Api.csproj -m:1
-npm --prefix server run build
 npm run build
 node e2e/price-labels/backend-demo.mjs
 ```

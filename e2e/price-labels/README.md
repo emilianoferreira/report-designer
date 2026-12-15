@@ -107,7 +107,7 @@ La representación comparte `labelPresentation` entre lienzo y HTML. El contenid
 
 El guardado y la eliminación de etiquetas envían `If-Match` con la revisión de fila, independiente del historial. Los conflictos 409 conservan el borrador y permiten recargar o crear una copia. DELETE requiere confirmación incluso sin cambios. Las APIs conservan el comportamiento de clientes antiguos que no envían la cabecera.
 
-Para probar concurrencia y seguridad con PostgreSQL real sin Docker: compilar ambos backends (`npm --prefix server run build` y `dotnet build backend-dotnet/src/ReportDesigner.Api/ReportDesigner.Api.csproj -m:1`) y ejecutar `node e2e/price-labels/concurrency-api.mjs`. Usa las dependencias existentes, puertos libres y una base temporal nueva; no consulta ni modifica bases configuradas por el usuario.
+Para probar concurrencia y seguridad con PostgreSQL real sin Docker: compilar la API .NET (`dotnet build backend-dotnet/src/ReportDesigner.Api/ReportDesigner.Api.csproj -m:1`) y ejecutar `node e2e/price-labels/concurrency-api.mjs`. Usa las dependencias existentes, puertos libres y una base temporal nueva; no consulta ni modifica bases configuradas por el usuario.
 
 ## Impresión validada — cuarto incremento
 

@@ -1,18 +1,17 @@
 # A1 — PostgreSQL baseline and real invoice rendering
 
-Run from `codex/mysql-migration`, with installed repository dependencies, .NET 10 and Chrome:
+Historical probe. Run from the repository root of an isolated clone with local branches `main` and `codex/mysql-migration` (the latter checked out at the revision under test), with installed repository dependencies, .NET 10 and Chrome:
 
 ```powershell
-dotnet build backend-dotnet/src/ReportDesigner.Api/ReportDesigner.Api.csproj --no-restore -m:1
-npm --prefix server run build
+dotnet build backend-dotnet/src/ReportDesigner.Api/ReportDesigner.Api.csproj -p:RestoreLockedMode=true -m:1
 node e2e/mysql-a1/run.mjs
 ```
 
-`CHROME_BIN` optionally selects an installed Chromium executable. The harness uses the existing embedded PostgreSQL runner: it creates a fresh cluster in an OS temporary directory, with random credentials and free loopback ports. It overrides both APIs' database connections; it never reads the user's database configuration. The database named `postgres` belongs to that new cluster, not a pre-existing server. Both child APIs and PostgreSQL are stopped in the runner's `finally`. The temporary data is retained; there is no global cleanup.
+`CHROME_BIN` optionally selects an installed Chromium executable. The harness uses the existing embedded PostgreSQL runner: it creates a fresh cluster in an OS temporary directory, with random credentials and free loopback ports. It overrides the .NET instances' database connections; it never reads the user's database configuration. The database named `postgres` belongs to that new cluster, not a pre-existing server. Both .NET instances and PostgreSQL are stopped in the runner's `finally`. The temporary data is retained; there is no global cleanup.
 
 The existing security/concurrency suite runs first, then the callback logs in through the real APIs. It requests seed invoice 2, compares the response to `build_invoice_data()` on the isolated database, and supplies that unchanged response to `HtmlRendererService` bundled from the product source by esbuild. Angular's compiler is included only in this test bundle. No product routes, bundles or HTTP contracts change.
 
-For both NestJS and .NET, the harness uses the existing A4 and ticket fixtures and saves input JSON, HTML, screenshots, renderer evidence and PDFs under `e2e/test-results/mysql-a1-<uuid>`. It checks rendered company, first line and total, browser errors, PDF page presence and cross-backend page-count parity. HTML and text are compared; PDF bytes are not compared. Failed unauthenticated/foreign requests are rejected before rendering; the harness has no sample-data fallback. This is a test-only integration path, not a claim that the product preview currently loads real invoices.
+For both .NET instances, the harness uses the existing A4 and ticket fixtures and saves input JSON, HTML, screenshots, renderer evidence and PDFs under `e2e/test-results/mysql-a1-<uuid>`. It checks rendered company, first line and total, browser errors, PDF page presence and cross-instance page-count parity. HTML and text are compared; PDF bytes are not compared. Failed unauthenticated/foreign requests are rejected before rendering; the harness has no sample-data fallback. This is a test-only integration path, not a claim that the product preview currently loads real invoices.
 
 `report.json` records the branch, source reference, server version, request route, input hashes and checks. `inventory.json` records SHA-256 hashes and sizes of interrupted-probe artifacts without deleting them. Security evidence remains in the temporary cluster directory referenced by the report. Generated artifacts are ignored by Git; keep the evidence directory when reviewing an execution.
 
@@ -34,7 +33,7 @@ Documented oddities (malformed UUID 500, empty PUT version increment and legacy 
 
 ## Mandatory regression commands
 
-- `npm run test:security`: packaged .NET/NestJS, isolated TLS PostgreSQL, browser snapshots, API contracts and Jest regressions. On this workstation run through WSL with Docker access.
+- `npm run test:security`: packaged .NET, isolated TLS PostgreSQL, browser snapshots, and API contracts. On this workstation run through WSL with Docker access.
 - `npm run test:price-labels`: includes precision, validation, presentation and protected-save/delete regressions.
 - `node e2e/fiscal-profile/regression.cjs`: fiscal browser scenarios with the existing mock API boundary.
 - `node e2e/stage8/angular-unit.mjs`: Angular unit tests; if the Playwright browser is absent, run Angular CLI with the same Karma config and an explicit installed `CHROME_BIN`.

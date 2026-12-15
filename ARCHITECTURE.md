@@ -1,64 +1,8 @@
 # Mapa de Arquitectura — Zureo Report Designer
 
-> **Proposito:** Indice de navegacion para encontrar y editar rapidamente cualquier funcionalidad o modulo del proyecto. Para cada feature hay una ruta de archivo exacta.
->
-> Si buscas *como levantar el proyecto*, abrir [README.md](./README.md). Este documento es solo un mapa.
+## 1. Visión general
 
----
-
-## 1. Vision general
-
-La [etapa 10](deployment/PRODUCTION.md) prepara un overlay de release por imágenes revisadas y herramientas de backup/restore explícitas en `deployment/operations/`. El [ensayo](e2e/stage10/README.md) verifica recuperación cifrada, contenido/esquema y editor/retorno sobre una copia descartable; no modifica endpoints ni despliega producción.
-
-La [etapa 9](e2e/stage9/README.md) añade un [perfil de preproducción HTTPS](deployment/PREPRODUCTION.md): gateway privado, certificados montados, web sin puerto público y cookies Secure en ambas APIs. Las suites HTTP/HTTPS comparten `e2e/support/run-isolated.mjs`; no cambian los contratos de la aplicación.
-
-La [etapa 8](e2e/stage8/README.md) agrega sesiones compartidas en PostgreSQL y autorización por empresa en ambas APIs. Angular incorpora login, selector de empresa y CSRF; no usa fallback local. [Contrato actual](contracts/openapi.auth.json), [migración aditiva](database/004-auth.sql), [aprovisionamiento administrativo](scripts/provision-user.mjs). Los runners previos remiten a la aceptación autenticada de etapa 8.
-
-Desde etapa 5, Angular usa ASP.NET Core por defecto. `npm run start:nestjs` selecciona el backend anterior. Configuración y retorno: [guía de migración](backend-dotnet/README.md).
-
-Etapa 6 prepara el [paquete de producción](deployment/README.md): tres imágenes, Compose y PostgreSQL externo. Todavía no se ha desplegado.
-
-La [etapa 7](e2e/stage7/README.md) construye y ejecuta esas imágenes con Docker local y PostgreSQL TLS descartable, incluyendo el editor y retorno al recrear el mismo proxy.
-
-```
-┌──────────────────────────────────────────────────────────────┐
-│  Frontend — Angular 18 (standalone + OnPush)                  │
-│  http://localhost:4200                                         │
-│                                                                │
-│  /templates ──▶ TemplateList ──▶ /designer/:id ──▶ Designer    │
-│                                        │                       │
-│            ┌───────────────────────────┼───────────────┐       │
-│            ▼                           ▼               ▼       │
-│        Toolbox              DesignCanvas         Properties    │
-│                                   │                            │
-│                                   ▼                            │
-│                          ElementRenderer (por tipo)            │
-│                                                                │
-│  Services: TemplateState (BehaviorSubject) | Selection         │
-│            TemplateStorage | HtmlRenderer | Api                │
-└───────────────────────────┬──────────────────────────────────┘
-                            │ HTTP /api/*  (proxy.conf.cjs)
-┌───────────────────────────▼──────────────────────────────────┐
-│  Backend — ASP.NET Core 10 + EF Core/Npgsql                    │
-│  http://127.0.0.1:5080; NestJS opcional en 3000                 │
-│                                                                 │
-│    Templates (CRUD moldes)                                     │
-│    Invoices (consultas y datos de factura)                      │
-└───────────────────────────┬──────────────────────────────────┘
-                            │ SQL
-┌───────────────────────────▼──────────────────────────────────┐
-│  PostgreSQL 16 — bd_dis_reportes                               │
-│  10 tablas + funcion build_invoice_data(invoice_id) → JSONB    │
-└────────────────────────────────────────────────────────────────┘
-```
-
-**Flujo de render del preview:**
-1. Usuario abre preview en el editor.
-2. El preview actual usa datos de muestra del frontend. La API ofrece `GET /api/invoices/:id/data` mediante `build_invoice_data()`, pero ese endpoint se verifica por separado y todavía no alimenta el preview.
-3. `HtmlRendererService` combina `ReportTemplate` + `InvoiceData` → HTML + CSS.
-4. `PreviewComponent` inyecta el HTML en un iframe sandbox.
-
----
+Angular usa /api en el mismo origen. En desarrollo el proxy apunta a ASP.NET Core y en Docker lo hace Nginx. La API autentica la sesión, valida CSRF y controla el acceso por empresa. Ver el [diagrama y arranque](README.md) y la [recuperación](deployment/G6.md).
 
 ## 2. Tabla maestra: feature → archivo
 
@@ -78,7 +22,7 @@ La [etapa 7](e2e/stage7/README.md) construye y ejecuta esas imágenes con Docker
 | Vista previa | [`src/app/features/template-designer/components/preview/preview.component.ts`](./src/app/features/template-designer/components/preview/preview.component.ts) | Iframe con HTML final (datos reales o sample) |
 | Estado global | [`src/app/features/template-designer/services/template-state.service.ts`](./src/app/features/template-designer/services/template-state.service.ts) | `BehaviorSubject<ReportTemplate>` + addElement/update/remove/duplicate/reorder |
 | Seleccion multi | [`src/app/features/template-designer/services/selection.service.ts`](./src/app/features/template-designer/services/selection.service.ts) | `selectedElements$`, toggle, shift, active section |
-| Persistencia | [`src/app/features/template-designer/services/template-storage.service.ts`](./src/app/features/template-designer/services/template-storage.service.ts) | API + fallback localStorage |
+| Persistencia | [`src/app/features/template-designer/services/template-storage.service.ts`](./src/app/features/template-designer/services/template-storage.service.ts) | API autenticada |
 | Template → HTML | [`src/app/features/template-designer/services/html-renderer.service.ts`](./src/app/features/template-designer/services/html-renderer.service.ts) | Genera HTML/CSS para preview y export |
 | Cliente HTTP | [`src/app/core/services/api.service.ts`](./src/app/core/services/api.service.ts) | Wrapper de `HttpClient` |
 | Modelo de datos | [`src/app/core/models/template.model.ts`](./src/app/core/models/template.model.ts) | Todas las interfaces (ReportTemplate, TemplateElement, DataSourceConfig, …) |
@@ -89,41 +33,18 @@ La [etapa 7](e2e/stage7/README.md) construye y ejecuta esas imágenes con Docker
 | Evaluador de expresiones | [`src/app/features/template-designer/utils/expression-evaluator.ts`](./src/app/features/template-designer/utils/expression-evaluator.ts) | Evaluacion segura para formulas |
 | Guard unsaved | [`src/app/features/template-designer/guards/unsaved-changes.guard.ts`](./src/app/features/template-designer/guards/unsaved-changes.guard.ts) | Confirmacion al salir con cambios |
 | Proxy dev → API .NET | [`proxy.conf.cjs`](./proxy.conf.cjs) | `/api` → `127.0.0.1:5080` o ASPNETCORE_API_URL |
-| Proxy de retorno NestJS | [`proxy.nestjs.conf.cjs`](./proxy.nestjs.conf.cjs) | Perfil nestjs → `127.0.0.1:3000` o NESTJS_API_URL |
 | API ASP.NET Core | [`backend-dotnet/README.md`](./backend-dotnet/README.md) | Mapa de capas, controladores, persistencia y pruebas de paridad |
 | Docker G5 | [Perfiles](./deployment/G5.md) | Angular/Nginx, ASP.NET Core y MySQL local o externo. Gateway HTTPS con MySQL externo |
-| Proxy de producción | [`deployment/nginx/default.conf.template`](./deployment/nginx/default.conf.template) | /api, SPA, caché, readiness y retorno por API_UPSTREAM |
+| Proxy de producción | [`deployment/nginx/default.conf.template`](./deployment/nginx/default.conf.template) | /api, SPA, caché, readiness y destino api-dotnet:8080 |
 
-**Backend NestJS conservado para retorno**
+**Datos y pruebas**
 
-| Feature | Archivo | Que hace |
+| Área | Referencia | Comando |
 |---|---|---|
-| Bootstrap | [`server/src/main.ts`](./server/src/main.ts) | Arranca NestJS |
-| Modulo raiz | [`server/src/app.module.ts`](./server/src/app.module.ts) | Importa modulos, config TypeORM |
-| Controller templates | [`server/src/modules/templates/templates.controller.ts`](./server/src/modules/templates/templates.controller.ts) | GET/POST/PUT/DELETE + `/design` + `/duplicate` |
-| Service templates | [`server/src/modules/templates/templates.service.ts`](./server/src/modules/templates/templates.service.ts) | Logica CRUD sobre `ReportTemplate` |
-| Modulo templates | [`server/src/modules/templates/templates.module.ts`](./server/src/modules/templates/templates.module.ts) | Provider + repository |
-| Controller invoices | [`server/src/modules/invoices/invoices.controller.ts`](./server/src/modules/invoices/invoices.controller.ts) | `GET /api/invoices`, `GET /api/invoices/:id/data` |
-| Service invoices | [`server/src/modules/invoices/invoices.service.ts`](./server/src/modules/invoices/invoices.service.ts) | Llama a `build_invoice_data()` en PostgreSQL |
-| Modulo invoices | [`server/src/modules/invoices/invoices.module.ts`](./server/src/modules/invoices/invoices.module.ts) | Provider |
-| Entidades TypeORM | [`server/src/entities/`](./server/src/entities/) | 11 archivos `*.entity.ts` |
-| Env sample | [`server/.env.example`](./server/.env.example) | Plantilla de variables de entorno |
-
-**Base de datos**
-
-| Archivo | Que hace |
-|---|---|
-| [`database/001-schema.sql`](./database/001-schema.sql) | DDL: tablas, indices, FKs |
-| [`database/002-seed.sql`](./database/002-seed.sql) | Datos de prueba (2 empresas, facturas, articulos) |
-| [`database/003-view-invoice-data.sql`](./database/003-view-invoice-data.sql) | Funcion `build_invoice_data(invoice_id)` → JSONB |
-
-**Tests**
-
-| Suite | Archivo | Comando |
-|---|---|---|
+| MySQL | [Esquema y semillas](database/mysql/) | `npm run study:up` para el laboratorio preparado |
+| API y navegador | [Casos históricos](e2e/mysql-a5/historical-contracts.md) | `npm run test:mysql` |
 | Unit frontend (Karma) | `src/**/*.spec.ts` (~10 archivos) | `npm test` |
-| E2E backend (Jest + Supertest) | [`server/test/templates.e2e-spec.ts`](./server/test/templates.e2e-spec.ts), [`server/test/invoices.e2e-spec.ts`](./server/test/invoices.e2e-spec.ts) | `cd server && npm run test:e2e` |
-| E2E navegador (Playwright) | [`e2e/tests/full-flow.spec.ts`](./e2e/tests/full-flow.spec.ts) | `npx playwright test` |
+| E2E navegador (Playwright) | [`e2e/tests/full-flow.spec.ts`](./e2e/tests/full-flow.spec.ts) | `npm run test:e2e` |
 | Config Playwright | [`e2e/playwright.config.ts`](./e2e/playwright.config.ts) | — |
 
 ---
@@ -159,7 +80,7 @@ src/app/
     │   │                                # addElement, updateElement, removeElement,
     │   │                                # duplicateElement, reorderElement, undo/redo
     │   ├── selection.service.ts          # selectedElements$, toggle, shift, section
-    │   ├── template-storage.service.ts   # load/save con API + fallback localStorage
+    │   ├── template-storage.service.ts   # load/save con API autenticada
     │   └── html-renderer.service.ts      # renderTemplate(template, data) → string HTML
     │
     ├── utils/
@@ -181,96 +102,18 @@ Definidos en `template.model.ts` como union `TemplateElement`:
 
 ---
 
-## 4. Mapa del backend (`server/src/`)
 
-```
-server/src/
-├── main.ts                  # Bootstrap (puerto 3000, CORS)
-├── app.module.ts            # Root module — TypeOrmModule.forRoot + imports
-│
-├── entities/                # 11 entidades TypeORM
-│   ├── company.entity.ts
-│   ├── branch.entity.ts
-│   ├── contact.entity.ts
-│   ├── currency.entity.ts
-│   ├── invoice-type.entity.ts
-│   ├── article.entity.ts
-│   ├── invoice.entity.ts
-│   ├── invoice-line.entity.ts
-│   ├── invoice-tax.entity.ts
-│   ├── report-template.entity.ts
-│   └── index.ts
-│
-└── modules/
-    ├── templates/
-    │   ├── templates.controller.ts
-    │   ├── templates.service.ts
-    │   └── templates.module.ts
-    └── invoices/
-        ├── invoices.controller.ts
-        ├── invoices.service.ts
-        └── invoices.module.ts
-```
+## 4. Backend
 
-### Endpoints HTTP
+[ASP.NET Core](backend-dotnet/README.md) expone el [contrato HTTP autenticado](contracts/openapi.auth.json). Los controladores de [Api](backend-dotnet/src/ReportDesigner.Api/) usan los contratos de [Application](backend-dotnet/src/ReportDesigner.Application/) y los adaptadores de [Infrastructure](backend-dotnet/src/ReportDesigner.Infrastructure/).
 
-**Templates** (`server/src/modules/templates/templates.controller.ts`)
+## 5. Persistencia
 
-| Metodo | Ruta | Handler |
-|---|---|---|
-| GET | `/api/templates?companyId=...` | `findAll` |
-| GET | `/api/templates/:id` | `findOne` |
-| POST | `/api/templates` | `create` |
-| PUT | `/api/templates/:id` | `update` (metadatos) |
-| PUT | `/api/templates/:id/design` | `saveDesign` (solo `template_json`) |
-| POST | `/api/templates/:id/duplicate` | `duplicate` |
-| DELETE | `/api/templates/:id` | `remove` |
+La base activa es MySQL. Las implementaciones PostgreSQL y los SQL numerados de la raíz de database se conservan hasta G8 para comparación y ensayos aislados.
 
-**Invoices** (`server/src/modules/invoices/invoices.controller.ts`)
+## 6. Pruebas
 
-| Metodo | Ruta | Handler |
-|---|---|---|
-| GET | `/api/invoices?companyId=...` | `findAll` |
-| GET | `/api/invoices/:id/data` | `getInvoiceData` (JSON desde `build_invoice_data`) |
-
----
-
-## 5. Mapa de la base de datos
-
-10 tablas principales (ver [`database/001-schema.sql`](./database/001-schema.sql)):
-
-| Tabla | Proposito | FKs clave |
-|---|---|---|
-| `company` | Empresa (multi-tenant) | — |
-| `branch` | Sucursales | `company_id` |
-| `contact` | Clientes/proveedores | `company_id` |
-| `currency` | Monedas | — |
-| `invoice_type` | Tipo de comprobante | — |
-| `article` | Articulos/productos | `company_id` |
-| `invoice` | Cabecera de factura | `company_id`, `contact_id`, `currency_id`, `invoice_type_id`, `branch_id` |
-| `invoice_line` | Renglones | `invoice_id`, `article_id` |
-| `invoice_tax` | Impuestos por linea | `invoice_line_id` |
-| `report_template` | Moldes de impresion | `company_id` |
-
-**Funcion clave**: `build_invoice_data(p_invoice_id uuid) → JSONB`
-Esta en [`database/003-view-invoice-data.sql`](./database/003-view-invoice-data.sql) y devuelve el JSON completo (empresa + cliente + cabecera + lineas + impuestos + totales) que consume `HtmlRendererService` para renderizar el preview. **Si cambia la forma del JSON, hay que actualizar esta funcion y los tipos en `template.model.ts`.**
-
----
-
-## 6. Mapa de tests
-
-| Suite | Ubicacion | Ejecutar con |
-|---|---|---|
-| Frontend unit (Karma + Jasmine) | `src/**/*.spec.ts` | `npm test` |
-| Backend E2E (Jest + Supertest) | `server/test/*.e2e-spec.ts` | `cd server && npm run test:e2e` |
-| Browser E2E (Playwright) | `e2e/tests/*.spec.ts` | `npx playwright test` |
-
-Cobertura actual:
-- **Frontend**: ~350 tests (services, componentes, utils)
-- **Backend**: 18 tests (8 templates + 10 invoices)
-- **Playwright**: flujo completo (listar → crear → editar → guardar → preview)
-
----
+Ver [comandos y requisitos](README.md) y [pruebas de interfaz](e2e/ui-check.cjs). Playwright usa una sesión autenticada sobre datos sintéticos.
 
 ## 7. Recetario — "¿Como edito X?"
 
@@ -283,19 +126,16 @@ Cobertura actual:
 6. [`src/app/features/template-designer/components/toolbox/toolbox.component.ts`](./src/app/features/template-designer/components/toolbox/toolbox.component.ts) — boton en la paleta.
 
 ### Agregar un endpoint al backend
-1. `server/src/modules/<modulo>/<modulo>.controller.ts` — nuevo handler con decorador HTTP.
-2. `server/src/modules/<modulo>/<modulo>.service.ts` — logica.
-3. `server/test/<modulo>.e2e-spec.ts` — test E2E.
+1. Registrar la ruta y sus DTO en ReportDesigner.Api y actualizar el contrato.
+2. Implementar el caso de uso y la persistencia respetando el aislamiento por empresa.
+3. Cubrir acceso autorizado, denegación y persistencia en las pruebas MySQL.
 4. [`src/app/core/services/api.service.ts`](./src/app/core/services/api.service.ts) — metodo cliente.
 
 ### Agregar una entidad/tabla
-1. Crear `server/src/entities/<nombre>.entity.ts` y exportar en `entities/index.ts`.
-2. Agregar DDL en [`database/001-schema.sql`](./database/001-schema.sql) (o migracion nueva).
-3. Registrar en el `TypeOrmModule.forFeature([...])` del modulo que la use.
-4. Si es accesible multi-tenant, incluir `company_id` y filtrar en el service.
+Actualizar el esquema MySQL, su mapeo y los datos sintéticos. Filtrar por empresa y comprobar la autorización con dos empresas.
 
 ### Cambiar el JSON que consume el preview
-- Editar [`database/003-view-invoice-data.sql`](./database/003-view-invoice-data.sql).
+- Revisar [las consultas de facturación](backend-dotnet/src/ReportDesigner.Infrastructure/Invoices/).
 - Ajustar los tipos correspondientes en [`src/app/core/models/template.model.ts`](./src/app/core/models/template.model.ts) (seccion `InvoiceData`).
 - Actualizar [`src/app/features/template-designer/data/sample-invoice.ts`](./src/app/features/template-designer/data/sample-invoice.ts) para que coincida.
 
@@ -309,8 +149,7 @@ Cobertura actual:
 - [`src/app/app.routes.ts`](./src/app/app.routes.ts).
 
 ### Cambiar el proxy de desarrollo (redireccion a backend)
-- [`angular.json`](./angular.json) selecciona dotnet por defecto; `npm run start:nestjs` usa el perfil de retorno.
-- [`proxy.conf.cjs`](./proxy.conf.cjs) y [`proxy.nestjs.conf.cjs`](./proxy.nestjs.conf.cjs) admiten ASPNETCORE_API_URL/NESTJS_API_URL. Reiniciar Angular tras cambiar selección o entorno.
+- [proxy.conf.cjs](proxy.conf.cjs) admite ASPNETCORE_API_URL. Reiniciar Angular tras cambiar el entorno.
 
 ### Agregar una propiedad editable a un elemento existente
 1. Extender la interface correspondiente en [`template.model.ts`](./src/app/core/models/template.model.ts).

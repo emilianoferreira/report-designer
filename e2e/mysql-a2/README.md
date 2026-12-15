@@ -3,20 +3,19 @@
 Este harness usa el aislamiento y las regresiones de seguridad de A1. No crea un
 endpoint alternativo ni reemplaza `IInvoiceQueries` en el host.
 
-Desde la raíz, en `codex/mysql-migration`, con dependencias existentes instaladas:
+El ensayo histórico requiere un clon aislado con `main` local y la rama local `codex/mysql-migration` activa en la revisión a verificar. Desde la raíz, con `npm ci` completado:
 
 ```powershell
 dotnet restore backend-dotnet/probes/InvoiceDataStage2/InvoiceDataStage2.csproj --locked-mode
-dotnet build backend-dotnet/src/ReportDesigner.Api/ReportDesigner.Api.csproj --no-restore -m:1
+dotnet build backend-dotnet/src/ReportDesigner.Api/ReportDesigner.Api.csproj -p:RestoreLockedMode=true -m:1
 dotnet build backend-dotnet/probes/InvoiceDataStage2/InvoiceDataStage2.csproj --no-restore -m:1
-npm --prefix server run build
 node e2e/mysql-a2/run.mjs
 ```
 
-Requiere SDK .NET 10, Node, embedded-postgres de `server` y Chrome instalado
+Requiere SDK .NET 10, Node, embedded-postgres de la raíz y Chrome instalado
 (`CHROME_BIN` opcional). No requiere MySQL ni Docker. El runner compartido crea un
 cluster PostgreSQL temporal con credenciales aleatorias y puertos locales libres,
-carga esquema/semillas y arranca las APIs .NET y NestJS. Al finalizar detiene sus
+carga esquema/semillas y arranca dos instancias de .NET. Al finalizar detiene sus
 servicios y conserva el cluster. No lee ni modifica la base del usuario.
 
 El probe recibe la conexión sólo por entorno, comprueba host/puerto y una marca de

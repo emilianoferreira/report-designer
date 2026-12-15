@@ -1,5 +1,7 @@
 # Línea base local para aprender Docker
 
+> Fotografía anterior a G5 y G7. Para ejecutar el entorno actual, consultar [G5](../../deployment/G5.md). El laboratorio y los ejercicios siguen separados.
+
 Desde G4, en el código actual se usa MySQL de forma predeterminada. El diagrama
 conserva la situación original del ejercicio. Los archivos privados anteriores
 siguen siendo válidos.
