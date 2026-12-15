@@ -23,7 +23,7 @@ try
         throw new InvalidOperationException("Invalid user or memberships.");
     var salt = RandomNumberGenerator.GetBytes(16);
     var hash = Rfc2898DeriveBytes.Pbkdf2(body.password, salt, 600_000, HashAlgorithmName.SHA256, 32);
-    var database = new SessionDatabase(() => new MySqlConnection(settings), true);
+    var database = new SessionDatabase(() => new MySqlConnection(settings));
     await using var connection = database.CreateConnection(); await connection.OpenAsync();
     await using var transaction = await connection.BeginTransactionAsync(IsolationLevel.ReadCommitted);
     async Task<object?> Sql(string sql, params object[] values)
