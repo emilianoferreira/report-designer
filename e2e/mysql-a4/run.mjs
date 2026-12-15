@@ -10,7 +10,7 @@ import {A,B,login,call} from '../support/security-contract.mjs';
 import {checkBrowser} from './browser.mjs';
 import {startWslLoopback} from './wsl-loopback.mjs';
 
-export async function runMySql({verify,wslLoopback=false,demoLabels=false}={}) {
+export async function runMySql({verify,wslLoopback=false,demoLabels=false,invoiceTimeZone='America/Montevideo'}={}) {
 const root=fileURLToPath(new URL('../../',import.meta.url)),exec=promisify(execFile);
 const command=async(bin,args)=>(await exec(bin,args,{cwd:root,windowsHide:true,maxBuffer:8*1024*1024})).stdout.trim();
 const id=randomUUID().replaceAll('-',''),name='a4-'+id,database='a4_'+id,password=randomBytes(24).toString('hex');
@@ -30,7 +30,7 @@ const rejectSql=async(text,code)=>{await assert.rejects(sql(text),new RegExp('ER
 const freePort=async()=>{const server=net.createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;await new Promise(r=>server.close(r));return port;};
 async function start(connection,extra={}) {
     const port=await freePort();let log='';
-    const child=spawn('dotnet',['backend-dotnet/src/ReportDesigner.Api/bin/Debug/net10.0/ReportDesigner.Api.dll'],{cwd:root,windowsHide:true,env:{...process.env,Database__Provider:undefined,ConnectionStrings__MySql:connection,ASPNETCORE_URLS:'http://127.0.0.1:'+port,ASPNETCORE_ENVIRONMENT:'Development',Auth__SecureCookie:'false',InvoiceData__TimeZone:'America/Montevideo',...extra},stdio:['ignore','pipe','pipe']});children.push(child);
+    const child=spawn('dotnet',['backend-dotnet/src/ReportDesigner.Api/bin/Debug/net10.0/ReportDesigner.Api.dll'],{cwd:root,windowsHide:true,env:{...process.env,Database__Provider:undefined,ConnectionStrings__MySql:connection,ASPNETCORE_URLS:'http://127.0.0.1:'+port,ASPNETCORE_ENVIRONMENT:'Development',Auth__SecureCookie:'false',InvoiceData__TimeZone:invoiceTimeZone,...extra},stdio:['ignore','pipe','pipe']});children.push(child);
     logs.push(()=>log.replaceAll(password,'[redacted]'));
     child.stdout.on('data',d=>log+=d);child.stderr.on('data',d=>log+=d);
     const url='http://127.0.0.1:'+port;

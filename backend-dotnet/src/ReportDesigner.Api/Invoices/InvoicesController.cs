@@ -23,7 +23,7 @@ public sealed class InvoicesController(IInvoiceQueries queries, ICompanyContext 
     [HttpGet("{id}/data")]
     public async Task<IActionResult> Data(CancellationToken cancellationToken)
     {
-        // Avoid MVC's automatic 400 for whitespace-only segments; PostgreSQL owns UUID parsing.
+        // Avoid MVC's automatic 400 for whitespace-only segments; the query layer parses UUIDs.
         var id = (string)RouteData.Values["id"]!;
         return Ok(await queries.GetDataAsync(id, cancellationToken));
     }

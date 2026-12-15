@@ -28,6 +28,16 @@ pre "${up[@]}"
 dev ps
 pre ps
 check initial
+mkdir -p "$SECRETS_DIR/trusted/.pki/nssdb" "$SECRETS_DIR/untrusted"
+trust="sql:$SECRETS_DIR/trusted/.pki/nssdb"
+certutil -N --empty-password -d "$trust"
+certutil -A -d "$trust" -n rd-g5 -t 'C,,' -i "$NODE_EXTRA_CA_CERTS"
+sessions() { dev exec -T mysql mysql --defaults-extra-file=/run/secrets/client -BN -e 'SELECT COUNT(*) FROM designer_dev.auth_sessions'; }
+before_login=$(sessions)
+node e2e/docker-g5/https-browser.mjs < "$SECRETS_DIR/user.json"
+# Exactly one successful HTTPS login. The blocked HTTP request must not create a session.
+test "$(sessions)" -eq "$((before_login + 1))"
+echo 'PASS HTTPS redirect and HTTP write blocked without session'
 node e2e/docker-g5/browser.mjs < "$SECRETS_DIR/user.json"
 sql() { dev exec -T mysql mysql --defaults-extra-file=/run/secrets/client "$@" -e 'SELECT 1'; }
 sql

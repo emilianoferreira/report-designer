@@ -1,3 +1,4 @@
+import {seedReference} from './seed.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {randomUUID,createHash} from 'node:crypto';
@@ -16,7 +17,6 @@ const directory=path.join(root,'e2e/test-results/mysql-a5-'+randomUUID());await 
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const report={passed:false,checks:[],renders:[],historical:{}};
 const check=(ok,label)=>{assert.ok(ok,label);report.checks.push(label);};
-const literal=value=>value===null?'NULL':value===''?"''":`CONVERT(0x${Buffer.from(String(value),'utf8').toString('hex')} USING utf8mb4)`;
 const bundle=await build({entryPoints:[path.join(root,'e2e/mysql-a1/renderer-entry.ts')],bundle:true,write:false,platform:'browser',format:'iife',tsconfig:path.join(root,'tsconfig.json')});
 try {
     const reference=JSON.parse(await readFile(new URL('./reference.json',import.meta.url),'utf8'));
@@ -29,27 +29,7 @@ try {
     // R-09: long browser flows can lose pooled TLS connections on WSL's automatic port forwarder.
     const mysql=await runMySql({wslLoopback:true,verify:async my=>{
         report.mysqlEvidence=my.directory;
-        // Frozen synthetic rows from the G1 reference. Keep decimal and timestamp text intact.
-        const tables=['companies','branches','contacts','currencies','invoice_types','articles','invoices','invoice_lines','invoice_taxes','report_templates'];
-        await my.sql('DELETE FROM report_templates');
-        for(const table of tables) {
-            const rows=reference.tables[table];
-            if (rows.length) {
-                const columns=Object.keys(rows[0]);
-                for (const key of columns) assert.match(key,/^[a-z0-9_]+$/);
-                const names=columns.map(key=>'`'+key+'`');
-                const values=rows.map(row=>{
-                    assert.deepEqual(Object.keys(row),columns);
-                    return '('+columns.map(key=>literal(row[key])).join(',')+')';
-                });
-                // A4 has already created the companies referenced by the test identities.
-                const update=names.filter(key=>key!=='`id`').map(key=>key+'=VALUES('+key+')');
-                await my.sql(`INSERT INTO ${table} (${names.join(',')}) VALUES ${values.join(',')}
-                    ON DUPLICATE KEY UPDATE ${update.join(',')}`);
-            }
-            check(Number(await my.sql(`SELECT COUNT(*) FROM ${table}`))===rows.length,'fixture transfer '+table);
-        }
-        await my.sql('DELETE FROM auth_login_limits');
+        await seedReference(my, reference, check);
         report.securityRequests=await checkSecurityContract({
             urls:my.urls, users:my.users, root, resultsDir:directory,
             store:securityStore(my.sql,expectedInvoice)

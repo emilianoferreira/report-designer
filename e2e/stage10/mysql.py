@@ -172,10 +172,14 @@ try:
     destination = initialize(target)
     compose(source, "--profile", "tools", "build")
     # Build a compatible prior revision independently of the candidate.
-    revision = "54cf40202340cc18038e6215eae32bd8b973b263"
+    revision = "fe9e3f12cb0fec09f90089c91ca68e014d02f26e"
     previous_root = work / "previous"
     previous_root.mkdir()
-    run("git", "-c", f"safe.directory={Path.cwd()}", "archive", "--output", work / "previous.tar", revision)
+    run("git", "-c", f"safe.directory={Path.cwd()}", "archive", "--output", work / "previous.tar", revision, "--",
+        "deployment/web.Dockerfile", "deployment/api-dotnet.Dockerfile",
+        "deployment/nginx/default.conf.template", "deployment/dotnet-entrypoint.sh",
+        "backend-dotnet", "contracts", "src", "public", "package.json",
+        "package-lock.json", "angular.json", "tsconfig*.json", ".dockerignore")
     run("tar", "-xf", work / "previous.tar", "-C", previous_root)
     build = work / "previous.json"
     build.write_text(json.dumps({"services": {
@@ -184,6 +188,11 @@ try:
             "labels": {"org.opencontainers.image.revision": revision}}}
         for service in ("web", "api-dotnet")}}))
     run("docker", "compose", "--env-file", "/dev/null", "-p", project, "-f", build, "build")
+    for tag in ("candidate", "previous"):
+        run("docker", "run", "--rm", "--network", "none", "--entrypoint", "/bin/sh",
+            f"{project}/api-dotnet:{tag}", "-ec",
+            'test -f /app/MySql.Data.dll; for file in /app/Npgsql*.dll; do test ! -e "$file"; done')
+        passed(f"{tag} API image contains MySql.Data and no Npgsql binaries")
     compose(source, "run", "--rm", "-T", "--no-deps", "provision", input=(source / "user.json").read_text())
     compose(source, *up, web=True)
     probe("seed")

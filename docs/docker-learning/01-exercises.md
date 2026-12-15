@@ -1,7 +1,7 @@
 # Ejercicios de Docker con el Diseñador de Reportes
 
 Partir de la [línea base comprobada](00-baseline.md). Trabajar con recursos de
-práctica propios, conservar PostgreSQL, NestJS y el laboratorio original. Las rutas
+práctica propios, preservar el laboratorio original y las bases existentes. Las rutas
 indican material de consulta. Mantener separadas las soluciones de práctica.
 
 **PREPARACIÓN · Codex** mantiene la referencia y los criterios de comparación.

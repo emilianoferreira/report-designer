@@ -1,34 +1,20 @@
 import { defineConfig } from '@playwright/test';
 
+const { FLOW_ORIGIN, FLOW_STATE, FLOW_CSRF, FLOW_OUTPUT } = process.env;
+if (!FLOW_ORIGIN || !/^http:\/\/127\.0\.0\.1:\d+$/.test(FLOW_ORIGIN) ||
+    !FLOW_STATE || !FLOW_CSRF || !FLOW_OUTPUT) throw new Error('Run npm run test:e2e');
+
 export default defineConfig({
   testDir: './tests',
-  timeout: 30_000,
+  outputDir: FLOW_OUTPUT,
+  workers: 1,
   retries: 0,
+  timeout: 30_000,
   use: {
-    baseURL: 'http://localhost:4200',
-    headless: true,
+    baseURL: FLOW_ORIGIN,
+    channel: 'chrome',
+    storageState: JSON.parse(FLOW_STATE),
+    viewport: {width: 1600, height: 1000},
     screenshot: 'only-on-failure',
-    trace: 'on-first-retry',
   },
-  projects: [
-    {
-      name: 'chromium',
-      use: { browserName: 'chromium' },
-    },
-  ],
-  // Legacy NestJS suite. Use test:cutover for both backends on disposable PostgreSQL.
-  webServer: [
-    {
-      command: 'cd .. && npm run server:nestjs',
-      port: 3000,
-      reuseExistingServer: true,
-      timeout: 30_000,
-    },
-    {
-      command: 'cd .. && npm run start:nestjs',
-      port: 4200,
-      reuseExistingServer: true,
-      timeout: 60_000,
-    },
-  ],
 });

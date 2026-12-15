@@ -27,8 +27,7 @@ Decisiones de representación:
   Tags usa array JSON (NULL y [] distintos). No usar JSON nativo para moldes.
 - `utf8mb4_0900_bin` evita comparar emails ignorando mayúsculas/acentos o espacios
   finales; los checks conservan email normalizado y roles editor/viewer.
-- No se traduce el índice GIN ni la función PL/pgSQL. El constructor .NET de A2
-  alimenta el endpoint MySQL; PostgreSQL conserva build_invoice_data().
+- El constructor de facturas .NET genera el documento desde los datos MySQL.
 
 ## Conexión de desarrollo
 
@@ -80,7 +79,6 @@ email; se reemplazan membresías y contraseña y se revocan sesiones dentro de u
 transacción. Empresa inexistente/inactiva o entrada inválida revierten la operación.
 Sólo se imprime el ID o un error genérico, nunca el secreto ni la conexión.
 
-La herramienta anterior queda en `npm run auth:provision:postgres` para las
-comparaciones históricas. No hay escritura dual ni sincronización.
+No hay escritura dual ni sincronización.
 
 Reproducción automática y pruebas: [harness A5](../../e2e/mysql-a5/README.md).

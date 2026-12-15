@@ -96,19 +96,7 @@ dotnet run --project backend-dotnet/tests/LabelPrinting/LabelPrinting.csproj
 Verifica reglas de entrada, cancelación, precios, paginación, aislamiento y registros
 Demo/Disabled. Está incluido en la solución; se ejecuta con dotnet run, no dotnet test.
 
-Integración HTTP con sesiones reales y PostgreSQL descartable:
-
-```powershell
-dotnet build backend-dotnet/src/ReportDesigner.Api/ReportDesigner.Api.csproj -m:1
-npm --prefix server run build
-npm run build
-node e2e/price-labels/backend-demo.mjs
-```
-
-Reutiliza el harness aislado existente, sin consultar bases configuradas por el
-usuario. Necesita dependencias de server instaladas, SDK .NET y permisos de conexión
-local. Comprueba primero las regresiones de seguridad de ambos backends; luego los
-endpoints nuevos de .NET, viewer, CSRF, paginación, empresa ajena y sesión revocada.
+Para la integración con sesiones reales y MySQL temporal, seguir [la preparación de A5](../e2e/mysql-a5/README.md) y ejecutar `npm run test:mysql`. Se comprueban los endpoints de .NET, viewer, CSRF, paginación, empresa ajena y sesión revocada.
 También prueba Angular compilado contra esa API: molde con logo, EAN-13, cantidades,
 cambio de lista, impresión y exportación HTML.
 El adaptador demo no toca MySQL; la integración específica de datos Zureo sigue
