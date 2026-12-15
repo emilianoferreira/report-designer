@@ -3,8 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { apiEnvironment, exists } from './study-lab.mjs';
 
 // Reuse the same private profile as F5. Explicit connections and profiles take priority.
-const configured = ['Database__Provider', 'ConnectionStrings__MySql', 'ConnectionStrings__Postgres']
-  .some(key => process.env[key] !== undefined);
+const configured = Object.keys(process.env).some(key => /^(Database__Provider$|ConnectionStrings__)/i.test(key));
 const study = !configured && await exists(new URL('../.local/study/api.env', import.meta.url));
 const env = study ? { ...process.env, ...await apiEnvironment() } : process.env;
 if (study) console.log('Using the local MySQL study profile.');

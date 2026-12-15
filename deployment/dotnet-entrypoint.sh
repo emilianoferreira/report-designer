@@ -7,11 +7,6 @@ case "${Database__Provider:-MySql}" in
         test -n "$ConnectionStrings__MySql"
         export ConnectionStrings__MySql
         ;;
-    Postgres)
-        ConnectionStrings__Postgres=$(cat /run/secrets/ConnectionStrings__Postgres)
-        test -n "$ConnectionStrings__Postgres"
-        export ConnectionStrings__Postgres
-        ;;
     *) exit 64 ;;
 esac
 if [ "${FiscalAdvice__Enabled:-false}" = true ]; then

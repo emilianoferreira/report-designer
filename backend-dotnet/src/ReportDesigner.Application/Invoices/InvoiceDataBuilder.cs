@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace ReportDesigner.Application.Invoices;
 
-// Independent of persistence and HTTP; shared by the PostgreSQL comparison and MySQL adapter.
+// Independent of persistence and HTTP.
 public sealed class InvoiceDataBuilder
 {
     public JsonElement Build(InvoiceDataSource source, TimeZoneInfo? timeZone = null)
