@@ -24,23 +24,20 @@
     "test:ui": "node e2e/ui-check.cjs",
     "test:e2e:headed": "node e2e/tests/run.mjs --headed",
     "test:backend": "npm run test:mysql",
-    "test:migration": "node e2e/stage8/run.mjs",
-    "test:dotnet": "node e2e/stage8/run.mjs",
-    "test:production": "node e2e/stage8/run.mjs",
-    "test:docker": "node e2e/stage8/run.mjs",
-    "test:security": "node e2e/stage8/run.mjs",
+    "test:dotnet": "dotnet run --project backend-dotnet/tests/LabelPrinting -c Release -p:RestoreLockedMode=true",
+    "test:production": "python3 e2e/docker-g5/production.py",
+    "test:docker": "npm run test:preproduction",
+    "test:security": "npm run test:mysql",
     "test:preproduction": "bash e2e/docker-g5/run.sh",
-    "test:preproduction:legacy": "node e2e/stage9/run.mjs",
     "test:release": "node e2e/stage10/check-mysql-plan.mjs && python3 e2e/docker-g5/production.py && python3 e2e/stage10/mysql.py",
-    "test:release:legacy": "node e2e/stage10/run.mjs",
     "release:review": "node deployment/operations/review-mysql.mjs",
-    "release:review:legacy": "node deployment/operations/prepare-release.mjs",
     "auth:provision": "dotnet run --project backend-dotnet/tools/ProvisionMySqlUser --no-launch-profile -p:RestoreLockedMode=true",
-    "auth:provision:postgres": "node scripts/provision-user.mjs",
     "test:price-labels": "npm run build && node e2e/price-labels/regression.cjs && node e2e/price-labels/print-batch.cjs && node e2e/price-labels/report-compatibility.cjs"
   },
   "private": true,
-  "engines": { "node": "^22.15.0" },
+  "engines": {
+    "node": "^22.15.0"
+  },
   "dependencies": {
     "@angular/animations": "^18.2.0",
     "@angular/cdk": "18.2.14",
@@ -67,7 +64,6 @@
     "@types/qrcode": "^1.5.6",
     "@types/uuid": "^10.0.0",
     "ajv": "^8.17.1",
-    "embedded-postgres": "16.15.0-beta.19",
     "esbuild": "0.23.0",
     "jasmine-core": "~5.2.0",
     "karma": "~6.4.0",
@@ -75,8 +71,6 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "pg": "8.23.1",
-    "pgpass": "1.0.5",
     "typescript": "~5.5.2"
   }
 }

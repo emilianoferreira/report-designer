@@ -3,7 +3,7 @@
   "info": {
     "title": "Report Designer — API autenticada",
     "version": "0.0.2-stage8",
-    "description": "Etapa 8: conserva los cuerpos y estados exitosos originales. Sesión opaca HttpOnly compartida en PostgreSQL; empresa activa autorizada. 401 sin sesión; 403 por empresa/rol/CSRF; documento ajeno 404. No permite reasignar identidad, empresa ni timestamps. Referencia histórica: openapi.json."
+    "description": "Etapa 8: conserva los cuerpos y estados exitosos originales. Sesión opaca HttpOnly compartida en MySQL; empresa activa autorizada. 401 sin sesión; 403 por empresa/rol/CSRF; documento ajeno 404. No permite reasignar identidad, empresa ni timestamps. Referencia histórica: openapi.json."
   },
   "paths": {
     "/api/fiscal/validation": {
@@ -1408,7 +1408,7 @@
         "schema": {
           "type": "string"
         },
-        "description": "UUID. El servidor actual delega validación a PostgreSQL; mal formado produce 500."
+        "description": "UUID. Un valor mal formado produce 500."
       },
       "CompanyId": {
         "name": "companyId",

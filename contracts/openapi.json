@@ -64,7 +64,7 @@
   },
   "components": {
     "parameters": {
-      "Id": { "name": "id", "in": "path", "required": true, "schema": { "type": "string" }, "description": "UUID. El servidor actual delega validación a PostgreSQL; mal formado produce 500." },
+      "Id": { "name": "id", "in": "path", "required": true, "schema": { "type": "string" }, "description": "UUID. Un valor mal formado produce 500." },
       "CompanyId": { "name": "companyId", "in": "query", "schema": { "type": "string", "default": "c1000000-0000-0000-0000-000000000001" } }
     },
     "responses": {
