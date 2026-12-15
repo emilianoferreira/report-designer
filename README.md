@@ -20,7 +20,7 @@ flowchart LR
 
 Nginx sirve Angular y reenvía las peticiones a la API. Docker aloja MySQL en desarrollo. En producción la base es externa y solo el gateway publica puertos. Al ejecutar Angular fuera de Docker, el [proxy local](proxy.conf.cjs) dirige `/api` a la API en el puerto 5080.
 
-**G7.** ASP.NET Core es la única API. Se retiraron NestJS y TypeORM. PostgreSQL se conserva para pruebas de compatibilidad hasta G8. Ver [cobertura y evidencias](docs/consolidacion/g7-retirada-nestjs.md).
+**Consolidación.** ASP.NET Core y MySQL son la única API y el único motor de datos. Se retiraron NestJS y TypeORM en [G7](docs/consolidacion/g7-retirada-nestjs.md) y PostgreSQL y Npgsql en [G8](docs/consolidacion/g8-retirada-postgresql.md).
 
 ## Elegir un entorno
 
