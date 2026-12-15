@@ -20,7 +20,7 @@ flowchart LR
 
 Nginx sirve Angular y reenvía las peticiones a la API. Docker aloja MySQL en desarrollo. En producción la base es externa y solo el gateway publica puertos. Al ejecutar Angular fuera de Docker, el [proxy local](proxy.conf.cjs) dirige `/api` a la API en el puerto 5080.
 
-**Componentes legacy.** NestJS y TypeORM siguen disponibles hasta G7. PostgreSQL queda pendiente de retirada en G8. El desarrollo habitual usa ASP.NET Core y MySQL.
+**G7.** ASP.NET Core es la única API. Se retiraron NestJS y TypeORM. PostgreSQL se conserva para pruebas de compatibilidad hasta G8. Ver [cobertura y evidencias](docs/consolidacion/g7-retirada-nestjs.md).
 
 ## Elegir un entorno
 
@@ -78,6 +78,7 @@ Con Node y las dependencias de `npm ci` instaladas, elegir el control según el 
 | `npm run build` | Compila Angular. |
 | `npm test` | Pruebas unitarias en Chrome. Ctrl+C termina el modo interactivo. |
 | `npm run test:mysql` | Persistencia, seguridad, diseñador y Lotes Demo. Revisar las [compilaciones previas](e2e/mysql-a5/README.md). |
+| `npm run test:e2e` | Diez casos de Playwright con sesión y MySQL sintético. Requiere las mismas compilaciones que `test:mysql`. |
 | `npm run test:preproduction` | Ensayo Docker aislado con HTTPS y recreación de servicios. Ver [requisitos G5](deployment/G5.md). |
 | `npm run test:release` | Respaldo, restauración y retorno de versión con datos sintéticos. Ver [requisitos G6](deployment/G6.md). |
 
