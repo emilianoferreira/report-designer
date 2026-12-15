@@ -93,7 +93,7 @@ Ejecutar desde la raíz del repositorio:
 
 Requiere dependencias instaladas y Google Chrome, o la variable CHROME_BIN con la ruta de un navegador Chromium. Compila la aplicación y la carga desde archivos locales mediante Playwright. La API se simula en memoria: no necesita servidor, credenciales ni base de datos.
 
-Comprueba los ocho defectos corregidos, guardados demorados de plantillas nuevas y existentes, errores de guardado, validación de dimensiones, el evento de impresión y un PDF de tres páginas. También compara el HTML con la referencia de migración actualizada. No comprueba una impresora física ni la persistencia real en PostgreSQL; esos contratos pertenecen a la suite de migración autenticada.
+Comprueba los ocho defectos corregidos, guardados demorados de plantillas nuevas y existentes, errores de guardado, validación de dimensiones, el evento de impresión y un PDF de tres páginas. También compara el HTML con la referencia de migración actualizada. No comprueba una impresora física ni la persistencia real en MySQL. Esa verificación corresponde a la suite autenticada.
 
 La suite también cubre los paneles plegables, las pestañas, el menú de plantilla, códigos SVG idénticos al render de impresión, cambios de formato y operaciones de agregar/eliminar/arrastrar. Genera capturas en tmp/ a 1600 y 1280 píxeles y verifica que el diseñador de reportes siga visible dentro del área disponible.
 
@@ -107,7 +107,7 @@ La representación comparte `labelPresentation` entre lienzo y HTML. El contenid
 
 El guardado y la eliminación de etiquetas envían `If-Match` con la revisión de fila, independiente del historial. Los conflictos 409 conservan el borrador y permiten recargar o crear una copia. DELETE requiere confirmación incluso sin cambios. Las APIs conservan el comportamiento de clientes antiguos que no envían la cabecera.
 
-Para probar concurrencia y seguridad con PostgreSQL real sin Docker: compilar la API .NET (`dotnet build backend-dotnet/src/ReportDesigner.Api/ReportDesigner.Api.csproj -m:1`) y ejecutar `node e2e/price-labels/concurrency-api.mjs`. Usa las dependencias existentes, puertos libres y una base temporal nueva; no consulta ni modifica bases configuradas por el usuario.
+Para probar concurrencia y seguridad con dos instancias de la API y MySQL temporal, seguir [A5](../mysql-a5/README.md) y ejecutar `npm run test:mysql`.
 
 ## Impresión validada — cuarto incremento
 

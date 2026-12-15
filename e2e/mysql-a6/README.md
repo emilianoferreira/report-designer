@@ -9,7 +9,7 @@ node e2e/fiscal-profile/regression.cjs
 node node_modules/@angular/cli/bin/ng.js test --watch=false --browsers=ChromeHeadless
 ```
 
-Reutiliza A5 y A4, sin sustituir respuestas HTTP: PostgreSQL/MySQL aislados,
+Reutiliza A5 y A4, sin sustituir respuestas HTTP: MySQL aislado,
 dos APIs MySQL, navegador Chrome y Angular compilado. Agrega catálogo CRUD,
 edición y persistencia de etiquetas, A4 y ticket, recarga y vista previa.
 La vista previa Angular mantiene los datos de ejemplo del producto; la prueba

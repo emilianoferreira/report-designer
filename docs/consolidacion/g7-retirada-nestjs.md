@@ -13,7 +13,7 @@ Antes de borrar los 30 archivos de server, se compararon las pruebas originales 
 
 Se revisaron scripts, imports, resolución indirecta de módulos, perfiles de Angular, proxy, Compose, Dockerfiles, Nginx, pruebas, recuperación y workflows. Desaparecieron la instalación secundaria, el selector de backend, el proxy alternativo y el cambio entre tecnologías. Las menciones históricas y la prohibición de importar esos módulos en [mysql-only.cjs](../../e2e/support/mysql-only.cjs) son intencionales. La recuperación de la versión anterior extrae únicamente las entradas de compilación web y .NET de `54cf402`.
 
-Hasta G8 siguen disponibles PostgreSQL, SQL, Npgsql y el [perfil de pruebas aisladas](../../deployment/postgres-test.compose.yaml). Las pruebas que requerían dos servidores usan dos procesos .NET. Se trasladaron a desarrollo las versiones fijadas de embedded-postgres, pg y pgpass. El lock raíz incorpora 24 entradas sin quitar ni cambiar versiones previas. No contiene NestJS, TypeORM, Jest ni Supertest como paquetes.
+Hasta G8 siguen disponibles PostgreSQL, SQL, Npgsql y el [perfil de pruebas aisladas](https://github.com/emilianoferreira/report-designer/blob/88fcee58d30921dbfb9da995b24a6fc65e48c164/deployment/postgres-test.compose.yaml). Las pruebas que requerían dos servidores usan dos procesos .NET. Se trasladaron a desarrollo las versiones fijadas de embedded-postgres, pg y pgpass. El lock raíz incorpora 24 entradas sin quitar ni cambiar versiones previas. No contiene NestJS, TypeORM, Jest ni Supertest como paquetes.
 
 ## Verificación local con datos sintéticos
 

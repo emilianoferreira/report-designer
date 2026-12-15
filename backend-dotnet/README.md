@@ -48,6 +48,6 @@ La explicación aparece como orientación. El estado de la regla y el permiso de
 
 El [contrato autenticado](../contracts/openapi.auth.json) mantiene las formas de respuesta y errores de la API. Angular y Nginx apuntan exclusivamente a este host. Para verificar sesiones, permisos, reportes y etiquetas, seguir el [README principal](../README.md). Los [18 casos históricos](../e2e/mysql-a5/historical-contracts.md) se ejecutan con MySQL.
 
-PostgreSQL y Npgsql se conservan para las [pruebas de compatibilidad](../deployment/README.md) hasta G8.
+La API solo admite MySQL. Una selección explícita de otro motor impide el arranque. Las pruebas de autenticación y concurrencia usan dos instancias de ASP.NET Core sobre MySQL aislado.
 
 La [referencia anterior a G7](https://github.com/emilianoferreira/report-designer/blob/08ead330c5716e3a7d21f0d1733f1ad6f2004e89/backend-dotnet/README.md) documenta las decisiones históricas de compatibilidad de consultas y escrituras.

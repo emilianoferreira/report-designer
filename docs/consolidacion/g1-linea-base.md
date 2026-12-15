@@ -75,8 +75,8 @@ Solo se demoró la entrega de los GET mediante `route.fetch()` y `route.fulfill(
 
 En la primera pasada de Playwright sobre .NET, los tres casos encontraron el texto esperado en `.text-element`, pero el elemento seguía oculto al vencer los 10 segundos. Se observaron sobre el código original de G1. Se desconoce cuándo se introdujeron.
 
-- [Reapertura de A4 y ticket de 80 mm](../../e2e/stage0/tests/editor-roundtrip.spec.ts#L54). Pasaron el guardado y las comprobaciones de API y SQL. Al abrir en otro navegador falló la visibilidad. Quedaron sin ejecutar las comprobaciones posteriores de vista previa y exportación de ambos casos.
-- [Sesión vencida](../../e2e/stage8/tests/auth.spec.ts#L99). Se observaron el 401, el aviso y el botón habilitado. Falló la visibilidad del borrador antes de las verificaciones finales de SQL y almacenamiento local.
+- [Reapertura de A4 y ticket de 80 mm](https://github.com/emilianoferreira/report-designer/blob/08ead330c5716e3a7d21f0d1733f1ad6f2004e89/e2e/stage0/tests/editor-roundtrip.spec.ts#L54). Pasaron el guardado y las comprobaciones de API y SQL. Al abrir en otro navegador falló la visibilidad. Quedaron sin ejecutar las comprobaciones posteriores de vista previa y exportación de ambos casos.
+- [Sesión vencida](https://github.com/emilianoferreira/report-designer/blob/08ead330c5716e3a7d21f0d1733f1ad6f2004e89/e2e/stage8/tests/auth.spec.ts#L99). Se observaron el 401, el aviso y el botón habilitado. Falló la visibilidad del borrador antes de las verificaciones finales de SQL y almacenamiento local.
 
 La captura A4 muestra el texto en el lienzo. Al estar lista la superficie, [el lienzo activa overlayOnly](../../src/app/features/template-designer/components/design-canvas/design-canvas.component.html#L309) y [el estilo oculta el contenido de esa capa](../../src/app/features/template-designer/components/element-renderer/element-renderer.component.scss#L281). El selector podría estar comprobando una capa distinta de la visible. Falta confirmar la causa en cada caso. Se conservaron las aserciones. El ejecutor se detuvo antes de las pasadas de Playwright con NestJS y de retorno a .NET.
 

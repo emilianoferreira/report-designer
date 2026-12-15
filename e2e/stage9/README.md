@@ -1,3 +1,3 @@
-# HTTPS de compatibilidad con PostgreSQL
+# HTTPS de prueba
 
-`npm run test:preproduction:legacy` agrega el gateway HTTPS a la [suite autenticada](../stage8/README.md). Consultá los [requisitos](../../deployment/README.md). Para MySQL usá [G5](../../deployment/G5.md).
+Ejecutar `npm run test:preproduction` según [G5](../../deployment/G5.md). La recuperación por HTTPS se ensaya en [G6](../../deployment/G6.md).

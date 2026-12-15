@@ -109,7 +109,7 @@ Definidos en `template.model.ts` como union `TemplateElement`:
 
 ## 5. Persistencia
 
-La base activa es MySQL. Las implementaciones PostgreSQL y los SQL numerados de la raíz de database se conservan hasta G8 para comparación y ensayos aislados.
+[MySQL 8.4](database/mysql/README.md) almacena documentos, identidades y sesiones. El constructor de facturas se ejecuta en .NET. El perfil de estudio sigue separado de los ensayos sintéticos.
 
 ## 6. Pruebas
 

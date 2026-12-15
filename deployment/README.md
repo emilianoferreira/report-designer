@@ -4,10 +4,6 @@
 - [G6](G6.md) describe respaldo, restauración y ensayo de recuperación con MySQL.
 - [Laboratorio](../docs/study-lab.md) conserva su proyecto, volumen y configuración de depuración independientes.
 
-## Compatibilidad PostgreSQL hasta G8
+## Ensayos
 
-[postgres-test.compose.yaml](postgres-test.compose.yaml) solo sirve al [runner aislado](../e2e/support/run-isolated.mjs). Este agrega PostgreSQL con TLS, crea credenciales temporales y ejecuta dos instancias de la misma API .NET para verificar sesiones y permisos. Nginx siempre apunta a api-dotnet.
-
-Desde la raíz en Linux o WSL con Docker local, Compose v2, Node 22, npm ci, OpenSSL y Chromium de Playwright, usar `npm run test:security`, `npm run test:preproduction:legacy` o `npm run test:release:legacy`. Si Docker agotó sus rangos automáticos, PG_TEST_SUBNET admite los tres primeros octetos de una red /24 libre. Estos ensayos no forman parte del despliegue de MySQL.
-
-Las [instrucciones anteriores a G7](https://github.com/emilianoferreira/report-designer/tree/08ead330c5716e3a7d21f0d1733f1ad6f2004e89/deployment) se conservan como referencia histórica de los perfiles retirados.
+En Linux o WSL con Docker local, ejecutá desde la raíz `npm run test:preproduction` para desarrollo y HTTPS, y `npm run test:release` para respaldo, restauración y retorno a una versión compatible con MySQL. Seguí los requisitos de G5 y G6. El entorno actual no requiere un segundo motor.

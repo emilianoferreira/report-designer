@@ -1,6 +1,6 @@
 # Etapa 0: referencia de compatibilidad
 
-**Actualización de etapa 8:** los fixtures, esquemas de éxito y snapshots de esta etapa se conservan. Los casos HTTP usan ahora sesiones por empresa y exigen rechazar los accesos anteriormente caracterizados como deuda. Los comandos y el entrypoint remiten a la [suite autenticada](../stage8/README.md), que requiere Linux/WSL y Docker local. El registro de snapshots está deshabilitado. Las instrucciones y los conteos posteriores documentan la ejecución histórica previa a autenticación.
+Los [fixtures](fixtures/) y snapshots originales se conservan como referencias. Los ejecutores PostgreSQL se retiraron en G8. Para verificar el sistema actual, ver [A5](../mysql-a5/README.md) y [A6](../mysql-a6/README.md).
 
 ## Cobertura histórica
 
