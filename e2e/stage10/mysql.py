@@ -172,7 +172,7 @@ try:
     destination = initialize(target)
     compose(source, "--profile", "tools", "build")
     # Build a compatible prior revision independently of the candidate.
-    revision = "54cf40202340cc18038e6215eae32bd8b973b263"
+    revision = "fe9e3f12cb0fec09f90089c91ca68e014d02f26e"
     previous_root = work / "previous"
     previous_root.mkdir()
     run("git", "-c", f"safe.directory={Path.cwd()}", "archive", "--output", work / "previous.tar", revision, "--",

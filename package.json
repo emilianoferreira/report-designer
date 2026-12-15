@@ -25,7 +25,7 @@
     "test:e2e:headed": "node e2e/tests/run.mjs --headed",
     "test:backend": "npm run test:mysql",
     "test:dotnet": "dotnet run --project backend-dotnet/tests/LabelPrinting -c Release -p:RestoreLockedMode=true",
-    "test:production": "python3 e2e/docker-g5/production.py",
+    "test:production": "npm run test:release",
     "test:docker": "npm run test:preproduction",
     "test:security": "npm run test:mysql",
     "test:preproduction": "bash e2e/docker-g5/run.sh",
