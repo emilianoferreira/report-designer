@@ -188,6 +188,11 @@ try:
             "labels": {"org.opencontainers.image.revision": revision}}}
         for service in ("web", "api-dotnet")}}))
     run("docker", "compose", "--env-file", "/dev/null", "-p", project, "-f", build, "build")
+    for tag in ("candidate", "previous"):
+        run("docker", "run", "--rm", "--network", "none", "--entrypoint", "/bin/sh",
+            f"{project}/api-dotnet:{tag}", "-ec",
+            'test -f /app/MySql.Data.dll; for file in /app/Npgsql*.dll; do test ! -e "$file"; done')
+        passed(f"{tag} API image contains MySql.Data and no Npgsql binaries")
     compose(source, "run", "--rm", "-T", "--no-deps", "provision", input=(source / "user.json").read_text())
     compose(source, *up, web=True)
     probe("seed")
