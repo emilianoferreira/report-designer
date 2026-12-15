@@ -79,12 +79,19 @@ Con Node y las dependencias de `npm ci` instaladas, elegir el control según el 
 | `npm test` | Pruebas unitarias en Chrome. Ctrl+C termina el modo interactivo. |
 | `npm run test:mysql` | Persistencia, seguridad, diseñador y Lotes Demo. Revisar las [compilaciones previas](e2e/mysql-a5/README.md). |
 | `npm run test:e2e` | Diez casos de Playwright con sesión y MySQL sintético. Requiere las mismas compilaciones que `test:mysql`. |
+| `npm run test:historical` | 28 casos recuperados de contratos, reapertura, exportación y sesiones. Requiere las mismas compilaciones que `test:mysql`. Ver [resultados y fallos históricos](docs/consolidacion/r1-cobertura.md). |
+| `npm run test:concurrency` | Compara el límite de inicio de sesión en dos revisiones con 20 solicitudes por lote. Requiere el historial Git completo. |
+| `npm run test:concurrency:pressure` | Repite la comparación con dos correos y 40 solicitudes simultáneas. Ejecutar por separado. Ver [requisitos y diagnóstico R2](docs/consolidacion/r2-concurrencia.md). |
 | `npm run test:preproduction` | Ensayo Docker aislado con HTTPS y recreación de servicios. Ver [requisitos G5](deployment/G5.md). |
 | `npm run test:release` | Respaldo, restauración y retorno de versión con datos sintéticos. Ver [requisitos G6](deployment/G6.md). |
 
-Siguen abiertas las [incidencias G1-01, G1-02 y G1-03](docs/consolidacion/g1-linea-base.md) sobre superposición, alta intermitente de moldes y visibilidad en la copia histórica.
+Los tres casos HTTPS recuperados se ejecutan con `test:preproduction`. El ensayo `npm run test:concurrency:fault` induce errores deliberadamente y queda fuera de la aceptación normal.
+
+Siguen abiertas las [incidencias G1-01, G1-02 y G1-03](docs/consolidacion/g1-linea-base.md). En R1, la reapertura y el borrador visible se verifican sobre el lienzo renderizado. Las comparaciones históricas de vista previa A4 y ticket siguen fallando y `test:historical` devuelve código 1.
 
 ## Guías
+
+- [Matriz de aceptación de G7 y G8](docs/consolidacion/preintegracion-pr19.md)
 
 - [Laboratorio de estudio](docs/study-lab.md) y [ejercicios de Docker](docs/docker-learning/01-exercises.md)
 - [Infraestructura Docker y HTTPS](deployment/G5.md) y [respaldo y recuperación](deployment/G6.md)
