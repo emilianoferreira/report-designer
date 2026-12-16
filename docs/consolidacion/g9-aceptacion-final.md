@@ -1,8 +1,14 @@
 # G9 · Aceptación final de la consolidación tecnológica
 
-15 de diciembre de 2026. Rama `codex/g9-aceptacion-final`, desde `main` en `cc67d852af812d7cbf2f71fea7cc405ebedfcc14`. Se evaluó el código integrado en clones limpios, con datos sintéticos. G9 solo modifica documentación. No se desplegó en producción.
+15 de diciembre de 2026. Rama `codex/g9-aceptacion-final`, desde `main` en `cc67d852af812d7cbf2f71fea7cc405ebedfcc14`. Se evaluó el código integrado en clones limpios, con datos sintéticos. El PR incluye documentación y una corrección del ensayo de reversión. No se desplegó en producción.
 
-**Resultado.** Aceptación sin regresiones nuevas observadas respecto de la línea base. Persisten los fallos históricos aceptados en el PR 19. El resultado no implica una ejecución sin errores ni una autorización de despliegue.
+**Dictamen de G9 · APROBADO CON OBSERVACIONES.** La consolidación tecnológica puede darse por finalizada. No se observaron regresiones nuevas respecto de la línea base. Persisten las incidencias detalladas al final. La aceptación no autoriza la integración ni el despliegue.
+
+## Verificación de CI y reversión
+
+Los [dos intentos sobre `b8d5003`](https://github.com/emilianoferreira/report-designer/actions/runs/49693967785) restauraron las 14 tablas y fallaron al arrancar la API de `fe9e3f1`. Al extraer el archivo Git como usuario sin privilegios, la máscara privada `0077` dejaba el script de arranque y la plantilla de Nginx en `0600`. Se reprodujo en Linux la denegación de lectura para los usuarios de las imágenes.
+
+[La corrección `cceec79`](https://github.com/emilianoferreira/report-designer/commit/cceec7994825149b1022ee29fa54e5a2f569beeb) aplica `0022` únicamente al proceso que extrae el código versionado. Los archivos quedan en `0644` y el directorio privado conserva `0700`. La [ejecución de GitHub Actions](https://github.com/emilianoferreira/report-designer/actions/runs/49699417256) aprobó `npm run test:release`, incluidos el respaldo cifrado, la restauración, la revocación de permisos y las comprobaciones HTTPS del destino restaurado, la reversión y el origen. Se archivó `release-recovery-isolated-validation`. Las demás suites de este informe corresponden a las ejecuciones locales indicadas en cada sección.
 
 ## Alcance y continuidad
 
