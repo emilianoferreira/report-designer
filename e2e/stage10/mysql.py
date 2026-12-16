@@ -180,7 +180,8 @@ try:
         "deployment/nginx/default.conf.template", "deployment/dotnet-entrypoint.sh",
         "backend-dotnet", "contracts", "src", "public", "package.json",
         "package-lock.json", "angular.json", "tsconfig*.json", ".dockerignore")
-    run("tar", "-xf", work / "previous.tar", "-C", previous_root)
+    # Only the Git archive needs checkout-like modes for the non-root API and Nginx users.
+    run("tar", "-xf", work / "previous.tar", "-C", previous_root, umask=0o022)
     build = work / "previous.json"
     build.write_text(json.dumps({"services": {
         service: {"image": f"{project}/{service}:previous", "build": {

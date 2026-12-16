@@ -91,6 +91,7 @@ Siguen abiertas las [incidencias G1-01, G1-02 y G1-03](docs/consolidacion/g1-lin
 
 ## Guías
 
+- [Aceptación final G9 e incidencias pendientes](docs/consolidacion/g9-aceptacion-final.md)
 - [Matriz de aceptación de G7 y G8](docs/consolidacion/preintegracion-pr19.md)
 
 - [Laboratorio de estudio](docs/study-lab.md) y [ejercicios de Docker](docs/docker-learning/01-exercises.md)
